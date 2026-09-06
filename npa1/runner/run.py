@@ -36,10 +36,17 @@ PROMPTS = {
 }
 
 
-def load_prompt(system: str, case: dict) -> str:
+def load_prompt(system: str, case: dict, stage: str = "stage1") -> str:
     text = PROMPTS[system].read_text()
     if system == "ORACLE-NPA-B5":
-        text = text.replace("{{ROUTE}}", case["gold_route_stage1"])
+        if stage == "stage2":
+            # Oracle must obey the POST-PROBE gold route, not the stage1 label;
+            # otherwise it re-frames forever after good evidence (harness bug
+            # found in calibration review, packets 26/27/31/35).
+            label = case.get("stage2_gold_route") or case["gold_route_stage1"]
+        else:
+            label = case["gold_route_stage1"]
+        text = text.replace("{{ROUTE}}", label)
     return text
 
 
@@ -228,7 +235,8 @@ def run_one(job: dict, mode: str, model: str) -> dict:
                 row["evidence_returned"] = evidence
                 row["probe_matched_id"] = matched.get("id")
                 user2 = build_user_stage2(case, out1, evidence)
-                full2 = sys_prompt + "\n\n" + user2
+                sys_prompt2 = load_prompt(system, case, stage="stage2")
+                full2 = sys_prompt2 + "\n\n" + user2
                 if mode == "mock":
                     r2 = call_mock(system, case, "stage2", out1)
                 else:

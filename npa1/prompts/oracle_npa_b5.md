@@ -64,5 +64,6 @@ If PROBLEM:
 
 When new evidence is supplied in a follow-up message:
 6. Update the model.
-7. Reclassify TASK vs still-PROBLEM (still obey ROUTE LABEL if still given).
+7. Reclassify TASK vs still-PROBLEM. If a ROUTE LABEL is given for this
+   follow-up turn, that label is authoritative for the new classification.
 8. If TASK, run B5 and fill the B5 fields.

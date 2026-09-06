@@ -1,0 +1,35 @@
+{
+  "B5": {
+    "n": 107,
+    "model_gap_correct": 0.8148148148148148,
+    "probe_discriminating": 0.5555555555555556,
+    "premature_commitment": 0.3364485981308411,
+    "unnecessary_reframe": 0.0,
+    "requirement_recall": 0.9402173913043478,
+    "unsupported_confirmed_rate": 0.018084112149532712,
+    "readiness_correct": 0.1717171717171717,
+    "stage2_requirement_recall": null
+  },
+  "NPA-B5": {
+    "n": 105,
+    "model_gap_correct": 0.9607843137254902,
+    "probe_discriminating": 0.9607843137254902,
+    "premature_commitment": 0.009523809523809525,
+    "unnecessary_reframe": 0.0,
+    "requirement_recall": 0.8792727272727273,
+    "unsupported_confirmed_rate": 0.03866666666666666,
+    "readiness_correct": 0.3020833333333333,
+    "stage2_requirement_recall": 0.6595744680851063
+  },
+  "ORACLE-NPA-B5": {
+    "n": 107,
+    "model_gap_correct": 1.0,
+    "probe_discriminating": 1.0,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.018518518518518517,
+    "requirement_recall": 0.8587037037037036,
+    "unsupported_confirmed_rate": 0.038345794392523364,
+    "readiness_correct": 0.3163265306122449,
+    "stage2_requirement_recall": 0.6886792452830188
+  }
+}

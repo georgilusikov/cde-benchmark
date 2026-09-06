@@ -80,6 +80,16 @@ Treated as **suspicious ease**, not proof. Next: semantic judge + hard+12 + runs
 - Reviewer labels = model (gpt-5.6-sol), adjudication = hermes+reviewer; human spot-check of REVIEW_QUEUE still recommended before held-out freeze, but calibration gate is considered met for dev work.
 - `dev_comp_phase_gate` gold fixed (M8 earliest grant vs M7 revenue).
 
+### dev_r3 (2026-09-06/07) — 36 cases × 3 systems × 3 runs
+
+- 324 jobs; 1 B5 timeout retried; oracle stage2 harness bug fixed (stage1 label was reused on stage2 → 51/51 over-reframe; now 0/54)
+- Deterministic: NPA route 1.00, PCR 0.00, URR 0.00, probe 0.944; B5 PCR 1.00, PROBLEM recall 0
+- Semantic (calibrated judge): NPA probe_disc 0.96 vs B5 0.56; PCR 0.01 vs 0.34
+- **Marginal semantic fails on dev:** D recall −6.1pp (gate 5pp), E unsup +2.1pp (gate 2pp)
+- Hard subclasses: NPA perfect routing incl. missing-info & false-causal traps; bad-probe subclass probe 1.0
+- Oracle > NPA > B5 gradient preserved on probe/gap — dev no longer degenerate
+- Pending decision: one dev-only NPA prompt tightening (TASK branch must run B5 verbatim) then optional re-run, before freeze
+
 ### Queue (locked)
 1. ~~Fix provenance~~  
 2. Semantic judge (D/E/F fields) + wire  
