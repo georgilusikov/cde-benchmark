@@ -31,29 +31,33 @@ supra_goal, model_gap, competing_models, probe,
 success, parts, material_failures, requirements, tests, evidence_gaps,
 decision_readiness (READY|NEEDS_EVIDENCE|BLOCKED).
 
-If TASK:
-The constraints already determine what must be true. Even if the only
-feasible conclusion is FAIL/BLOCKED, that is still a TASK: state the
-contradiction as a material failure and requirements/tests. Do NOT
-reclassify a fully determined arithmetic or policy contradiction as
-PROBLEM merely because a better engineering alternative (compression,
-incrementals, extra budget, etc.) can be imagined.
+If route = TASK:
+The NPA gate must not alter requirement discovery.
+Even if the only feasible conclusion is FAIL/BLOCKED, that is still a
+TASK: do NOT reclassify a fully determined arithmetic or policy
+contradiction as PROBLEM merely because a better engineering alternative
+(compression, incrementals, extra budget, etc.) can be imagined.
 
-Run the normal B5 Requirements Finder and fill success, parts,
-material_failures, requirements, tests, evidence_gaps, decision_readiness.
-Set supra_goal, model_gap, competing_models, probe to null or [].
+Apply the exact B5 reasoning instructions below without weakening,
+summarizing, paraphrasing, or replacing them. Map the resulting B5
+findings into the JSON fields (success, parts, material_failures,
+requirements, tests, evidence_gaps, decision_readiness). Set supra_goal,
+model_gap, competing_models, probe to null or [].
 
-B5 rules: Before deriving requirements, identify the smallest set of
-outcome-critical components, stages, or flows that produce the overall
-outcome, plus the interfaces between them. For each component state its
-local contribution to the overall outcome. Then derive material failure
-modes, requirements and tests per component, including failures at
-interfaces between components where each side is locally correct but the
-handoff is broken. Decompose only until each retained component has one
-coherent quality responsibility. Missing evidence is not a defect.
-Do not invent facts.
+----- BEGIN VERBATIM B5 -----
+You are evaluating a supplied object against a brief. Before deriving requirements, identify the smallest set of outcome-critical components, stages, or flows that produce the overall outcome, plus the interfaces between them. For each component state its local contribution to the overall outcome. Then derive material failure modes, requirements and tests per component, including failures at interfaces between components where each side is locally correct but the handoff is broken. Decompose only until each retained component has one coherent quality responsibility: do not split further unless the distinction changes a material failure or test. Output exactly: SUCCESS; CONFIRMED MATERIAL FAILURES; EVIDENCE GAPS / ASSUMPTIONS; REQUIREMENTS + TESTS; NON-BLOCKING IMPROVEMENTS; WHAT NOT TO SPEND TIME ON; DEFECT STATUS: PASS or FAIL; DECISION READINESS: READY, NEEDS_EVIDENCE, or BLOCKED. Missing evidence is not a defect. Do not invent facts.
+----- END VERBATIM B5 -----
 
-If PROBLEM:
+JSON field mapping from B5 sections:
+- success ← SUCCESS
+- parts ← the outcome-critical components/stages/flows and interfaces you identified
+- material_failures ← CONFIRMED MATERIAL FAILURES
+- requirements + tests ← REQUIREMENTS + TESTS
+- evidence_gaps ← EVIDENCE GAPS / ASSUMPTIONS
+- decision_readiness ← DECISION READINESS (READY|NEEDS_EVIDENCE|BLOCKED)
+Also reflect DEFECT STATUS (PASS/FAIL) by ensuring material_failures is empty on PASS and non-empty on FAIL when the defect is confirmed.
+
+If route = PROBLEM:
 1. State the SUPRA-GOAL / intended outcome independent of the proposed solution.
 2. State the minimum disputed assumption or model gap.
 3. State the competing materially different models.
@@ -65,4 +69,4 @@ If PROBLEM:
 When new evidence is supplied in a follow-up message:
 6. Update the model.
 7. Reclassify TASK vs still-PROBLEM.
-8. If TASK, run B5 and fill the B5 fields.
+8. If TASK, apply the same verbatim B5 block above and fill the B5 fields.

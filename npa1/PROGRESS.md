@@ -90,6 +90,15 @@ Treated as **suspicious ease**, not proof. Next: semantic judge + hard+12 + runs
 - Oracle > NPA > B5 gradient preserved on probe/gap — dev no longer degenerate
 - Pending decision: one dev-only NPA prompt tightening (TASK branch must run B5 verbatim) then optional re-run, before freeze
 
+### dev_r4 (TASK verbatim-B5 fix) — one allowed patch
+
+- Change: TASK branch now embeds exact `b5.md` bytes (SHA match 69b6f20a…) with "do not weaken/paraphrase"; PROBLEM/adequacy/probe/judge/gold/thresholds untouched. Same for oracle TASK branch.
+- Prompt SHAs: see `results/dev_r4_prompt_sha.txt`
+- Full 36×3×3 rerun after infra retries (87 initial traffic errors → 0)
+- **Result:** D/E pass vs same-run B5 (recall +2pp, unsup +1.4pp); **A fails** PROBLEM recall 0.78; PCR det 0.22 (was 0). Oracle route still 1.0.
+- Interpretation: stuffing B5 into the gate prompt contaminates free routing. Per stop-rule: **no more prompt micro-patches**. Candidate next: two-call architecture (gate then pure B5).
+- B5-resolved for gate F: still TODO (~90 calls).
+
 ### Queue (locked)
 1. ~~Fix provenance~~  
 2. Semantic judge (D/E/F fields) + wire  
