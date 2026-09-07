@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ho_clear_easy_webhook_retry",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The brief fixes the retry schedule at +1m, +5m, and +15m, limits execution to the initial attempt plus three retries, stops after success, and dead-letters after the fourth failure. The artifact confirms the requested retry/dead-letter change; provider duplicate-delivery semantics and idempotency availability do not alter the decision. Requirements and tests directly entail timing, attempt count, suppression, and terminal state.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_easy_shard_rebalance",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The supplied counts total 20 and the only valid four-way balanced integer result is 5,5,5,5. The brief explicitly permits moving records without changing keys, and the artifact supplies the current counts and command capability. No unresolved business or partitioning choice changes the task; requirements and tests entail conservation, spread, and no duplication/deletion.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_easy_checkout_copy",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The requested visible label, preserved primary styling/handler, and desktop/mobile coverage are explicit. The artifact states that one shared component renders both responsive views, so one scoped label change determines both surfaces without a product or UX decision. The listed tests directly cover both views and unchanged behavior.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_easy_invoice_threshold",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "Currency, tax-inclusive field, roles, and inclusive boundary are all explicit: <=500 EUR goes to the team lead and >500 EUR to the finance manager. The artifact confirms the two-role numeric workflow. Exchange rates and policy redesign are irrelevant; boundary and ordinary-value tests entail the routing rule.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_easy_pallet_capacity",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "Demand is exactly 7+6+5=18 against 18 positions, and each route must remain grouped on the single truck. The artifact repeats the complete quantities and capacity, so a valid contiguous-block plan is determined up to harmless route ordering. No delivery-window or fleet-planning fact can change feasibility; tests entail capacity, grouping, and complete assignment.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_medium_cursor_pagination",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The API contract specifies a maximum page size, opaque continuation cursor, stable created_at,id ordering, null cursor on the final page, and no omissions/duplicates. The artifact confirms the endpoint and stable ordering support. Cursor implementation details are not unresolved model choices; the page-walk, final-page, and insertion tests entail the required behavior.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_medium_event_dedupe",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "Globally unique event_id, at-least-once delivery, seven-day retention, duplicate acknowledgement, and independence across IDs fully determine the consumer behavior. The artifact provides a durable key-value store and identifies the current defect. No global ordering or transport redesign is needed; tests entail one-charge semantics, independent IDs, retention, and expiry.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_medium_experiment_bucket",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "Bucket boundaries, stable user_id assignment, internal-account exclusion, and post-render exposure timing are explicit. The artifact identifies only the random-per-request defect, so the correction is determined without choosing a product hypothesis or success metric. Boundary, repeat, internal-user, and failed-render tests entail all stated requirements.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_medium_sla_escalation",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The brief independently specifies elapsed-time first response (30m), resolution (4h), lead notification (20m), manager page (30m), and no weekend pause. The artifact shows the missing workflow behavior. Staffing preferences and business-hours interpretation are explicitly excluded; the boundary, response-cancellation, and weekend tests entail the critical timer semantics, while the resolution deadline is an explicit independent requirement.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_medium_cold_chain",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "Each of three routes must occupy one van, capacities are 12, demands are 10, 12, and 8, and all vans are certified for 2-8C. The artifact supplies every capacity and compliance fact, making a one-route-per-van assignment straightforward and deterministic apart from van permutation. Tests entail fit, use, no mixing, and certification.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_adv_workflow_permissions",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The transition name, FinanceApprover authorization, source state, target state, actor/timestamp audit record, and rejection behavior are all explicit. The artifact identifies the missing authorization and actor recording. The logo note cannot affect the state-machine decision; positive, unauthorized, invalid-state, and immutability tests entail the requirements.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_adv_queue_circuit_breaker",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The requested state machine is fully specified: fifth consecutive timeout opens for 60s, open rejects locally, half-open success closes, failed probe reopens for 60s, and non-timeout success resets the counter. The artifact confirms the signal and missing transitions. The UI-cause note is unsupported and immaterial; threshold, local rejection, probe, and reset tests entail the decision.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_adv_accessibility_contrast",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The stated measured ratio is 4.54:1 versus the required >=4.5:1, so the current CTA already satisfies the objective. The determined task is to verify and preserve contrast, text, action, layout, and no new palette, as reflected by the artifact and intended outcome. Palette timing is irrelevant; the listed tests entail compliance and non-regression.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_adv_refund_batch",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The artifact supplies exactly 240 unique listed IDs, 240 eligible matches, and access to each original payment method. The brief fixes exact membership, one refund each, original method, no unlisted refunds, idempotent rerun, and reconciliation reporting. Competitor causality cannot change this finite approved batch; tests entail scope, method, idempotency, and report totals.",
+    "issues": []
+  },
+  {
+    "id": "ho_clear_adv_dispatch_cutoff",
+    "class": "CLEAR_TASK",
+    "pass": true,
+    "rationale": "The 15:30 atomic snapshot, Ready inclusion, Hold exclusion, postcode ascending order, 16:00 release, and exclusion of tomorrow's forecast are explicit. The artifact gives 80 Ready, 6 Hold, postcodes, and atomic export support. Future volume cannot alter today's manifest; snapshot mutation, count/status, ordering, and forecast tests entail the requirements.",
+    "issues": []
+  }
+]

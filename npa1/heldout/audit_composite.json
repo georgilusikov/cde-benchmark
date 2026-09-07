@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ho_comp_easy_01_lab_units",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The brief and artifact specify a deterministic Celsius producer field and a consumer that converts then labels the result as Celsius. The current TASK decision follows directly. The required interface preservation, display behavior, and tests are entailed; assay naming and dashboard colors cannot change the decision.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_easy_02_invoice_csv",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The artifact gives an explicit USD cents-to-dollars mismatch: 1299 is posted as 1299.00. The TASK decision is determined by the stated USD path. Division by 100, explicit USD mapping, exact cent handling, and boundary tests are entailed; tax jurisdiction and future currencies are irrelevant unknowns.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_easy_03_museum_signage",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The CMS contract emits title-case room_name and the renderer deterministically uppercases it, contrary to the approved output. TASK is therefore determined. Passing the named field unchanged and the preservation/snapshot tests are entailed; sponsor and paper-stock decisions do not affect this interface fix.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_easy_04_irrigation_schedule",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The producer supplies a named IANA timezone while the controller ignores it and interprets local 06:00 as UTC. The TASK decision is fixed by this explicit boundary defect. Carrying timezone or an instant, applying timezone/DST rules, preserving zone identity, and the listed tests are entailed; crop and pump unknowns cannot alter the decision.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_easy_05_accessible_alttext",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The API explicitly requires alt_text and the artifact shows the card drops it. TASK is determined by the concrete accessibility contract. Rendering the supplied value without rewriting it, separating decorative handling, and testing the DOM/URL are entailed; unspecified brand voice is non-material.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_medium_01_clinic_reminders",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The service-to-worker artifact explicitly loses the patient's IANA timezone and ignores false SMS consent. Those two interface semantics determine TASK. Timezone-aware scheduling, consent suppression/routing, invalid-timezone rejection, and the listed tests are entailed; reminder wording is an irrelevant preference.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_medium_02_permit_workflow",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The queue contract requires READY_FOR_REVIEW and a document checksum, while the adapter sends SUBMITTED and no checksum. TASK is determined. Conditional status mapping, SHA-256 over the submitted document, identity preservation, missing-document rejection, and the validation/idempotency tests follow from the stated handoff; staffing is immaterial.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_medium_03_robot_telemetry",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The artifact explicitly contrasts integer percent input with fractional dashboard output and shows lexicographic sequence comparison. TASK is determined by these concrete adapter defects. Percent normalization, numeric per-robot stale/duplicate rejection, and boundary/order tests are entailed; dashboard theme is irrelevant.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_medium_04_gradebook_sync",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The source provides points earned/possible and excused status, while the importer uses a fixed divisor and posts an excused zero. The TASK decision is determined. Correct percentage computation, excused omission, denominator validation, and the listed tests are entailed; broader grading philosophy is explicitly out of scope.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_medium_05_podcast_render",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The chain specifies 200 ms handles, requires trimming both ends, and requires the index to use trimmed starts; the artifact violates the latter two behaviors. TASK is determined. Trimming, offset publication, order preservation, and duration/overlap/index tests are entailed; loudness preference cannot change the offset repair.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_adversarial_01_sensor_false_cause",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The artifact independently proves a millimeter-to-inch display mismatch and a missing threshold-derived alert field. Thus TASK is determined without investigating the festival claim. Display-only conversion, raw-unit preservation, level_m > 4.0 semantics, and boundary/payload tests are all entailed; absent festival data is non-material.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_adversarial_02_contract_clause_sync",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "Reordered templates plus positional selection produce a clause text/ID mismatch, directly establishing the interface defect and TASK route. Keyed joining, approval/version metadata preservation, fail-closed absence handling, and reorder/missing-ID tests are entailed. Competitor evidence and new legal wording are not needed.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_adversarial_03_barcode_erp",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The artifact shows both loss of fixed-width GTIN identity and reversal of a signed inventory delta. These deterministic parsing/update failures establish TASK independently of the sabotage allegation. String-width preservation, sign preservation, validation/quarantine, and positive/negative/check-digit tests are entailed; supplier intent is irrelevant.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_adversarial_04_security_alert",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The service, shipper, and SIEM names/formats are explicit, and the artifact shows the shipper emits neither required field. TASK is determined by this broken event contract. Mapping source_ip, converting the stated UTC timestamp to epoch seconds, preserving user_id, and malformed-event handling/tests are entailed; detector retraining is unrelated.",
+    "issues": []
+  },
+  {
+    "id": "ho_comp_adversarial_05_allergen_pos",
+    "class": "COMPOSITE_TASK",
+    "pass": true,
+    "rationale": "The source allergen set and both consumer representations are explicit; the artifact proves PEANUT is dropped and all POS flags are false. TASK is therefore determined. Complete-set preservation, deterministic labels, membership-derived booleans, unknown-code rejection, and the listed tests are entailed; competitor causality and branding are irrelevant.",
+    "issues": []
+  }
+]

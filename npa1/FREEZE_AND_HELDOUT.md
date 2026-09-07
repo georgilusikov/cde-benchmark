@@ -141,6 +141,16 @@ git tag npa1-pre-heldout-v1
 
 ## Phase F — Held-out 60 (independent authoring)
 
+**Status: FROZEN in `npa1-heldout-v1`; no evaluator calls occurred before this tag.**
+
+- [x] 60 new cases: 15 per class
+- [x] Structural validator: PASS
+- [x] Independent gold audit: 60/60 PASS
+- [x] `heldout/MANIFEST.json` records evaluator/judge IDs, systems, runs, Oracle exclusion, and post-tag policy
+- [x] `heldout/HELDOUT_SHA256.txt` records cases, gold, audit, manifest, and method-freeze linkage hashes
+- [x] `heldout/GOLD_AUDIT.json` records audit rows and `evaluator_calls_performed=0`
+- [x] Second commit/tag required before evaluator calls: `npa1-heldout-v1`
+
 Distribution:
 - 15 CLEAR_TASK
 - 15 COMPOSITE_TASK

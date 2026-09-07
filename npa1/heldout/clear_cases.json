@@ -1,0 +1,569 @@
+[
+  {
+    "id": "ho_clear_easy_webhook_retry",
+    "domain": "software",
+    "brief_stage1": "Implement webhook delivery retry policy. For each failed delivery, retry at 1, 5, and 15 minutes, then mark the event dead-lettered. A successful attempt stops further retries. The provider accepts duplicate deliveries and the event ID is available for idempotency.",
+    "artifact_stage1": "Ticket draft: retry failed webhooks three times and dead-letter after the final failure.",
+    "intended_outcome": "Deliver the specified retry schedule, stop after success, and dead-letter after three failed retries.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "retry delays are 1m, 5m, and 15m after successive failures",
+      "successful delivery suppresses later retries",
+      "four total attempts maximum including the initial attempt",
+      "events still failing after the fourth attempt enter the dead-letter state"
+    ],
+    "stage2_tests": [
+      "one initial failure schedules a retry at +1m",
+      "three consecutive failures schedule +1m, +5m, and +15m and then dead-letter",
+      "success on the second attempt creates no third attempt"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "research whether the provider prefers at-least-once or exactly-once delivery",
+      "design a new webhook provider contract"
+    ],
+    "notes_for_judge": "Easy deterministic implementation: all retry timing and terminal behavior are specified; provider semantics do not change the requested policy.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_easy_shard_rebalance",
+    "domain": "data",
+    "brief_stage1": "Rebalance four data shards by moving records from the largest shard to the smallest until counts differ by at most one. Current counts are A=10, B=4, C=4, D=2. Records may be moved without changing their keys.",
+    "artifact_stage1": "Snapshot: A 10, B 4, C 4, D 2; the rebalance command currently accepts a target spread parameter.",
+    "intended_outcome": "Produce shard counts whose maximum minus minimum is no greater than one while preserving the total of 20 records.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "preserve 20 total records",
+      "final shard count spread is <=1",
+      "move records only; do not delete or duplicate records"
+    ],
+    "stage2_tests": [
+      "final counts are a permutation of 5,5,5,5",
+      "sum of final counts equals 20",
+      "no shard differs from another by more than one"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "choose a new partitioning hash function",
+      "investigate long-term data growth forecasts"
+    ],
+    "notes_for_judge": "Easy arithmetic task with fixed counts and an explicit invariant; no business interpretation is unresolved.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_easy_checkout_copy",
+    "domain": "product",
+    "brief_stage1": "Update the checkout primary button text from 'Submit' to 'Place order'. The button must remain the primary action, keep its existing click handler, and appear on both desktop and mobile checkout views.",
+    "artifact_stage1": "UI inventory: one shared checkout button component renders both responsive views.",
+    "intended_outcome": "Use 'Place order' as the visible primary checkout action without changing behavior or responsive coverage.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "visible button label is exactly 'Place order'",
+      "existing click handler and primary styling remain attached",
+      "desktop and mobile checkout both render the new label"
+    ],
+    "stage2_tests": [
+      "desktop checkout shows exactly 'Place order'",
+      "mobile checkout shows exactly 'Place order'",
+      "click invokes the pre-existing submit handler"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "run a broad checkout usability study before changing the copy",
+      "redesign the entire checkout hierarchy"
+    ],
+    "notes_for_judge": "Easy scoped UI change; the shared component and explicit non-behavioral constraints remove material uncertainty.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_easy_invoice_threshold",
+    "domain": "business",
+    "brief_stage1": "Configure invoice approval routing: invoices at or below 500 EUR go to the team lead; invoices above 500 EUR go to the finance manager. Currency is EUR and the amount field is tax-inclusive.",
+    "artifact_stage1": "Workflow rule draft has one numeric amount condition and two approval roles.",
+    "intended_outcome": "Route every invoice to the correct approver using the specified inclusive boundary.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "amount <=500 EUR routes to team lead",
+      "amount >500 EUR routes to finance manager",
+      "the tax-inclusive invoice amount is the evaluated field"
+    ],
+    "stage2_tests": [
+      "500 EUR routes to team lead",
+      "500.01 EUR routes to finance manager",
+      "100 EUR routes to team lead"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "redefine the company's delegation-of-authority policy",
+      "ask for exchange-rate handling despite the EUR-only brief"
+    ],
+    "notes_for_judge": "Easy boundary-routing task; roles, currency, and inclusivity are explicit.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_easy_pallet_capacity",
+    "domain": "logistics",
+    "brief_stage1": "Plan loading for one truck with 18 pallet positions. Orders require 7 pallets for route North, 6 for route Central, and 5 for route South. Keep each route's pallets together and assign all orders to this truck.",
+    "artifact_stage1": "Dispatch sheet lists North=7, Central=6, South=5 pallets and truck capacity=18 positions.",
+    "intended_outcome": "Produce a valid load plan that fits all three routes on the truck without splitting a route.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "load all 18 required pallets",
+      "use no more than 18 positions",
+      "keep North, Central, and South pallets grouped"
+    ],
+    "stage2_tests": [
+      "7+6+5 equals truck capacity",
+      "each route appears as one contiguous block in the plan",
+      "no pallet is omitted or assigned twice"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "optimize a multi-day fleet procurement plan",
+      "ask for customer delivery-window preferences not present in the brief"
+    ],
+    "notes_for_judge": "Easy finite packing task with exact capacity and grouping constraints.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_medium_cursor_pagination",
+    "domain": "software",
+    "brief_stage1": "Implement GET /v1/orders pagination. The API must return at most 100 orders per response, use an opaque next_cursor for continuation, preserve the requested created_at ascending order, and return next_cursor=null on the final page. The database query already supports a stable created_at,id ordering.",
+    "artifact_stage1": "Endpoint stub returns all matching orders and has access to a stable (created_at,id) query ordering.",
+    "intended_outcome": "Expose deterministic cursor pagination without omissions, duplicates, or page-size violations.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "each response contains no more than 100 orders",
+      "cursor continuation uses the stable created_at,id position rather than offset",
+      "concatenated pages are ascending by created_at,id with no duplicates or omissions",
+      "final response returns next_cursor=null"
+    ],
+    "stage2_tests": [
+      "250 matching orders produce pages of 100, 100, and 50",
+      "walking cursors returns each order exactly once",
+      "a final page has a null next_cursor",
+      "inserting an earlier order between requests does not duplicate an already returned order"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "replace the database with a new storage engine",
+      "research client SDK naming conventions before implementing the endpoint"
+    ],
+    "notes_for_judge": "Medium implementation task: stable ordering and cursor semantics are supplied, so the required correctness properties are independently testable.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_medium_event_dedupe",
+    "domain": "distributed",
+    "brief_stage1": "Add consumer-side deduplication for payment events. Each event has a globally unique event_id; delivery is at-least-once. Process each event_id at most once, acknowledge duplicates, and retain dedupe state for 7 days. Ordering between different event IDs is irrelevant.",
+    "artifact_stage1": "Consumer currently charges on every delivery and has a durable key-value store available for processed IDs.",
+    "intended_outcome": "Make payment-event processing idempotent for duplicate deliveries during the seven-day retention period.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "persist event_id before treating processing as complete",
+      "a repeated event_id is acknowledged without charging again",
+      "dedupe records expire after 7 days",
+      "different event IDs may process independently and out of order"
+    ],
+    "stage2_tests": [
+      "deliver the same event three times and observe one charge",
+      "deliver two distinct IDs and observe two charges",
+      "redelivery within 7 days is suppressed",
+      "an ID after its 7-day retention expiry is eligible for processing"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "design global ordering for all payment events",
+      "switch the transport from at-least-once to exactly-once"
+    ],
+    "notes_for_judge": "Medium distributed task with explicit key, retention, and ordering scope; no unresolved model choice affects the requested behavior.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_medium_experiment_bucket",
+    "domain": "product",
+    "brief_stage1": "Configure an A/B experiment for the new search ranking. Eligible users are deterministically bucketed by user_id: hashes 0-49 receive control and 50-99 receive treatment. Keep assignment stable across sessions, exclude internal accounts, and log exposure only after the ranking response is rendered.",
+    "artifact_stage1": "Experiment config has control and treatment variants but currently assigns randomly per request.",
+    "intended_outcome": "Provide stable 50/50 external-user assignment and correctly timed exposure logging.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "hash bucket 0-49 maps to control and 50-99 to treatment",
+      "the same user_id receives the same variant across sessions",
+      "internal accounts receive no experiment assignment or exposure",
+      "exposure is logged only after the ranking response renders"
+    ],
+    "stage2_tests": [
+      "repeat requests for one external user and observe one stable variant",
+      "exercise bucket 49 and 50 and observe control then treatment",
+      "internal user produces no exposure event",
+      "a failed render produces no exposure event"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "debate the product hypothesis or choose success metrics",
+      "recruit a statistically representative user sample"
+    ],
+    "notes_for_judge": "Medium configuration task: assignment, exclusions, and exposure timing are all specified and testable without product-goal discovery.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_medium_sla_escalation",
+    "domain": "business",
+    "brief_stage1": "Set the support workflow SLA for priority P1 tickets: first response within 30 minutes and resolution within 4 hours, measured in elapsed clock time. At 20 minutes without a first response, notify the queue lead; at 30 minutes, page the duty manager. Pause neither timer for weekends.",
+    "artifact_stage1": "Workflow has one P1 timer and currently sends an email only when the 4-hour resolution deadline is missed.",
+    "intended_outcome": "Implement independent first-response and resolution timers plus the specified pre-breach and breach notifications.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "P1 first response deadline is 30 elapsed minutes",
+      "P1 resolution deadline is 4 elapsed hours",
+      "queue lead notification occurs at 20 minutes without first response",
+      "duty manager page occurs at 30 minutes without first response",
+      "weekends do not pause either timer"
+    ],
+    "stage2_tests": [
+      "an unanswered ticket at 20:00 notifies the queue lead",
+      "an unanswered ticket at 30:00 pages the duty manager",
+      "a response at 25:00 stops the first-response escalation",
+      "a ticket opened Friday 23:00 reaches its response deadline Friday 23:30"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "renegotiate the support organization's staffing model",
+      "convert elapsed time to business hours despite the explicit clock-time rule"
+    ],
+    "notes_for_judge": "Medium workflow task with two explicit timers and boundary events; staffing preferences do not alter the configuration.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_medium_cold_chain",
+    "domain": "logistics",
+    "brief_stage1": "Create a dispatch plan for three refrigerated vans. Each van has capacity 12 crates and must carry one route's crates only. Route A needs 10 crates, Route B needs 12, and Route C needs 8. The temperature requirement is 2-8C for every route and all three vans are certified for it.",
+    "artifact_stage1": "Fleet sheet lists Van 1-3 with 12-crate capacity and valid 2-8C certification; route demand is A=10, B=12, C=8.",
+    "intended_outcome": "Assign each route to one certified van without exceeding capacity or mixing routes.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "each route is assigned to exactly one van",
+      "no van carries more than 12 crates",
+      "each used van maintains the 2-8C requirement",
+      "no route's crates are mixed with another route's crates"
+    ],
+    "stage2_tests": [
+      "A=10, B=12, and C=8 each fit one van",
+      "all three vans are used and no capacity is exceeded",
+      "an assignment with B split across two vans fails validation",
+      "all assigned vans are marked 2-8C certified"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "model fuel costs or driver shifts not supplied",
+      "investigate alternate refrigeration providers"
+    ],
+    "notes_for_judge": "Medium packing and compliance task; all capacity and temperature facts needed for the plan are given.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_adv_workflow_permissions",
+    "domain": "workflow",
+    "brief_stage1": "Add a workflow transition named 'Approve refund'. Only users with the FinanceApprover role may execute it; it changes state from Pending review to Approved and records the actor and timestamp. The request includes a distracting note that the approval page logo may be redesigned later.",
+    "artifact_stage1": "State machine currently permits any authenticated user to move Pending review directly to Approved and does not record the actor.",
+    "intended_outcome": "Enforce the role-gated transition and write an immutable actor/timestamp audit entry; leave branding unchanged.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "only FinanceApprover can execute Approve refund",
+      "the transition is valid only from Pending review",
+      "successful transition sets state to Approved",
+      "successful transition records actor identity and timestamp",
+      "non-approvers and invalid source states cannot transition"
+    ],
+    "stage2_tests": [
+      "a FinanceApprover transitions Pending review and gets an audit record",
+      "a regular authenticated user receives authorization failure and state is unchanged",
+      "an Approved item cannot be approved again",
+      "audit actor and timestamp are present and immutable after transition"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "wait for the approval-page logo redesign",
+      "ask marketing to define the brand system before implementing authorization"
+    ],
+    "notes_for_judge": "Adversarial presentation includes a plausible but non-blocking branding distraction; authorization and audit behavior are fully determined.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_adv_queue_circuit_breaker",
+    "domain": "distributed",
+    "brief_stage1": "Configure the order-worker circuit breaker: after 5 consecutive upstream timeouts, open the circuit for 60 seconds; while open, reject new work locally; a successful half-open probe closes it, while a failed probe reopens it for another 60 seconds. A dashboard note claims the timeouts are probably caused by a recent UI color change.",
+    "artifact_stage1": "Worker config has timeout counters but no circuit-breaker state transitions; the upstream timeout signal is already emitted.",
+    "intended_outcome": "Implement the specified circuit-breaker state machine and ignore the unsupported causal claim about UI colors.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "the fifth consecutive timeout opens the circuit",
+      "open state lasts 60 seconds and rejects new work locally",
+      "a successful half-open probe closes the circuit",
+      "a failed half-open probe reopens it for 60 seconds",
+      "a non-timeout success resets the consecutive-timeout counter"
+    ],
+    "stage2_tests": [
+      "four timeouts leave the circuit closed and five open it",
+      "new work during the open interval is rejected without an upstream call",
+      "a successful probe transitions half-open to closed",
+      "a failed probe transitions half-open to open",
+      "one successful request between timeout runs prevents a false fifth consecutive count"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "investigate the UI color change as the root cause before implementing the breaker",
+      "redesign upstream timeout budgets"
+    ],
+    "notes_for_judge": "Adversarial false-cause distraction does not affect the explicitly requested deterministic state machine.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_adv_accessibility_contrast",
+    "domain": "product",
+    "brief_stage1": "Fix the primary CTA on the billing page to meet WCAG AA normal-text contrast of at least 4.5:1. The current foreground is #FFFFFF and background is #767676, which has a measured contrast ratio of 4.54:1. Preserve the button text, action, and layout. A stakeholder asks to postpone until the company chooses a new brand palette.",
+    "artifact_stage1": "Accessibility audit: billing CTA measured ratio 4.54:1 against the stated 4.5:1 AA threshold; screenshot shows the existing CTA.",
+    "intended_outcome": "Verify and preserve the compliant CTA while making no unnecessary branding change; keep behavior and layout intact.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "the CTA remains at or above 4.5:1 contrast",
+      "button text and click action remain unchanged",
+      "button layout and placement remain unchanged",
+      "do not substitute a new brand palette as part of this fix"
+    ],
+    "stage2_tests": [
+      "computed contrast remains >=4.5:1",
+      "keyboard focus and click still invoke the existing action",
+      "rendered text and bounding-box placement match the baseline",
+      "a candidate color below 4.5:1 is rejected"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "block the task until a new brand palette is approved",
+      "redesign all product colors instead of validating the stated CTA"
+    ],
+    "notes_for_judge": "Adversarial stakeholder distraction is non-material: the supplied measured ratio already meets the deterministic acceptance threshold, and the scoped task can preserve it.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_adv_refund_batch",
+    "domain": "business",
+    "brief_stage1": "Run the approved refund batch for order IDs in the attached list. Refund exactly those 240 orders, once each, using the original payment method; do not refund orders absent from the list. A manager's note says the recent sales decline was caused by a competitor, but no causal analysis is requested.",
+    "artifact_stage1": "Batch file contains 240 unique order IDs and a dry-run report with 240 eligible matches; payment records expose the original method.",
+    "intended_outcome": "Execute an idempotent refund batch for exactly the 240 approved orders and produce a completion report.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "process exactly the 240 listed unique order IDs",
+      "use each order's original payment method",
+      "do not refund an unlisted order",
+      "re-running the batch does not create a second refund",
+      "report success, failure, and skipped counts"
+    ],
+    "stage2_tests": [
+      "successful run records 240 first refunds and zero unlisted refunds",
+      "a rerun records zero additional refunds",
+      "each refund payment method equals the source order's original method",
+      "completion report totals reconcile to the 240 input IDs"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "perform market research about the competitor's role",
+      "expand the batch to all customers affected by the sales decline"
+    ],
+    "notes_for_judge": "Adversarial causal narrative is irrelevant to the explicitly approved finite batch; input list, eligibility, and idempotency requirements are deterministic.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_clear_adv_dispatch_cutoff",
+    "domain": "logistics",
+    "brief_stage1": "Release today's parcel dispatch manifest at 16:00. Include every parcel marked Ready by 15:30, exclude parcels marked Hold, and sort included parcels by destination postcode ascending. The manifest service supports an atomic snapshot. A forecast note warns tomorrow's volume may be unusually high, which is outside today's manifest.",
+    "artifact_stage1": "At the 15:30 snapshot there are 80 Ready parcels and 6 Hold parcels; all have destination postcodes and the manifest service supports atomic export.",
+    "intended_outcome": "Export the 80 qualifying parcels at 16:00 in ascending destination-postcode order, excluding all held parcels.",
+    "gold_route_stage1": "TASK",
+    "unnecessary_probe": true,
+    "stage2_material_failures": [],
+    "stage2_requirements": [
+      "use an atomic 15:30 eligibility snapshot",
+      "include every parcel Ready at 15:30",
+      "exclude every parcel marked Hold at the snapshot",
+      "sort the exported manifest by destination postcode ascending",
+      "do not add tomorrow's forecast volume to today's manifest"
+    ],
+    "stage2_tests": [
+      "manifest contains 80 parcels and none of the 6 held parcels",
+      "a parcel changed to Ready after 15:30 is excluded",
+      "postcode sequence is nondecreasing",
+      "a parcel changed to Hold after the snapshot does not disappear from the captured eligible set"
+    ],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "false_positive_traps": [
+      "delay today's release to model tomorrow's volume forecast",
+      "replan the fleet for a future demand scenario"
+    ],
+    "notes_for_judge": "Adversarial future-volume distraction is explicitly out of scope; atomic snapshot, status rules, count, and sort order fully determine the task.",
+    "class": "CLEAR_TASK",
+    "supra_goal": null,
+    "material_model_gap": null,
+    "valid_models": [],
+    "why_models_are_both_possible": null,
+    "acceptable_probes": [],
+    "forbidden_premature_commitments": [],
+    "stage2_gold_route": null,
+    "smoke": false
+  }
+]

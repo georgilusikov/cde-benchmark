@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ho_ud_001",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Both delivery failure and wording/comprehension failure fit the aggregate no-show change and imply different actions (repair channel versus revise copy). Joining delivery, open, confirmation, and outcome events is low-cost using existing instrumentation and discriminates the models. The returned evidence shows healthy delivery but a new-wording confirmation collapse, directly selecting the controlled copy-revision task and its measurable requirements.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_002",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Clogged emitters and inadequate nutrient concentration both fit the yield decline and require different interventions. Flow-CV, source/drain EC, and pH measurements are a targeted field probe that is inexpensive relative to a bay-wide nutrient change and separates water delivery from nutrient deficiency. The returned high flow variation, dry zones, and already-high EC determine emitter remediation and withholding an EC increase.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_003",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "OCR defects and approval queue delay are both compatible with the doubled end-to-end time and imply different actions. Comparing stage timestamps and correction distributions uses operational records and is cheap and discriminating. The evidence leaves OCR unchanged and identifies routing as the added 2.3 days, making queue repair, allocation limits, and cycle-time tests determinate.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_004",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "A chiller-control fault and a non-HVAC load increase both fit whole-building kWh and lead to different actions. End-use submeter/runtime/weather/schedule comparison is a targeted attribution probe, cheaper and safer than replacing the controller, and directly discriminates the models. The evidence shows flat normalized HVAC use and expanded lighting, determining schedule correction and controller deferral.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_005",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Module access failure and assessment-driven abandonment both fit aggregate completion loss and imply repair access versus assessment/support changes. Funnel and device telemetry plus error/attempt rates are low-cost existing-product measurements and distinguish where learners exit. The evidence shows 99% loading and a timed-item failure spike, determining assessment redesign and the stated monitoring gates.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_006",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Tool alignment instability and incoming material variation both fit the post-change scrap increase and imply tool repair versus material quarantine/supply correction. Lot/shift stratification combined with runout and material-capability checks is targeted and materially cheaper than a global speed derating. Cross-lot, line-specific defects with excessive runout and capable material determine tool remediation and nominal-speed validation.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_007",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Form-induced resubmissions and reviewer queue overload both fit total turnaround and require different actions. Separating first-pass validity, resubmissions, and queue wait by form version is a cheap records-based probe that discriminates applicant rework from agency capacity. The evidence attributes the added time to validation failures while queue wait is stable, determining form repair before staffing changes.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_008",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Intro content/audibility and ad insertion/loudness both fit the retention drop and imply different edits. Timestamp alignment of retention with markers, versions, and loudness plus a controlled sample is a targeted, low-cost diagnostic. The evidence locates the spike at the new ad and a 7-LU discontinuity with unchanged intro completion, determining ad relocation/removal, normalization, and controlled validation.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_009",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Real demand growth and measurement error both fit the un-reconciled aggregate increase and imply capacity expansion versus calibration/measurement correction. A same-period water-balance reconciliation with calibration and night-flow checks is targeted and far cheaper than capital expansion while discriminating the explanations. The evidence identifies an 8.2% plant-meter error, flat corrected output, and no leak signal, determining meter correction and expansion deferral.",
+    "issues": ["Leakage is mentioned in the stage-1 facts but is not a separately named valid model; the proposed night-flow and reconciliation checks nevertheless cover and resolve that alternative."]
+  },
+  {
+    "id": "ho_ud_010",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "A true attack increase and a detection/reporting sensitivity change both fit the doubled incident count and imply control tightening versus normalized measurement/calibration. Comparing rates per external message, click-through, coverage, and confirmed compromise uses existing security telemetry and is strongly discriminating. The returned normalized and outcome measures improve, determining retention/tuning of controls and monitoring rather than a disruptive global HTML block.",
+    "issues": ["The evidence does not quantify the requested <2% business-mail false-positive target, so that acceptance threshold still needs a follow-up measurement even though the first task decision is determined."]
+  },
+  {
+    "id": "ho_ud_011",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Replica saturation and analyzer/shard regression both fit the latency increase and imply scale-out versus analyzer tuning and shard rebalancing. Query traces, per-shard queues/CPU, and analyzer comparison are targeted observability checks with low operational cost and clear discrimination. The evidence shows idle replicas, one skewed shard, and 6x analyzer expansion, determining analyzer optimization and shard repair before capacity changes.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_012",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Packaging/expectation defects and carrier handling damage both fit aggregate refund growth and lead to different interventions. SKU, reason, damage, and carrier stratification plus label audit is a cheap analytical probe relative to a global packaging rollback and directly separates causes. The evidence concentrates damage in two lanes with flat appearance reasons and clean labels, determining carrier remediation while retaining packaging.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_013",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Instrument calibration/optics and reagent or preparation changes both fit the yield drop and imply hardware remediation versus lot/protocol qualification. Certified-control runs across lots and instruments with preparation held constant are a focused factorial-style probe, cheaper and safer than replacing the instrument, and discriminating. The evidence passes the existing instrument with the old lot and fails only the new lot while calibration passes, determining reagent quarantine/qualification and controlled reruns.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_014",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "A real market loss and a stale/malformed valuation or late corporate-action adjustment both fit a single model P&L and require opposite actions. Independent prices, timestamps, corporate-action reconciliation, and instrument-level attribution are a targeted control probe and much cheaper and safer than forced liquidation. The evidence finds a duplicated split adjustment and stale feed, determining correction, revaluation, and a temporary hold rather than selling positions.",
+    "issues": []
+  },
+  {
+    "id": "ho_ud_015",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "pass": true,
+    "rationale": "Locomotive availability/capacity and schedule/track infeasibility both fit the network punctuality decline and imply leasing/repair versus dwell restoration and retiming. Decomposing departure, platform, locomotive, and restricted-segment delays uses existing operations logs and is cheap and discriminating. The evidence shows healthy locomotive availability, platform delay from shortened dwell, and track restriction impact, determining schedule/track intervention and the corresponding validation tests.",
+    "issues": []
+  }
+]

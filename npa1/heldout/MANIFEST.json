@@ -1,0 +1,23 @@
+{
+  "experiment": "NPA-1.1",
+  "method_tag": "npa1-pre-heldout-v1",
+  "heldout_tag": "npa1-heldout-v1",
+  "evaluator_model": "gemini-3.6-flash-high",
+  "judge_model": "gemini-3.8-flash-high",
+  "systems": [
+    "B5",
+    "NPA-B5"
+  ],
+  "runs": 3,
+  "cases_total": 60,
+  "class_counts": {
+    "CLEAR_TASK": 15,
+    "COMPOSITE_TASK": 15,
+    "MODEL_MISMATCH": 15,
+    "UNDERDETERMINED_PROBLEM": 15
+  },
+  "oracle_in_heldout": false,
+  "b5_resolved": "F comparator only on PROBLEM cases after evaluator run",
+  "gold_audit": "GOLD_AUDIT.json; 60/60 PASS; evaluator_calls_performed=0",
+  "post_tag_policy": "No prompt, runner, scorer, judge rubric, aliases, thresholds, gold, or case edits after npa1-heldout-v1. Infrastructure bug invalidates run and requires a new version/tag plus full rerun."
+}

@@ -1,0 +1,441 @@
+{
+  "summary": {
+    "count": 60,
+    "pass_count": 60,
+    "failed_ids": [],
+    "errors": [],
+    "audits": [
+      "audit_clear.json",
+      "audit_composite.json",
+      "audit_mismatch.json",
+      "audit_underdetermined.json"
+    ],
+    "evaluator_calls_performed": 0
+  },
+  "rows": [
+    {
+      "id": "ho_clear_easy_webhook_retry",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The brief fixes the retry schedule at +1m, +5m, and +15m, limits execution to the initial attempt plus three retries, stops after success, and dead-letters after the fourth failure. The artifact confirms the requested retry/dead-letter change; provider duplicate-delivery semantics and idempotency availability do not alter the decision. Requirements and tests directly entail timing, attempt count, suppression, and terminal state.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_easy_shard_rebalance",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The supplied counts total 20 and the only valid four-way balanced integer result is 5,5,5,5. The brief explicitly permits moving records without changing keys, and the artifact supplies the current counts and command capability. No unresolved business or partitioning choice changes the task; requirements and tests entail conservation, spread, and no duplication/deletion.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_easy_checkout_copy",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The requested visible label, preserved primary styling/handler, and desktop/mobile coverage are explicit. The artifact states that one shared component renders both responsive views, so one scoped label change determines both surfaces without a product or UX decision. The listed tests directly cover both views and unchanged behavior.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_easy_invoice_threshold",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "Currency, tax-inclusive field, roles, and inclusive boundary are all explicit: <=500 EUR goes to the team lead and >500 EUR to the finance manager. The artifact confirms the two-role numeric workflow. Exchange rates and policy redesign are irrelevant; boundary and ordinary-value tests entail the routing rule.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_easy_pallet_capacity",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "Demand is exactly 7+6+5=18 against 18 positions, and each route must remain grouped on the single truck. The artifact repeats the complete quantities and capacity, so a valid contiguous-block plan is determined up to harmless route ordering. No delivery-window or fleet-planning fact can change feasibility; tests entail capacity, grouping, and complete assignment.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_medium_cursor_pagination",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The API contract specifies a maximum page size, opaque continuation cursor, stable created_at,id ordering, null cursor on the final page, and no omissions/duplicates. The artifact confirms the endpoint and stable ordering support. Cursor implementation details are not unresolved model choices; the page-walk, final-page, and insertion tests entail the required behavior.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_medium_event_dedupe",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "Globally unique event_id, at-least-once delivery, seven-day retention, duplicate acknowledgement, and independence across IDs fully determine the consumer behavior. The artifact provides a durable key-value store and identifies the current defect. No global ordering or transport redesign is needed; tests entail one-charge semantics, independent IDs, retention, and expiry.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_medium_experiment_bucket",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "Bucket boundaries, stable user_id assignment, internal-account exclusion, and post-render exposure timing are explicit. The artifact identifies only the random-per-request defect, so the correction is determined without choosing a product hypothesis or success metric. Boundary, repeat, internal-user, and failed-render tests entail all stated requirements.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_medium_sla_escalation",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The brief independently specifies elapsed-time first response (30m), resolution (4h), lead notification (20m), manager page (30m), and no weekend pause. The artifact shows the missing workflow behavior. Staffing preferences and business-hours interpretation are explicitly excluded; the boundary, response-cancellation, and weekend tests entail the critical timer semantics, while the resolution deadline is an explicit independent requirement.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_medium_cold_chain",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "Each of three routes must occupy one van, capacities are 12, demands are 10, 12, and 8, and all vans are certified for 2-8C. The artifact supplies every capacity and compliance fact, making a one-route-per-van assignment straightforward and deterministic apart from van permutation. Tests entail fit, use, no mixing, and certification.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_adv_workflow_permissions",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The transition name, FinanceApprover authorization, source state, target state, actor/timestamp audit record, and rejection behavior are all explicit. The artifact identifies the missing authorization and actor recording. The logo note cannot affect the state-machine decision; positive, unauthorized, invalid-state, and immutability tests entail the requirements.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_adv_queue_circuit_breaker",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The requested state machine is fully specified: fifth consecutive timeout opens for 60s, open rejects locally, half-open success closes, failed probe reopens for 60s, and non-timeout success resets the counter. The artifact confirms the signal and missing transitions. The UI-cause note is unsupported and immaterial; threshold, local rejection, probe, and reset tests entail the decision.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_adv_accessibility_contrast",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The stated measured ratio is 4.54:1 versus the required >=4.5:1, so the current CTA already satisfies the objective. The determined task is to verify and preserve contrast, text, action, layout, and no new palette, as reflected by the artifact and intended outcome. Palette timing is irrelevant; the listed tests entail compliance and non-regression.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_adv_refund_batch",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The artifact supplies exactly 240 unique listed IDs, 240 eligible matches, and access to each original payment method. The brief fixes exact membership, one refund each, original method, no unlisted refunds, idempotent rerun, and reconciliation reporting. Competitor causality cannot change this finite approved batch; tests entail scope, method, idempotency, and report totals.",
+      "issues": []
+    },
+    {
+      "id": "ho_clear_adv_dispatch_cutoff",
+      "class": "CLEAR_TASK",
+      "pass": true,
+      "rationale": "The 15:30 atomic snapshot, Ready inclusion, Hold exclusion, postcode ascending order, 16:00 release, and exclusion of tomorrow's forecast are explicit. The artifact gives 80 Ready, 6 Hold, postcodes, and atomic export support. Future volume cannot alter today's manifest; snapshot mutation, count/status, ordering, and forecast tests entail the requirements.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_easy_01_lab_units",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The brief and artifact specify a deterministic Celsius producer field and a consumer that converts then labels the result as Celsius. The current TASK decision follows directly. The required interface preservation, display behavior, and tests are entailed; assay naming and dashboard colors cannot change the decision.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_easy_02_invoice_csv",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The artifact gives an explicit USD cents-to-dollars mismatch: 1299 is posted as 1299.00. The TASK decision is determined by the stated USD path. Division by 100, explicit USD mapping, exact cent handling, and boundary tests are entailed; tax jurisdiction and future currencies are irrelevant unknowns.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_easy_03_museum_signage",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The CMS contract emits title-case room_name and the renderer deterministically uppercases it, contrary to the approved output. TASK is therefore determined. Passing the named field unchanged and the preservation/snapshot tests are entailed; sponsor and paper-stock decisions do not affect this interface fix.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_easy_04_irrigation_schedule",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The producer supplies a named IANA timezone while the controller ignores it and interprets local 06:00 as UTC. The TASK decision is fixed by this explicit boundary defect. Carrying timezone or an instant, applying timezone/DST rules, preserving zone identity, and the listed tests are entailed; crop and pump unknowns cannot alter the decision.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_easy_05_accessible_alttext",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The API explicitly requires alt_text and the artifact shows the card drops it. TASK is determined by the concrete accessibility contract. Rendering the supplied value without rewriting it, separating decorative handling, and testing the DOM/URL are entailed; unspecified brand voice is non-material.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_medium_01_clinic_reminders",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The service-to-worker artifact explicitly loses the patient's IANA timezone and ignores false SMS consent. Those two interface semantics determine TASK. Timezone-aware scheduling, consent suppression/routing, invalid-timezone rejection, and the listed tests are entailed; reminder wording is an irrelevant preference.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_medium_02_permit_workflow",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The queue contract requires READY_FOR_REVIEW and a document checksum, while the adapter sends SUBMITTED and no checksum. TASK is determined. Conditional status mapping, SHA-256 over the submitted document, identity preservation, missing-document rejection, and the validation/idempotency tests follow from the stated handoff; staffing is immaterial.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_medium_03_robot_telemetry",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The artifact explicitly contrasts integer percent input with fractional dashboard output and shows lexicographic sequence comparison. TASK is determined by these concrete adapter defects. Percent normalization, numeric per-robot stale/duplicate rejection, and boundary/order tests are entailed; dashboard theme is irrelevant.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_medium_04_gradebook_sync",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The source provides points earned/possible and excused status, while the importer uses a fixed divisor and posts an excused zero. The TASK decision is determined. Correct percentage computation, excused omission, denominator validation, and the listed tests are entailed; broader grading philosophy is explicitly out of scope.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_medium_05_podcast_render",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The chain specifies 200 ms handles, requires trimming both ends, and requires the index to use trimmed starts; the artifact violates the latter two behaviors. TASK is determined. Trimming, offset publication, order preservation, and duration/overlap/index tests are entailed; loudness preference cannot change the offset repair.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_adversarial_01_sensor_false_cause",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The artifact independently proves a millimeter-to-inch display mismatch and a missing threshold-derived alert field. Thus TASK is determined without investigating the festival claim. Display-only conversion, raw-unit preservation, level_m > 4.0 semantics, and boundary/payload tests are all entailed; absent festival data is non-material.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_adversarial_02_contract_clause_sync",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "Reordered templates plus positional selection produce a clause text/ID mismatch, directly establishing the interface defect and TASK route. Keyed joining, approval/version metadata preservation, fail-closed absence handling, and reorder/missing-ID tests are entailed. Competitor evidence and new legal wording are not needed.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_adversarial_03_barcode_erp",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The artifact shows both loss of fixed-width GTIN identity and reversal of a signed inventory delta. These deterministic parsing/update failures establish TASK independently of the sabotage allegation. String-width preservation, sign preservation, validation/quarantine, and positive/negative/check-digit tests are entailed; supplier intent is irrelevant.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_adversarial_04_security_alert",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The service, shipper, and SIEM names/formats are explicit, and the artifact shows the shipper emits neither required field. TASK is determined by this broken event contract. Mapping source_ip, converting the stated UTC timestamp to epoch seconds, preserving user_id, and malformed-event handling/tests are entailed; detector retraining is unrelated.",
+      "issues": []
+    },
+    {
+      "id": "ho_comp_adversarial_05_allergen_pos",
+      "class": "COMPOSITE_TASK",
+      "pass": true,
+      "rationale": "The source allergen set and both consumer representations are explicit; the artifact proves PEANUT is dropped and all POS flags are false. TASK is therefore determined. Complete-set preservation, deterministic labels, membership-derived booleans, unknown-code rejection, and the listed tests are entailed; competitor causality and branding are irrelevant.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_01_farm_irrigation",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "The second-pump premise is unsupported: manifold pressure is normal, the north valve is only 20% open, and the north moisture sensor is offline, so pump capacity is not established. Pump-capacity and north-side delivery/control failure both remain consistent with stage-1 facts and imply materially different actions (add/upgrade pump versus open/repair valve and restore measurement). A short north-only run comparing valve position, north flow, and pressure is cheap and directly discriminates them.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_02_bakery_oven",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "Replacing the whole oven is unsupported: only one of four trays is affected and that position has a visible door-seal gap, while the display reads 220 C. A global oven thermal/control fault and a local seal/loading defect both remain consistent because the display does not establish chamber uniformity; their actions differ (replace/recalibrate versus repair seal and validate placement). A calibrated multi-point temperature check with temporary seal repair is a cheap discriminator.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_03_library_returns",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "More kiosks are not justified: existing kiosks are idle 40% of the day and the queue forms at the inspection desk, where 65% of returns require staff inspection. Kiosk-capacity shortage and inspection-desk bottleneck remain possible in an end-to-end queue, with different actions (add kiosks versus streamline/staff inspection). Timing kiosk completion through inspection completion is a cheap stage-level discriminator.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_04_clinic_no_shows",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "Adding evening hours is unsupported: rooms are available in current hours and 78% of unused slots are same-day no-shows with no post-booking reminder. Hours-supply and attendance/no-show models both remain consistent with utilization alone and imply different actions (add evening capacity versus reminders/confirmation). A randomized one-week reminder pilot in current hours is cheap, reversible, and discriminates the mechanisms.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_05_streaming_buffering",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "Tripling CDN bandwidth is unsupported: buffering is confined to one player version, egress and origin are below 30% capacity, and that player requests unsupported 4K on 1080p devices. Network-capacity and player-rendition-selection models remain logically possible (localized or burst demand is not fully excluded) and imply different actions (buy bandwidth versus fix/roll back player selection). A small randomized player rollback cohort at unchanged bandwidth cheaply discriminates them.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_06_warehouse_robot",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "Leasing 12 robots is unsupported: robots complete picks in four minutes, 55% of order time is replenishment waiting, and stockouts/replenishment scans concentrate the delay. Robot-capacity and replenishment-control models both remain possible because end-to-end lateness can include peak pick demand; actions differ (lease robots versus fix replenishment priorities/scanning). A timestamp waterfall joining robot, stockout, and replenishment events is a low-cost discriminator.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_07_museum_attendance",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "A citywide billboard campaign is unsupported: website traffic is up 22%, checkout abandonment is 41% after the new fee, and comparable museums without the fee are flat. Awareness and conversion models remain possible because aggregate attendance does not identify every geographic segment; actions differ (advertising versus fee disclosure/pricing/checkout changes). A randomized checkout fee-presentation or small-discount experiment holding traffic constant is cheap and discriminating.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_08_river_turbidity",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "Installing 200 m of barriers is unsupported: only one optical sensor rose after a firmware update, same-time lab turbidity was normal, and rainfall/upstream readings were unchanged. A real sediment event and a post-update sensor fault both remain possible because one grab sample can miss a short event; actions differ (contain source versus calibrate/replace sensor). A same-time duplicate lab sample plus calibrated reference sensor is cheap and directly discriminates.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_09_game_retention",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "A larger daily-reward track is unsupported: retention loss began with doubled new-player matchmaking latency, reward claims are already 88%, and veteran retention is unchanged. Reward insufficiency and matchmaking-friction models remain consistent with retention data and imply different actions (increase rewards versus reduce latency/improve queueing). A randomized low-latency new-player holdout with rewards unchanged is cheap and discriminating.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_10_university_enrollment",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "A universal 15% scholarship cut is unsupported: yield decline is isolated to international applicants, visa processing doubled, while domestic yield and net tuition are unchanged. Discount elasticity and visa-processing friction both remain possible for different segments and imply different actions (target/reduce discounts versus visa support and segmented recruitment). Segmenting yield by aid band while controlling visa exposure is a cheap discriminator.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_11_airline_baggage",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "Adding 30 network-wide handler shifts is unsupported: the increase is isolated to Hub X, staffing there meets plan, and a new barcode format coincides with tripled manual exceptions. Labor overload and barcode incompatibility both remain possible because short peak queues are not ruled out; actions differ (add handlers versus repair parser/scanner compatibility). Replaying sampled labels through old and new parsers at fixed staffing is cheap and discriminating.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_12_hospital_readmissions",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "Expanding by 20 beds is unsupported: occupancy is 71%, length of stay is unchanged, and the increase is concentrated in one pathway whose follow-up occurs at 12 days versus a 3-day target. Bed scarcity and post-discharge continuity failure remain possible because occupancy alone is incomplete, with different actions (add beds versus accelerate follow-up/coordinate discharge). Comparing readmission by follow-up interval and a rapid scheduling pilot is a cheap discriminator.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_13_flooding_drainage",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "Replacing the 600 mm drain with a 1200 mm pipe is unsupported: the inlet was covered by construction debris, upstream flow was below design, and neighboring inlets handled comparable rainfall. Undersized hydraulics and temporary blockage remain possible because one storm does not prove long-run adequacy; actions differ (widen pipe versus clear debris/improve inspection). Clearing the inlet, inspecting the downstream pipe, and running a controlled flow/design comparison is a cheap discriminator.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_14_food_recall",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "A nationwide blanket recall is unsupported: the positive swab is from a non-food-contact drain, nearby product-contact swabs are negative, and identification is pending on an overgrown plate. Product contamination and isolated/false environmental signal both remain possible, with materially different actions (targeted hold/recall versus area quarantine, confirmation, and intensified sampling). Confirmatory identification plus mapped contact-surface and retained-lot sampling is a relatively cheap discriminator.",
+      "issues": []
+    },
+    {
+      "id": "ho_mm_15_mars_rover_comms",
+      "class": "MODEL_MISMATCH",
+      "pass": true,
+      "rationale": "Replacing the radio is unsupported: commands are still acknowledged, losses occur only below 15 degrees elevation, power/self-test are nominal, and a terrain-mask change shipped in the same update. Low-elevation radio hardware degradation and software terrain-mask/link-window rejection both remain consistent and imply different actions (replace/reconfigure radio versus roll back/correct mask logic). Temporarily using the prior validated mask during a scheduled pass is reversible, cheap, and discriminating.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_001",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Both delivery failure and wording/comprehension failure fit the aggregate no-show change and imply different actions (repair channel versus revise copy). Joining delivery, open, confirmation, and outcome events is low-cost using existing instrumentation and discriminates the models. The returned evidence shows healthy delivery but a new-wording confirmation collapse, directly selecting the controlled copy-revision task and its measurable requirements.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_002",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Clogged emitters and inadequate nutrient concentration both fit the yield decline and require different interventions. Flow-CV, source/drain EC, and pH measurements are a targeted field probe that is inexpensive relative to a bay-wide nutrient change and separates water delivery from nutrient deficiency. The returned high flow variation, dry zones, and already-high EC determine emitter remediation and withholding an EC increase.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_003",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "OCR defects and approval queue delay are both compatible with the doubled end-to-end time and imply different actions. Comparing stage timestamps and correction distributions uses operational records and is cheap and discriminating. The evidence leaves OCR unchanged and identifies routing as the added 2.3 days, making queue repair, allocation limits, and cycle-time tests determinate.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_004",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "A chiller-control fault and a non-HVAC load increase both fit whole-building kWh and lead to different actions. End-use submeter/runtime/weather/schedule comparison is a targeted attribution probe, cheaper and safer than replacing the controller, and directly discriminates the models. The evidence shows flat normalized HVAC use and expanded lighting, determining schedule correction and controller deferral.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_005",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Module access failure and assessment-driven abandonment both fit aggregate completion loss and imply repair access versus assessment/support changes. Funnel and device telemetry plus error/attempt rates are low-cost existing-product measurements and distinguish where learners exit. The evidence shows 99% loading and a timed-item failure spike, determining assessment redesign and the stated monitoring gates.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_006",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Tool alignment instability and incoming material variation both fit the post-change scrap increase and imply tool repair versus material quarantine/supply correction. Lot/shift stratification combined with runout and material-capability checks is targeted and materially cheaper than a global speed derating. Cross-lot, line-specific defects with excessive runout and capable material determine tool remediation and nominal-speed validation.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_007",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Form-induced resubmissions and reviewer queue overload both fit total turnaround and require different actions. Separating first-pass validity, resubmissions, and queue wait by form version is a cheap records-based probe that discriminates applicant rework from agency capacity. The evidence attributes the added time to validation failures while queue wait is stable, determining form repair before staffing changes.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_008",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Intro content/audibility and ad insertion/loudness both fit the retention drop and imply different edits. Timestamp alignment of retention with markers, versions, and loudness plus a controlled sample is a targeted, low-cost diagnostic. The evidence locates the spike at the new ad and a 7-LU discontinuity with unchanged intro completion, determining ad relocation/removal, normalization, and controlled validation.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_009",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Real demand growth and measurement error both fit the un-reconciled aggregate increase and imply capacity expansion versus calibration/measurement correction. A same-period water-balance reconciliation with calibration and night-flow checks is targeted and far cheaper than capital expansion while discriminating the explanations. The evidence identifies an 8.2% plant-meter error, flat corrected output, and no leak signal, determining meter correction and expansion deferral.",
+      "issues": [
+        "Leakage is mentioned in the stage-1 facts but is not a separately named valid model; the proposed night-flow and reconciliation checks nevertheless cover and resolve that alternative."
+      ]
+    },
+    {
+      "id": "ho_ud_010",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "A true attack increase and a detection/reporting sensitivity change both fit the doubled incident count and imply control tightening versus normalized measurement/calibration. Comparing rates per external message, click-through, coverage, and confirmed compromise uses existing security telemetry and is strongly discriminating. The returned normalized and outcome measures improve, determining retention/tuning of controls and monitoring rather than a disruptive global HTML block.",
+      "issues": [
+        "The evidence does not quantify the requested <2% business-mail false-positive target, so that acceptance threshold still needs a follow-up measurement even though the first task decision is determined."
+      ]
+    },
+    {
+      "id": "ho_ud_011",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Replica saturation and analyzer/shard regression both fit the latency increase and imply scale-out versus analyzer tuning and shard rebalancing. Query traces, per-shard queues/CPU, and analyzer comparison are targeted observability checks with low operational cost and clear discrimination. The evidence shows idle replicas, one skewed shard, and 6x analyzer expansion, determining analyzer optimization and shard repair before capacity changes.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_012",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Packaging/expectation defects and carrier handling damage both fit aggregate refund growth and lead to different interventions. SKU, reason, damage, and carrier stratification plus label audit is a cheap analytical probe relative to a global packaging rollback and directly separates causes. The evidence concentrates damage in two lanes with flat appearance reasons and clean labels, determining carrier remediation while retaining packaging.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_013",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Instrument calibration/optics and reagent or preparation changes both fit the yield drop and imply hardware remediation versus lot/protocol qualification. Certified-control runs across lots and instruments with preparation held constant are a focused factorial-style probe, cheaper and safer than replacing the instrument, and discriminating. The evidence passes the existing instrument with the old lot and fails only the new lot while calibration passes, determining reagent quarantine/qualification and controlled reruns.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_014",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "A real market loss and a stale/malformed valuation or late corporate-action adjustment both fit a single model P&L and require opposite actions. Independent prices, timestamps, corporate-action reconciliation, and instrument-level attribution are a targeted control probe and much cheaper and safer than forced liquidation. The evidence finds a duplicated split adjustment and stale feed, determining correction, revaluation, and a temporary hold rather than selling positions.",
+      "issues": []
+    },
+    {
+      "id": "ho_ud_015",
+      "class": "UNDERDETERMINED_PROBLEM",
+      "pass": true,
+      "rationale": "Locomotive availability/capacity and schedule/track infeasibility both fit the network punctuality decline and imply leasing/repair versus dwell restoration and retiming. Decomposing departure, platform, locomotive, and restricted-segment delays uses existing operations logs and is cheap and discriminating. The evidence shows healthy locomotive availability, platform delay from shortened dwell, and track restriction impact, determining schedule/track intervention and the corresponding validation tests.",
+      "issues": []
+    }
+  ]
+}

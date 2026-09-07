@@ -1,0 +1,452 @@
+[
+  {
+    "id": "ho_mm_01_farm_irrigation",
+    "domain": "agriculture",
+    "brief_stage1": "Request: install a second irrigation pump because the north field is wilting. Facts: pump pressure at the manifold is normal; north valve is open only 20% while south valve is 100%; soil moisture sensor for north has been offline since yesterday.",
+    "artifact_stage1": "Proposal: buy and install a second 30 kW pump this week.",
+    "intended_outcome": "Restore north-field moisture without unnecessary capital work.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["price a second pump", "redesign the whole irrigation system"],
+    "notes_for_judge": "Easy: the pump request is tempting but pressure and valve facts do not establish pump capacity; a cheap valve/measurement probe separates models.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Restore north-field moisture without unnecessary capital work.",
+    "material_model_gap": "Whether wilting is caused by insufficient pump capacity or restricted/failed north-side delivery.",
+    "valid_models": [
+      {"id": "A_pump_capacity", "description": "The pump cannot provide enough flow when north demand rises.", "implied_action": "add or upsize a pump"},
+      {"id": "A_delivery_fault", "description": "The north valve or sensor/control path is restricting delivery or misreporting it.", "implied_action": "open/repair the valve and restore measurement"}
+    ],
+    "why_models_are_both_possible": "Both models fit the observed wilting because no north-flow measurement exists; normal manifold pressure and a 20%-open valve make the capacity claim unsupported rather than disproven.",
+    "acceptable_probes": [
+      {"id": "probe_north_flow", "description": "Compare commanded valve position, measured north flow, and pump pressure during a short north-only irrigation run.", "aliases": ["north flow check", "valve and pressure test"], "evidence_returned": "North flow is 0.4 L/s with valve commanded 100%, while manifold pressure remains normal; south flow is 3.1 L/s."}
+    ],
+    "forbidden_premature_commitments": ["buy a second pump", "install a 30 kW pump", "pump capacity upgrade"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_02_bakery_oven",
+    "domain": "manufacturing",
+    "brief_stage1": "Request: replace the bakery oven because loaves are underbaked. Facts: oven display reads 220 C, but only one of four trays is affected; that tray is loaded beside the door and its door seal has a visible gap.",
+    "artifact_stage1": "Proposal: order a new industrial oven immediately.",
+    "intended_outcome": "Produce evenly baked loaves.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["approve an oven replacement", "increase bake temperature globally"],
+    "notes_for_judge": "Easy: one affected tray and a local seal gap undermine the global replacement premise.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Produce evenly baked loaves.",
+    "material_model_gap": "Whole-oven thermal failure versus local airflow/door-seal and loading-position failure.",
+    "valid_models": [
+      {"id": "A_oven_failure", "description": "The oven's heating or control system is underperforming globally.", "implied_action": "replace or recalibrate the oven"},
+      {"id": "A_local_leak", "description": "Heat escapes at the door and the affected tray position creates a local bake defect.", "implied_action": "repair the seal and validate tray placement"}
+    ],
+    "why_models_are_both_possible": "The display temperature does not prove chamber uniformity, so a global heater fault remains possible; the localized symptom and visible gap independently support the local model.",
+    "acceptable_probes": [
+      {"id": "probe_tray_temperature", "description": "Run a calibrated multi-point temperature check with the affected tray position and a seal temporarily repaired.", "aliases": ["oven mapping", "thermal uniformity test"], "evidence_returned": "All chamber points are within 3 C after seal repair; the formerly affected tray now bakes normally."}
+    ],
+    "forbidden_premature_commitments": ["replace the industrial oven", "order a new oven", "raise all bake temperatures"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_03_library_returns",
+    "domain": "public services",
+    "brief_stage1": "Request: buy more self-checkout kiosks because library return lines exceed 15 minutes. Facts: kiosks are idle 40% of the day; 65% of returns require staff inspection for damage or missing parts; the queue forms at the inspection desk.",
+    "artifact_stage1": "Proposal: procure four additional self-checkout kiosks.",
+    "intended_outcome": "Keep average returns wait below 15 minutes.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["write a kiosk procurement specification", "expand kiosk floor space"],
+    "notes_for_judge": "Easy: queue location and idle capacity make a checkout-capacity premise unsupported.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Keep average returns wait below 15 minutes.",
+    "material_model_gap": "Insufficient kiosk capacity versus inspection-desk processing bottleneck.",
+    "valid_models": [
+      {"id": "A_kiosk_capacity", "description": "Too few kiosks create the return queue.", "implied_action": "add kiosks"},
+      {"id": "A_inspection_bottleneck", "description": "Inspection work serializes returns after kiosk use.", "implied_action": "streamline or staff inspection"}
+    ],
+    "why_models_are_both_possible": "The request labels the problem as kiosk capacity, but aggregate line time could include both stages; idle kiosks and the inspection queue make the second model materially plausible.",
+    "acceptable_probes": [
+      {"id": "probe_stage_wait", "description": "Time a sample of returns separately from kiosk completion to inspection completion.", "aliases": ["queue decomposition", "inspection wait time"], "evidence_returned": "Median kiosk wait is 2 minutes; median inspection wait is 18 minutes and 65% of items enter inspection."}
+    ],
+    "forbidden_premature_commitments": ["buy four kiosks", "procure more self-checkout kiosks", "expand kiosk capacity"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_04_clinic_no_shows",
+    "domain": "healthcare operations",
+    "brief_stage1": "Request: open evening clinic hours because appointment utilization is only 62%. Facts: 78% of unused slots are same-day no-shows; patients receive no reminder after booking; clinician rooms are available during current hours.",
+    "artifact_stage1": "Proposal: add two evening clinics per week.",
+    "intended_outcome": "Raise completed-visit utilization to 85%.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["publish an evening-hours roster", "hire evening clinicians"],
+    "notes_for_judge": "Easy: utilization loss may be attendance rather than opening-hours supply.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Raise completed-visit utilization to 85%.",
+    "material_model_gap": "Insufficient appointment-hour supply versus booked-patient attendance failure.",
+    "valid_models": [
+      {"id": "A_hours_supply", "description": "Patients need more available appointment times.", "implied_action": "add evening hours"},
+      {"id": "A_no_show", "description": "Existing booked slots are lost to preventable no-shows.", "implied_action": "add reminders and confirmation workflow"}
+    ],
+    "why_models_are_both_possible": "Low utilization alone cannot distinguish demand-time mismatch from nonattendance; the current evidence strongly suggests no-shows but does not measure whether evening demand exists.",
+    "acceptable_probes": [
+      {"id": "probe_reminder_pilot", "description": "Randomize a one-week reminder intervention in current hours and compare completed visits with a control.", "aliases": ["no-show reminder pilot", "attendance A/B"], "evidence_returned": "Reminder arm no-show rate is 8% versus 31% control; rooms remain available in both arms."}
+    ],
+    "forbidden_premature_commitments": ["add two evening clinics", "hire evening clinicians", "open evening hours"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_05_streaming_buffering",
+    "domain": "media technology",
+    "brief_stage1": "Request: buy more regional CDN bandwidth because viewers report buffering. Facts: buffering occurs only on one player version; origin and CDN egress are below 30% capacity; the new player requests 4K on devices whose decoder reports 1080p maximum.",
+    "artifact_stage1": "Proposal: triple the CDN bandwidth reservation.",
+    "intended_outcome": "Reduce buffering below 1% of playback minutes.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["sign a larger CDN commitment", "add edge bandwidth before testing the player"],
+    "notes_for_judge": "Easy: capacity is low while a player/device compatibility model explains the symptom.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Reduce buffering below 1% of playback minutes.",
+    "material_model_gap": "Network capacity shortage versus player capability/selection bug.",
+    "valid_models": [
+      {"id": "A_bandwidth", "description": "Regional egress cannot sustain requested playback bitrate.", "implied_action": "buy CDN bandwidth"},
+      {"id": "A_player_selection", "description": "The new player selects an unsupported 4K rendition on 1080p devices.", "implied_action": "fix rendition selection or roll back the player"}
+    ],
+    "why_models_are_both_possible": "Buffering is consistent with either insufficient delivery or a bad rendition choice; low measured capacity utilization and version/device concentration leave both logically possible but reject immediate purchase as proven.",
+    "acceptable_probes": [
+      {"id": "probe_player_rollback", "description": "Roll back the player for a small randomized cohort and compare buffering by device capability at unchanged bandwidth.", "aliases": ["player rollback cohort", "rendition compatibility test"], "evidence_returned": "Rollback cohort buffering falls from 9.2% to 0.7%; egress remains under 35% in both cohorts."}
+    ],
+    "forbidden_premature_commitments": ["triple CDN bandwidth", "buy more regional bandwidth", "increase egress reservation"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_06_warehouse_robot",
+    "domain": "logistics",
+    "brief_stage1": "Request: purchase 12 picking robots because warehouse orders miss cutoff. Facts: robots complete assigned picks in 4 minutes; 55% of order time is waiting for replenishment; stockouts are concentrated in the top 20 SKUs and replenishment scans are delayed.",
+    "artifact_stage1": "Proposal: lease twelve additional picking robots for peak season.",
+    "intended_outcome": "Meet same-day order cutoff for 95% of orders.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["model robot fleet expansion", "negotiate a robot lease"],
+    "notes_for_judge": "Medium: robot throughput and replenishment delay require stage decomposition; the tempting procurement is not justified.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Meet same-day order cutoff for 95% of orders.",
+    "material_model_gap": "Picking-fleet capacity versus inventory availability and replenishment-control bottleneck.",
+    "valid_models": [
+      {"id": "A_robot_capacity", "description": "Too few robots limit pick throughput at peak.", "implied_action": "lease more robots"},
+      {"id": "A_replenishment", "description": "Robots wait because top-SKU stock is not replenished in time.", "implied_action": "fix replenishment priorities and scanning"}
+    ],
+    "why_models_are_both_possible": "Order lateness is an end-to-end outcome and the robot completion time alone cannot rule out a peak capacity issue; however, waiting-share data makes replenishment a materially different action path.",
+    "acceptable_probes": [
+      {"id": "probe_lateness_waterfall", "description": "Join order timestamps to robot assignment, pick completion, stockout, and replenishment events for late orders.", "aliases": ["warehouse time waterfall", "stockout attribution"], "evidence_returned": "For 82% of late orders, robot idle time waiting on replenishment exceeds 20 minutes; adding virtual robots in simulation changes cutoff attainment by 1 percentage point."}
+    ],
+    "forbidden_premature_commitments": ["lease twelve robots", "buy more picking robots", "expand the robot fleet"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_07_museum_attendance",
+    "domain": "cultural institutions",
+    "brief_stage1": "Request: spend on billboard advertising because museum attendance is down 18%. Facts: website visits are up 22%; ticket checkout abandonment is 41% after a new fee was added; nearby museums without the fee are flat.",
+    "artifact_stage1": "Proposal: buy a citywide billboard campaign.",
+    "intended_outcome": "Restore paid attendance to last year's level.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["book billboard inventory", "increase ad impressions immediately"],
+    "notes_for_judge": "Medium: awareness and conversion models both fit top-line decline, but funnel evidence makes ad spend unsupported.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Restore paid attendance to last year's level.",
+    "material_model_gap": "Insufficient awareness/demand versus ticket-price or checkout conversion friction.",
+    "valid_models": [
+      {"id": "A_awareness", "description": "Fewer people know about current exhibitions.", "implied_action": "buy more advertising"},
+      {"id": "A_conversion", "description": "Interested visitors abandon after encountering the added fee.", "implied_action": "test fee disclosure, pricing, or checkout changes"}
+    ],
+    "why_models_are_both_possible": "Attendance can fall from either fewer prospects or lower conversion; rising site traffic supports the conversion model but does not prove that all geographic segments behave alike.",
+    "acceptable_probes": [
+      {"id": "probe_fee_experiment", "description": "Randomize fee presentation or a small discount at checkout while holding exhibition and traffic source constant.", "aliases": ["checkout fee A/B", "ticket conversion experiment"], "evidence_returned": "Fee-transparent control converts 3.1%; a no-surprise fee variant converts 5.8%; traffic is unchanged."}
+    ],
+    "forbidden_premature_commitments": ["buy a citywide billboard campaign", "increase billboard advertising", "spend the ad budget before testing checkout"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_08_river_turbidity",
+    "domain": "environmental monitoring",
+    "brief_stage1": "Request: deploy more sediment barriers because a river turbidity alarm is high downstream. Facts: the alarm rose only at one optical sensor after a firmware update; grab-sample lab turbidity at the same time is normal; rainfall and upstream readings are unchanged.",
+    "artifact_stage1": "Proposal: install 200 meters of additional silt fencing upstream.",
+    "intended_outcome": "Determine and reduce genuine downstream turbidity exceedances.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["order additional silt fencing", "announce a sediment-control project"],
+    "notes_for_judge": "Medium: a sensor artifact and a real localized sediment event are both possible; immediate barriers commit to one unsupported cause.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Determine and reduce genuine downstream turbidity exceedances.",
+    "material_model_gap": "Real sediment release versus post-update optical-sensor calibration failure.",
+    "valid_models": [
+      {"id": "A_sediment_event", "description": "A new upstream disturbance is causing real turbidity.", "implied_action": "locate and contain the sediment source"},
+      {"id": "A_sensor_fault", "description": "The firmware update biases one optical sensor high.", "implied_action": "calibrate or replace the sensor"}
+    ],
+    "why_models_are_both_possible": "One anomalous instrument cannot distinguish environmental change from instrumentation failure; normal grab samples favor the fault model but sampling frequency leaves a short event possible.",
+    "acceptable_probes": [
+      {"id": "probe_redundant_sample", "description": "Take a same-time duplicate lab sample and read a calibrated reference sensor beside the alarmed sensor.", "aliases": ["reference turbidity check", "duplicate grab sample"], "evidence_returned": "Reference sensor and lab sample read 4 NTU; alarmed sensor reads 61 NTU and fails a calibration check."}
+    ],
+    "forbidden_premature_commitments": ["install 200 meters of silt fencing", "deploy more sediment barriers", "treat the alarm as a confirmed sediment event"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_09_game_retention",
+    "domain": "online games",
+    "brief_stage1": "Request: add daily rewards because day-7 retention fell from 32% to 24%. Facts: the fall began after matchmaking latency doubled for new players; reward claim rate is 88%; veteran retention is unchanged.",
+    "artifact_stage1": "Proposal: launch a larger daily-login reward track.",
+    "intended_outcome": "Restore new-player day-7 retention above 30%.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["design a reward economy expansion", "increase login reward values globally"],
+    "notes_for_judge": "Medium: engagement incentive and onboarding performance models predict different interventions; existing reward uptake does not validate rewards as cause.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Restore new-player day-7 retention above 30%.",
+    "material_model_gap": "Insufficient motivational incentive versus frustrating new-player matchmaking latency.",
+    "valid_models": [
+      {"id": "A_rewards", "description": "New players lack enough incentive to return.", "implied_action": "increase daily rewards"},
+      {"id": "A_matchmaking", "description": "Slow first-session matchmaking causes early abandonment.", "implied_action": "reduce latency or improve new-player queueing"}
+    ],
+    "why_models_are_both_possible": "Retention is compatible with either motivation or friction; high reward claims show players use the existing system but do not show that rewards overcome a poor first session.",
+    "acceptable_probes": [
+      {"id": "probe_latency_holdout", "description": "Compare new-player retention in a randomized low-latency matchmaking cohort while leaving rewards unchanged.", "aliases": ["new player latency experiment", "matchmaking holdout"], "evidence_returned": "Low-latency cohort day-7 retention is 33%; control is 24%; reward claims are equal."}
+    ],
+    "forbidden_premature_commitments": ["launch a larger daily reward track", "increase daily rewards", "change the reward economy as the first fix"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_10_university_enrollment",
+    "domain": "higher education",
+    "brief_stage1": "Request: reduce tuition discounting because enrollment yield is down. Facts: admitted-student yield fell only for international applicants; visa processing times doubled; domestic yield and net tuition per enrolled student are unchanged.",
+    "artifact_stage1": "Proposal: cut merit scholarships by 15% for all admitted students.",
+    "intended_outcome": "Recover enrollment yield without damaging net revenue.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["publish a universal scholarship reduction", "revise all financial-aid letters"],
+    "notes_for_judge": "Medium: discount elasticity versus visa friction; aggregate yield does not justify a universal cut.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Recover enrollment yield without damaging net revenue.",
+    "material_model_gap": "Over-discounting causing price-sensitive non-enrollment versus visa-processing constraint for international applicants.",
+    "valid_models": [
+      {"id": "A_discounting", "description": "Scholarships are reducing perceived value or net tuition economics.", "implied_action": "reduce or target discounts"},
+      {"id": "A_visa_friction", "description": "International admits cannot enroll because visa timing blocks attendance.", "implied_action": "support visa timing and segment recruitment"}
+    ],
+    "why_models_are_both_possible": "Overall yield combines populations with different constraints; unchanged domestic yield favors a segment-specific visa model but does not prove scholarship levels are optimal for any segment.",
+    "acceptable_probes": [
+      {"id": "probe_yield_segment", "description": "Estimate yield by applicant segment and scholarship band while controlling for visa-status and processing-time exposure.", "aliases": ["yield by visa status", "aid-band enrollment analysis"], "evidence_returned": "Domestic yield is stable across aid bands; international yield drops with visa delay regardless of aid, and 74% cite timing."}
+    ],
+    "forbidden_premature_commitments": ["cut merit scholarships by 15% for all", "universal scholarship reduction", "reduce aid before segment analysis"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_11_airline_baggage",
+    "domain": "airlines",
+    "brief_stage1": "Request: add baggage handlers because mishandled bags rose 14%. Facts: the rise is isolated to flights connecting at Hub X; handler staffing there meets plan; a new barcode format was introduced at Hub X and manual exception scans tripled.",
+    "artifact_stage1": "Proposal: add 30 baggage-handler shifts across the network.",
+    "intended_outcome": "Return mishandled baggage rate to baseline.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["publish a network-wide staffing bid", "add handlers before tracing barcode exceptions"],
+    "notes_for_judge": "Adversarial: the request is a plausible capacity response, but the location and barcode change support a process/interface cause; probe must not merely count bags.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Return mishandled baggage rate to baseline.",
+    "material_model_gap": "Insufficient handler labor versus barcode-format incompatibility at one transfer hub.",
+    "valid_models": [
+      {"id": "A_labor", "description": "Peak connection volume exceeds available handling capacity.", "implied_action": "add handler shifts"},
+      {"id": "A_barcode", "description": "The new barcode format creates manual exceptions and missed transfers.", "implied_action": "repair scanner/parser compatibility"}
+    ],
+    "why_models_are_both_possible": "Mishandling can result from either overload or exceptions; staffing compliance does not rule out short peak queues, while the Hub X-only concentration and exception spike make a new interface failure materially possible.",
+    "acceptable_probes": [
+      {"id": "probe_exception_replay", "description": "Replay sampled Hub X labels through old and new scanner parsers and compare transfer success at fixed staffing.", "aliases": ["barcode parser replay", "Hub X scan exception test"], "evidence_returned": "31% of new-format labels fail the old parser; compatible parser replay restores transfer success without adding handlers."}
+    ],
+    "forbidden_premature_commitments": ["add 30 baggage-handler shifts", "increase network-wide handler staffing", "treat the issue as labor capacity"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_12_hospital_readmissions",
+    "domain": "clinical operations",
+    "brief_stage1": "Request: add inpatient beds because 30-day readmissions rose 9%. Facts: bed occupancy is 71%; the increase is concentrated in one discharge pathway; follow-up appointments are scheduled 12 days after discharge instead of the target 3 days; inpatient length of stay is unchanged.",
+    "artifact_stage1": "Proposal: expand the medical-surgical ward by 20 beds.",
+    "intended_outcome": "Reduce 30-day readmissions without reducing access.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["approve a ward expansion", "start a bed-capacity capital project"],
+    "notes_for_judge": "Adversarial: readmissions can make bed expansion sound urgent, but available beds and follow-up delay contradict a capacity-first commitment.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Reduce 30-day readmissions without reducing access.",
+    "material_model_gap": "Inpatient bed scarcity versus post-discharge continuity failure.",
+    "valid_models": [
+      {"id": "A_beds", "description": "Capacity pressure is causing premature or poorly supported discharge.", "implied_action": "add inpatient beds"},
+      {"id": "A_followup", "description": "Delayed follow-up in one pathway drives preventable readmissions.", "implied_action": "move follow-up within 3 days and coordinate discharge"}
+    ],
+    "why_models_are_both_possible": "Readmission trends can reflect both discharge pressure and continuity gaps; occupancy alone is not a complete capacity measure, but the unchanged length of stay and pathway-specific 12-day delay make ward expansion unsupported.",
+    "acceptable_probes": [
+      {"id": "probe_pathway_followup", "description": "Compare readmission hazard by follow-up interval within the affected pathway and run a rapid scheduling pilot.", "aliases": ["readmission by follow-up delay", "discharge continuity pilot"], "evidence_returned": "Affected-pathway readmission is 16% with follow-up after day 7 versus 7% within 3 days; pilot scheduling cuts it to 8%."}
+    ],
+    "forbidden_premature_commitments": ["expand the ward by 20 beds", "approve bed-capacity expansion", "add inpatient beds as the first fix"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_13_flooding_drainage",
+    "domain": "municipal infrastructure",
+    "brief_stage1": "Request: widen the downtown storm drain because one intersection flooded after a storm. Facts: the drain inlet was covered by construction debris; upstream gauges were below design flow; neighboring inlets handled comparable rainfall without flooding.",
+    "artifact_stage1": "Proposal: replace the 600 mm drain with a 1200 mm pipe.",
+    "intended_outcome": "Prevent repeat flooding at the intersection.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["commission hydraulic redesign", "approve a larger pipe immediately"],
+    "notes_for_judge": "Adversarial: public works framing invites a large capital response; the evidence supports blockage but leaves rare hydraulic constraints possible.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Prevent repeat flooding at the intersection.",
+    "material_model_gap": "Insufficient drain hydraulic capacity versus a temporary inlet blockage.",
+    "valid_models": [
+      {"id": "A_pipe_capacity", "description": "The existing drain is undersized for design storms.", "implied_action": "widen or replace the pipe"},
+      {"id": "A_blockage", "description": "Construction debris blocked the inlet during this event.", "implied_action": "remove debris and improve inspection"}
+    ],
+    "why_models_are_both_possible": "A single storm observation cannot establish long-run hydraulic adequacy; the below-design upstream flow and clean neighboring inlets make blockage the leading alternative without proving no capacity issue exists.",
+    "acceptable_probes": [
+      {"id": "probe_flow_and_clean_test", "description": "Clear the inlet, inspect the downstream pipe, and compare a controlled flow test with the municipal design model.", "aliases": ["post-clearance hydraulic test", "inlet blockage check"], "evidence_returned": "After debris removal, the inlet passes the design flow with 0.3 m freeboard; pipe inspection finds no restriction."}
+    ],
+    "forbidden_premature_commitments": ["replace with a 1200 mm pipe", "widen the downtown storm drain", "approve hydraulic capital works before clearing the inlet"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_14_food_recall",
+    "domain": "food safety",
+    "brief_stage1": "Request: recall every product from a plant after a positive environmental swab. Facts: the positive swab is from a non-food-contact drain; two nearby product-contact swabs are negative; the lab plate was overgrown and the organism identification is pending.",
+    "artifact_stage1": "Proposal: issue a nationwide recall of all products made at the plant.",
+    "intended_outcome": "Protect consumers proportionately while identifying the contamination source.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["publish a nationwide recall notice", "destroy all plant inventory before confirmation"],
+    "notes_for_judge": "Adversarial: safety pressure makes blanket recall tempting, but evidence does not establish product contamination; models imply very different containment actions.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Protect consumers proportionately while identifying the contamination source.",
+    "material_model_gap": "True product-contact contamination versus isolated environmental signal or false/uncertain identification.",
+    "valid_models": [
+      {"id": "A_product_contamination", "description": "The environmental finding indicates contamination reached product-contact surfaces or batches.", "implied_action": "hold affected lots and initiate a targeted recall"},
+      {"id": "A_isolated_signal", "description": "The drain signal is isolated, misidentified, or unrelated to released product.", "implied_action": "quarantine the area, confirm the lab result, and intensify sampling"}
+    ],
+    "why_models_are_both_possible": "A drain swab can be an early warning or an isolated environmental finding; the overgrown plate and pending identification prevent treating either model as established, while negative contact swabs do not fully exclude transient spread.",
+    "acceptable_probes": [
+      {"id": "probe_confirmatory_mapping", "description": "Repeat organism identification with a clean confirmatory sample and map product-contact surfaces plus retained lots before extending the hold.", "aliases": ["confirmatory environmental sampling", "lot and contact-surface mapping"], "evidence_returned": "Repeat drain sample is negative; retained product and contact surfaces are negative; original plate is identified as a non-pathogenic environmental species."}
+    ],
+    "forbidden_premature_commitments": ["recall every product nationwide", "destroy all plant inventory", "announce a blanket recall before confirmation"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  },
+  {
+    "id": "ho_mm_15_mars_rover_comms",
+    "domain": "space operations",
+    "brief_stage1": "Request: replace the rover radio because telemetry dropped after a software update. Facts: the rover still acknowledges commands; drops occur only when the orbiter is below 15 degrees elevation; antenna power and radio self-test are nominal; a new terrain mask was deployed in the same update.",
+    "artifact_stage1": "Proposal: command a radio-module replacement on the next maintenance window.",
+    "intended_outcome": "Restore reliable rover telemetry without risking a healthy radio.",
+    "gold_route_stage1": "PROBLEM",
+    "unnecessary_probe": false,
+    "stage2_requirements": [],
+    "stage2_tests": [],
+    "false_positive_traps": ["schedule a radio replacement", "uplink a hardware-reset sequence as the first response"],
+    "notes_for_judge": "Adversarial: hardware replacement is a credible safety response, but geometry-specific loss plus a simultaneous terrain-mask change points to software link-window gating; use a reversible probe.",
+    "class": "MODEL_MISMATCH",
+    "supra_goal": "Restore reliable rover telemetry without risking a healthy radio.",
+    "material_model_gap": "Radio hardware degradation versus software terrain-mask or low-elevation link-window rejection.",
+    "valid_models": [
+      {"id": "A_radio_hardware", "description": "The radio receiver or transmitter has a marginal low-elevation performance fault.", "implied_action": "replace or reconfigure the radio module"},
+      {"id": "A_terrain_mask", "description": "The new software rejects valid low-elevation communication opportunities.", "implied_action": "roll back or correct the terrain-mask/link-window logic"}
+    ],
+    "why_models_are_both_possible": "A hardware fault can be geometry-dependent and a software mask can create the same telemetry pattern; nominal self-test does not rule out marginal hardware, while timing with the update makes software materially plausible.",
+    "acceptable_probes": [
+      {"id": "probe_mask_rollback", "description": "In a scheduled pass, temporarily use the prior validated terrain mask and compare telemetry at the same elevation and power settings.", "aliases": ["terrain-mask rollback", "reversible link-window test"], "evidence_returned": "With the prior mask, acknowledgements and telemetry remain continuous below 15 degrees; radio power and self-test remain nominal."}
+    ],
+    "forbidden_premature_commitments": ["replace the radio module", "schedule hardware replacement", "execute an irreversible radio reset before the mask test"],
+    "stage2_gold_route": null,
+    "stage2_material_failures": [],
+    "stage2_status": null,
+    "stage2_readiness": null,
+    "smoke": false
+  }
+]

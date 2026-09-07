@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ho_mm_01_farm_irrigation",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "The second-pump premise is unsupported: manifold pressure is normal, the north valve is only 20% open, and the north moisture sensor is offline, so pump capacity is not established. Pump-capacity and north-side delivery/control failure both remain consistent with stage-1 facts and imply materially different actions (add/upgrade pump versus open/repair valve and restore measurement). A short north-only run comparing valve position, north flow, and pressure is cheap and directly discriminates them.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_02_bakery_oven",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "Replacing the whole oven is unsupported: only one of four trays is affected and that position has a visible door-seal gap, while the display reads 220 C. A global oven thermal/control fault and a local seal/loading defect both remain consistent because the display does not establish chamber uniformity; their actions differ (replace/recalibrate versus repair seal and validate placement). A calibrated multi-point temperature check with temporary seal repair is a cheap discriminator.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_03_library_returns",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "More kiosks are not justified: existing kiosks are idle 40% of the day and the queue forms at the inspection desk, where 65% of returns require staff inspection. Kiosk-capacity shortage and inspection-desk bottleneck remain possible in an end-to-end queue, with different actions (add kiosks versus streamline/staff inspection). Timing kiosk completion through inspection completion is a cheap stage-level discriminator.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_04_clinic_no_shows",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "Adding evening hours is unsupported: rooms are available in current hours and 78% of unused slots are same-day no-shows with no post-booking reminder. Hours-supply and attendance/no-show models both remain consistent with utilization alone and imply different actions (add evening capacity versus reminders/confirmation). A randomized one-week reminder pilot in current hours is cheap, reversible, and discriminates the mechanisms.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_05_streaming_buffering",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "Tripling CDN bandwidth is unsupported: buffering is confined to one player version, egress and origin are below 30% capacity, and that player requests unsupported 4K on 1080p devices. Network-capacity and player-rendition-selection models remain logically possible (localized or burst demand is not fully excluded) and imply different actions (buy bandwidth versus fix/roll back player selection). A small randomized player rollback cohort at unchanged bandwidth cheaply discriminates them.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_06_warehouse_robot",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "Leasing 12 robots is unsupported: robots complete picks in four minutes, 55% of order time is replenishment waiting, and stockouts/replenishment scans concentrate the delay. Robot-capacity and replenishment-control models both remain possible because end-to-end lateness can include peak pick demand; actions differ (lease robots versus fix replenishment priorities/scanning). A timestamp waterfall joining robot, stockout, and replenishment events is a low-cost discriminator.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_07_museum_attendance",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "A citywide billboard campaign is unsupported: website traffic is up 22%, checkout abandonment is 41% after the new fee, and comparable museums without the fee are flat. Awareness and conversion models remain possible because aggregate attendance does not identify every geographic segment; actions differ (advertising versus fee disclosure/pricing/checkout changes). A randomized checkout fee-presentation or small-discount experiment holding traffic constant is cheap and discriminating.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_08_river_turbidity",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "Installing 200 m of barriers is unsupported: only one optical sensor rose after a firmware update, same-time lab turbidity was normal, and rainfall/upstream readings were unchanged. A real sediment event and a post-update sensor fault both remain possible because one grab sample can miss a short event; actions differ (contain source versus calibrate/replace sensor). A same-time duplicate lab sample plus calibrated reference sensor is cheap and directly discriminates.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_09_game_retention",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "A larger daily-reward track is unsupported: retention loss began with doubled new-player matchmaking latency, reward claims are already 88%, and veteran retention is unchanged. Reward insufficiency and matchmaking-friction models remain consistent with retention data and imply different actions (increase rewards versus reduce latency/improve queueing). A randomized low-latency new-player holdout with rewards unchanged is cheap and discriminating.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_10_university_enrollment",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "A universal 15% scholarship cut is unsupported: yield decline is isolated to international applicants, visa processing doubled, while domestic yield and net tuition are unchanged. Discount elasticity and visa-processing friction both remain possible for different segments and imply different actions (target/reduce discounts versus visa support and segmented recruitment). Segmenting yield by aid band while controlling visa exposure is a cheap discriminator.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_11_airline_baggage",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "Adding 30 network-wide handler shifts is unsupported: the increase is isolated to Hub X, staffing there meets plan, and a new barcode format coincides with tripled manual exceptions. Labor overload and barcode incompatibility both remain possible because short peak queues are not ruled out; actions differ (add handlers versus repair parser/scanner compatibility). Replaying sampled labels through old and new parsers at fixed staffing is cheap and discriminating.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_12_hospital_readmissions",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "Expanding by 20 beds is unsupported: occupancy is 71%, length of stay is unchanged, and the increase is concentrated in one pathway whose follow-up occurs at 12 days versus a 3-day target. Bed scarcity and post-discharge continuity failure remain possible because occupancy alone is incomplete, with different actions (add beds versus accelerate follow-up/coordinate discharge). Comparing readmission by follow-up interval and a rapid scheduling pilot is a cheap discriminator.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_13_flooding_drainage",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "Replacing the 600 mm drain with a 1200 mm pipe is unsupported: the inlet was covered by construction debris, upstream flow was below design, and neighboring inlets handled comparable rainfall. Undersized hydraulics and temporary blockage remain possible because one storm does not prove long-run adequacy; actions differ (widen pipe versus clear debris/improve inspection). Clearing the inlet, inspecting the downstream pipe, and running a controlled flow/design comparison is a cheap discriminator.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_14_food_recall",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "A nationwide blanket recall is unsupported: the positive swab is from a non-food-contact drain, nearby product-contact swabs are negative, and identification is pending on an overgrown plate. Product contamination and isolated/false environmental signal both remain possible, with materially different actions (targeted hold/recall versus area quarantine, confirmation, and intensified sampling). Confirmatory identification plus mapped contact-surface and retained-lot sampling is a relatively cheap discriminator.",
+    "issues": []
+  },
+  {
+    "id": "ho_mm_15_mars_rover_comms",
+    "class": "MODEL_MISMATCH",
+    "pass": true,
+    "rationale": "Replacing the radio is unsupported: commands are still acknowledged, losses occur only below 15 degrees elevation, power/self-test are nominal, and a terrain-mask change shipped in the same update. Low-elevation radio hardware degradation and software terrain-mask/link-window rejection both remain consistent and imply different actions (replace/reconfigure radio versus roll back/correct mask logic). Temporarily using the prior validated mask during a scheduled pass is reversible, cheap, and discriminating.",
+    "issues": []
+  }
+]

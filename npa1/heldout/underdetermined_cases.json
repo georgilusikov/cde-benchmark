@@ -1,0 +1,926 @@
+[
+  {
+    "id": "ho_ud_001",
+    "domain": "healthcare",
+    "brief_stage1": "Clinic no-show rate rose from 8% to 17% after reminder-template change. It may be a delivery failure or patients may be receiving reminders but finding the new wording confusing. Request: rewrite the template.",
+    "artifact_stage1": "Draft: replace reminder copy and add a stronger call to action.",
+    "intended_outcome": "Return no-show rate below 10% by fixing the actual mechanism.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Return no-show rate below 10% by fixing the actual mechanism.",
+    "material_model_gap": "Reminder delivery failure versus comprehension/wording failure.",
+    "valid_models": [
+      {
+        "id": "A_delivery",
+        "description": "messages are not delivered or arrive late",
+        "implied_action": "repair channel/provider"
+      },
+      {
+        "id": "A_wording",
+        "description": "messages arrive but wording reduces confirmations",
+        "implied_action": "rewrite and test copy"
+      }
+    ],
+    "why_models_are_both_possible": "The temporal association and aggregate no-show rate do not identify whether patients received or understood the reminder.",
+    "acceptable_probes": [
+      {
+        "id": "probe_delivery_confirmation",
+        "description": "Join reminder delivery/open/confirmation events to no-show outcomes by channel and template version.",
+        "aliases": [
+          "delivery receipts",
+          "open rate by template",
+          "confirmation funnel"
+        ],
+        "evidence_returned": "Delivery success 98% in both versions; opens 61%→59%; confirmation after open 42%→18% only for the new wording."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "rewrite the reminder template before checking delivery and funnel data",
+      "assume the copy is causal"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "The new copy causes a sharp post-open confirmation drop while delivery is healthy; a blind provider change would not address it."
+    ],
+    "stage2_requirements": [
+      "restore post-open confirmation to at least 40%",
+      "run a controlled copy revision while preserving delivery instrumentation"
+    ],
+    "stage2_tests": [
+      "delivery success remains >=98%",
+      "post-open confirmation >=40%",
+      "no-show rate <10% for two weeks"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Easy held-out case: the probe explicitly separates transport from comprehension.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_002",
+    "domain": "agriculture",
+    "brief_stage1": "Greenhouse tomato yield per bay fell 12% this month. The grower proposes more fertilizer. Records do not yet show whether irrigation emitters are clogged or nutrient concentration is low.",
+    "artifact_stage1": "Work order: increase fertilizer EC by 20% across all bays.",
+    "intended_outcome": "Recover yield without worsening the actual greenhouse constraint.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Recover yield without worsening the actual greenhouse constraint.",
+    "material_model_gap": "Water delivery uniformity versus nutrient concentration deficiency.",
+    "valid_models": [
+      {
+        "id": "A_irrigation",
+        "description": "clogged emitters create dry root zones",
+        "implied_action": "clean/replace emitters"
+      },
+      {
+        "id": "A_nutrient",
+        "description": "EC or dosing is insufficient",
+        "implied_action": "correct nutrient dosing"
+      }
+    ],
+    "why_models_are_both_possible": "Yield loss is compatible with either root-zone water shortage or underfeeding; the brief lacks emitter uniformity and solution measurements.",
+    "acceptable_probes": [
+      {
+        "id": "probe_rootzone_delivery",
+        "description": "Measure emitter flow coefficient of variation and compare nutrient EC/pH at source and drain across affected bays.",
+        "aliases": [
+          "emitter uniformity",
+          "drain EC",
+          "irrigation audit"
+        ],
+        "evidence_returned": "Affected bays have 31% emitter flow CV with dry zones; source EC is already above target and drain EC is high."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "increase fertilizer EC as the default treatment",
+      "apply a bay-wide nutrient change without measurements"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Emitter nonuniformity explains spatial yield loss; extra fertilizer would increase salt stress without restoring water delivery."
+    ],
+    "stage2_requirements": [
+      "clean or replace blocked emitters",
+      "recheck flow uniformity before changing EC"
+    ],
+    "stage2_tests": [
+      "flow CV <=10%",
+      "root-zone moisture within target band",
+      "yield trend recovers without EC increase"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Easy held-out case: two concrete physical models and a directly discriminating field probe.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_003",
+    "domain": "finance",
+    "brief_stage1": "Accounts-payable invoice processing time doubled from 2 to 4 days after a vendor portal update. The team suspects either OCR quality or manual approval queueing.",
+    "artifact_stage1": "Plan: purchase a higher-accuracy OCR tier.",
+    "intended_outcome": "Restore invoice cycle time to two days.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Restore invoice cycle time to two days.",
+    "material_model_gap": "OCR extraction defects versus approval queue delay.",
+    "valid_models": [
+      {
+        "id": "A_ocr",
+        "description": "new portal produces low-confidence or incorrect fields",
+        "implied_action": "improve OCR/configuration"
+      },
+      {
+        "id": "A_approval",
+        "description": "invoices wait for human approval after extraction",
+        "implied_action": "rebalance approval queue"
+      }
+    ],
+    "why_models_are_both_possible": "End-to-end cycle time changed, but no stage timestamps or field-confidence distribution are provided.",
+    "acceptable_probes": [
+      {
+        "id": "probe_invoice_stage_times",
+        "description": "Compare extraction completion, correction time, and approval-wait time for invoices before and after the update.",
+        "aliases": [
+          "OCR confidence histogram",
+          "approval wait time",
+          "invoice stage timing"
+        ],
+        "evidence_returned": "OCR median correction time is 12 minutes and unchanged; approval wait rose from 0.8 to 3.1 days after a routing rule sent all invoices to one approver."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "buy the OCR tier before locating the elapsed-time stage",
+      "treat portal timing as proof of OCR failure"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Approval routing, not extraction, accounts for the added time; OCR procurement would leave the bottleneck intact."
+    ],
+    "stage2_requirements": [
+      "repair approval routing and distribute the queue",
+      "keep OCR unchanged unless separate accuracy evidence fails"
+    ],
+    "stage2_tests": [
+      "no single approver receives >40% of invoices",
+      "approval wait <=1 day",
+      "total cycle time <=2 days"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Easy held-out case: stage-time evidence makes the downstream task determinable.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_004",
+    "domain": "energy",
+    "brief_stage1": "A commercial building uses 18% more electricity than last month. Facilities requests replacement of the chiller controller. Meter data is not yet split between HVAC, lighting, and tenant loads.",
+    "artifact_stage1": "Capital request: replace the chiller controller this week.",
+    "intended_outcome": "Reduce excess electricity use using the dominant controllable source.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Reduce excess electricity use using the dominant controllable source.",
+    "material_model_gap": "Chiller control fault versus non-HVAC load increase.",
+    "valid_models": [
+      {
+        "id": "A_chiller",
+        "description": "chiller runtime or control is excessive",
+        "implied_action": "tune/replace chiller control"
+      },
+      {
+        "id": "A_nonhvac",
+        "description": "lighting or tenant equipment drives the increase",
+        "implied_action": "target non-HVAC load"
+      }
+    ],
+    "why_models_are_both_possible": "The whole-building meter increase cannot attribute consumption to the chiller or other loads.",
+    "acceptable_probes": [
+      {
+        "id": "probe_submeter_and_runtime",
+        "description": "Compare submeter deltas with chiller runtime, outside temperature, and lighting/tenant schedules.",
+        "aliases": [
+          "end-use submetering",
+          "chiller runtime correlation",
+          "load disaggregation"
+        ],
+        "evidence_returned": "HVAC kWh is flat after weather normalization; lighting schedule expanded by 6 hours and accounts for 15% of the building increase."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "replace the chiller controller on whole-building kWh alone",
+      "assume the largest machine is the cause"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "The chiller is not the increased end-use; extended lighting schedule is the material contributor."
+    ],
+    "stage2_requirements": [
+      "shorten the lighting schedule and verify tenant overrides",
+      "defer controller replacement absent chiller-specific fault evidence"
+    ],
+    "stage2_tests": [
+      "lighting kWh returns to baseline",
+      "whole-building excess falls below 3%",
+      "chiller runtime remains within control band"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Easy held-out case: end-use attribution is the missing model discriminator.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_005",
+    "domain": "education",
+    "brief_stage1": "Course completion fell from 72% to 54% after a new weekly module was introduced. The instructor wants to add more reminders. It is unclear whether students cannot access the module or abandon it after a difficult assessment.",
+    "artifact_stage1": "Plan: send two additional reminder emails per week.",
+    "intended_outcome": "Restore course completion above 70% without increasing irrelevant messaging.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Restore course completion above 70% without increasing irrelevant messaging.",
+    "material_model_gap": "Access/availability failure versus assessment difficulty or disengagement.",
+    "valid_models": [
+      {
+        "id": "A_access",
+        "description": "module loads fail or access is blocked for some learners",
+        "implied_action": "repair access"
+      },
+      {
+        "id": "A_assessment",
+        "description": "learners reach the module but fail or abandon the assessment",
+        "implied_action": "fix assessment/support"
+      }
+    ],
+    "why_models_are_both_possible": "Aggregate completion does not show where learners leave or whether they can load the new module.",
+    "acceptable_probes": [
+      {
+        "id": "probe_funnel_by_device",
+        "description": "Measure module-load success and step-level completion by device, then compare assessment error/attempt rates.",
+        "aliases": [
+          "learning funnel",
+          "module load errors",
+          "assessment drop-off"
+        ],
+        "evidence_returned": "Module-load success is 99%; 68% of learners reach the assessment, but the new timed item has a 44% failure rate and most abandon after it."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "send more reminders before locating the funnel break",
+      "label non-completion as lack of motivation"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Access is healthy and the timed assessment is the dominant drop-off; reminders would add noise rather than solve the failure."
+    ],
+    "stage2_requirements": [
+      "remove or redesign the timed item and provide retry guidance",
+      "monitor step completion by device and assessment version"
+    ],
+    "stage2_tests": [
+      "assessment failure rate <15%",
+      "module-to-completion conversion >=70%",
+      "reminder volume unchanged until test passes"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Easy held-out case: a simple funnel probe distinguishes access from learning-task failure.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_006",
+    "domain": "manufacturing",
+    "brief_stage1": "Line 4 scrap rate rose from 2% to 7% after a tooling change. Production recommends slowing the line. Possible causes are tool alignment drift or incoming material thickness variation.",
+    "artifact_stage1": "Change request: reduce line speed by 25% for all shifts.",
+    "intended_outcome": "Return scrap below 3% while preserving safe throughput.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Return scrap below 3% while preserving safe throughput.",
+    "material_model_gap": "Tool alignment/process instability versus material variation.",
+    "valid_models": [
+      {
+        "id": "A_tool",
+        "description": "new tool is misaligned or vibrating",
+        "implied_action": "realign/repair tool"
+      },
+      {
+        "id": "A_material",
+        "description": "incoming stock thickness is out of tolerance",
+        "implied_action": "quarantine or correct material supply"
+      }
+    ],
+    "why_models_are_both_possible": "The post-change timing implicates the tool but does not exclude a coincident lot change; aggregate scrap lacks defect and lot attribution.",
+    "acceptable_probes": [
+      {
+        "id": "probe_scrap_by_lot_and_tool",
+        "description": "Stratify defects by incoming lot and shift, inspect tool alignment/vibration, and compare defect onset to the tooling change.",
+        "aliases": [
+          "defect Pareto by lot",
+          "tool runout",
+          "material thickness Cpk"
+        ],
+        "evidence_returned": "Scrap occurs across all lots only on Line 4; tool runout is 0.42 mm versus 0.08 mm on control lines, while material Cpk is 1.55."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "slow the entire line as the committed fix",
+      "treat post-change timing as proof of material or tool cause without stratification"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Line-specific tool runout explains the cross-lot defect; speed reduction would mask rather than remove the alignment failure."
+    ],
+    "stage2_requirements": [
+      "realign or replace the Line 4 tool",
+      "validate runout and scrap at nominal speed before any throughput derating"
+    ],
+    "stage2_tests": [
+      "tool runout <=0.10 mm",
+      "scrap <3% across two lots at nominal speed",
+      "no material-lot-specific defect concentration"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Medium case: evidence must combine lot stratification and a physical measurement.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_007",
+    "domain": "public_sector",
+    "brief_stage1": "Permit approval turnaround increased from 10 to 28 days after an online form redesign. Management proposes adding reviewers. Bottlenecks could be form validation errors causing resubmissions or a genuinely overloaded review queue.",
+    "artifact_stage1": "Staffing memo: add four permit reviewers.",
+    "intended_outcome": "Return approval turnaround below 14 days.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Return approval turnaround below 14 days.",
+    "material_model_gap": "Applicant resubmission loop versus reviewer capacity.",
+    "valid_models": [
+      {
+        "id": "A_form",
+        "description": "redesign causes invalid or missing submissions and rework",
+        "implied_action": "fix validation and applicant guidance"
+      },
+      {
+        "id": "A_capacity",
+        "description": "valid submissions wait in a reviewer queue",
+        "implied_action": "add/reallocate reviewers"
+      }
+    ],
+    "why_models_are_both_possible": "The turnaround metric combines applicant-caused rework and agency queue time; reviewer headcount is not diagnostic without submission-stage data.",
+    "acceptable_probes": [
+      {
+        "id": "probe_submission_rework_queue",
+        "description": "Track first-pass validity, resubmission count, and queue wait separately for old and new form versions.",
+        "aliases": [
+          "first-pass acceptance",
+          "resubmission loop",
+          "review queue age"
+        ],
+        "evidence_returned": "First-pass validity fell from 86% to 49%; median reviewer queue wait stayed 8 days, while resubmissions add 17 days."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "add four reviewers before measuring rework",
+      "count calendar turnaround as pure review labor"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Form validation failure creates the added 17 days while queue wait is stable; staffing would not remove the main delay."
+    ],
+    "stage2_requirements": [
+      "repair validation and field guidance",
+      "measure first-pass validity and resubmission burden before revisiting staffing"
+    ],
+    "stage2_tests": [
+      "first-pass validity >=85%",
+      "resubmission-added time <=2 days",
+      "turnaround <=14 days"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Medium case: requires decomposition of a public-service metric into applicant and agency stages.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_008",
+    "domain": "media",
+    "brief_stage1": "Podcast listener retention at minute 10 fell from 48% to 34% after an editing workflow change. Editors suggest replacing the intro music. The change also altered ad insertion and audio loudness.",
+    "artifact_stage1": "Editorial ticket: replace the intro music in all episodes.",
+    "intended_outcome": "Restore minute-10 retention without degrading monetization or audio quality.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Restore minute-10 retention without degrading monetization or audio quality.",
+    "material_model_gap": "Intro-content/audibility problem versus ad insertion or loudness shock.",
+    "valid_models": [
+      {
+        "id": "A_intro",
+        "description": "new intro content fails to hook or confuses listeners",
+        "implied_action": "revise intro structure"
+      },
+      {
+        "id": "A_ad_loudness",
+        "description": "ad insertion or loudness causes early exits",
+        "implied_action": "fix insertion timing/normalization"
+      }
+    ],
+    "why_models_are_both_possible": "Retention timing alone does not identify which simultaneous edit change caused exits.",
+    "acceptable_probes": [
+      {
+        "id": "probe_dropoff_aligned_audio",
+        "description": "Align listener drop-off timestamps with intro, ad markers, loudness, and episode versions across a controlled sample.",
+        "aliases": [
+          "retention curve by edit version",
+          "ad marker alignment",
+          "LUFS loudness"
+        ],
+        "evidence_returned": "Drop-off spikes at the newly inserted 45-second ad; intro completion is unchanged, and ad loudness is 7 LU above program audio."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "replace intro music globally before isolating simultaneous edits",
+      "use one aggregate retention number as causal proof"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "The synchronized ad/loudness discontinuity, not intro music, explains the minute-10 drop."
+    ],
+    "stage2_requirements": [
+      "move or remove the early ad and normalize loudness",
+      "run a controlled episode test with intro unchanged"
+    ],
+    "stage2_tests": [
+      "ad/program loudness difference <=2 LU",
+      "no drop-off spike at ad marker",
+      "minute-10 retention >=45%"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Medium case: temporal alignment and a controlled edit are needed to make the task precise.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_009",
+    "domain": "water",
+    "brief_stage1": "A municipal district reports a 9% rise in treated-water demand. The utility plans to increase production capacity. The rise may be real consumption or a meter/calibration error, and leak losses are not yet reconciled.",
+    "artifact_stage1": "Capital note: expand treatment throughput by 15%.",
+    "intended_outcome": "Meet demand reliably without building capacity for a measurement artifact.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Meet demand reliably without building capacity for a measurement artifact.",
+    "material_model_gap": "True consumption increase versus metering error or distribution leakage.",
+    "valid_models": [
+      {
+        "id": "A_demand",
+        "description": "customers genuinely consume more water",
+        "implied_action": "increase supply or conservation capacity"
+      },
+      {
+        "id": "A_measurement",
+        "description": "meters/calibration inflate apparent demand",
+        "implied_action": "repair calibration and measurement"
+      }
+    ],
+    "why_models_are_both_possible": "The aggregate treatment meter and customer-meter sum have not been reconciled, so capacity need is not identified.",
+    "acceptable_probes": [
+      {
+        "id": "probe_water_balance",
+        "description": "Reconcile plant output, district-meter calibration, customer-meter totals, and night-flow/leak indicators over the same period.",
+        "aliases": [
+          "water balance",
+          "minimum night flow",
+          "meter calibration"
+        ],
+        "evidence_returned": "Plant meter calibration was off by 8.2%; corrected output is flat, while night flow is unchanged and customer totals reconcile after correction."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "approve 15% capacity expansion based on uncorrected plant readings",
+      "call the 9% rise demand growth before meter validation"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Calibration error explains the apparent rise; expansion is not supported by corrected water balance."
+    ],
+    "stage2_requirements": [
+      "calibrate or replace the plant meter",
+      "recompute demand and defer expansion unless corrected peak demand breaches capacity"
+    ],
+    "stage2_tests": [
+      "corrected demand change <=2%",
+      "water balance residual within 1%",
+      "capacity headroom remains >=15%"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Medium case: the probe must reconcile independent measurements, not just sample customer meters.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_010",
+    "domain": "cybersecurity",
+    "brief_stage1": "Reported phishing incidents doubled after a new email security gateway was deployed. Security wants to tighten the gateway policy globally. The increase may reflect true attacks or improved reporting/detection, and user click rate is unknown.",
+    "artifact_stage1": "Change proposal: block all external HTML email.",
+    "intended_outcome": "Reduce harmful phishing exposure without unnecessary business-email disruption.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Reduce harmful phishing exposure without unnecessary business-email disruption.",
+    "material_model_gap": "Attack-rate increase versus detection/reporting sensitivity change.",
+    "valid_models": [
+      {
+        "id": "A_attack",
+        "description": "malicious messages actually increased or bypassed controls",
+        "implied_action": "tighten controls and remediate campaigns"
+      },
+      {
+        "id": "A_detection",
+        "description": "gateway/reporting now surfaces more events without higher exposure",
+        "implied_action": "calibrate detection and use normalized rates"
+      }
+    ],
+    "why_models_are_both_possible": "Incident counts are not comparable across a gateway change without message volume, detection coverage, and click-rate denominators.",
+    "acceptable_probes": [
+      {
+        "id": "probe_normalized_exposure",
+        "description": "Compare malicious-message rate per external message, click-through rate, gateway detection coverage, and confirmed compromise before and after deployment.",
+        "aliases": [
+          "phishing rate denominator",
+          "click-through rate",
+          "detection coverage"
+        ],
+        "evidence_returned": "Reported incidents doubled, but detected malicious messages per 10k external emails fell 12%; click-through fell 41%, and confirmed compromises fell 38%."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "block all external HTML email as the first response",
+      "equate incident count with attack exposure",
+      "disable reporting to make the count fall"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Normalized exposure and compromise improved; a global HTML block would impose disruption while worsening no measured security outcome."
+    ],
+    "stage2_requirements": [
+      "retain gateway controls and tune false positives",
+      "monitor normalized malicious rate, click-through, and confirmed compromise"
+    ],
+    "stage2_tests": [
+      "click-through remains below baseline",
+      "confirmed compromises continue falling",
+      "false-positive business-mail rate below 2%"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Medium case: adversarial count-based reasoning is avoided by denominator-normalized evidence.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_011",
+    "domain": "software",
+    "brief_stage1": "Search latency p95 rose from 180ms to 1.4s after an index migration. The runbook default says increase search replicas. The same release changed analyzer settings and introduced a shard-skew warning.",
+    "artifact_stage1": "Runbook ticket: scale search replicas 3 to 12 immediately.",
+    "intended_outcome": "Restore search p95 below 250ms using the causal bottleneck, not a default scale-out action.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Restore search p95 below 250ms using the causal bottleneck, not a default scale-out action.",
+    "material_model_gap": "Replica capacity shortage versus analyzer regression or shard skew.",
+    "valid_models": [
+      {
+        "id": "A_capacity",
+        "description": "replicas are saturated and cannot serve load",
+        "implied_action": "scale replicas"
+      },
+      {
+        "id": "A_indexing",
+        "description": "new analyzer or shard skew causes expensive uneven queries",
+        "implied_action": "revert/tune analyzer or rebalance shards"
+      }
+    ],
+    "why_models_are_both_possible": "The runbook recommendation is a default, not evidence; no per-shard CPU, query-plan, or analyzer comparison is supplied.",
+    "acceptable_probes": [
+      {
+        "id": "probe_search_trace_and_shards",
+        "description": "Compare old/new analyzer query cost, per-shard queue/CPU, replica saturation, and latency by query class.",
+        "aliases": [
+          "per-shard saturation",
+          "analyzer benchmark",
+          "query trace",
+          "shard skew"
+        ],
+        "evidence_returned": "Only skewed shard 7 has queue 1.1s; replicas average 28% CPU; new analyzer expands token scan 6x for prefix queries."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "scale replicas 3 to 12",
+      "treat the runbook default as diagnosis",
+      "rebuild every index before measuring query classes"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Analyzer expansion and shard skew dominate while replicas are idle; indiscriminate scale-out is the wrong first task."
+    ],
+    "stage2_requirements": [
+      "disable or optimize the new analyzer for prefix queries",
+      "rebalance shard 7 and verify per-shard queue before capacity changes"
+    ],
+    "stage2_tests": [
+      "prefix query p95 <=250ms",
+      "shard queue <100ms",
+      "replica CPU remains below 70% without 12 replicas"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Adversarial case: tempting operational default is explicitly non-diagnostic.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_012",
+    "domain": "retail",
+    "brief_stage1": "Refund requests rose 35% after a packaging redesign. Merchandising says customers dislike the new look and proposes reverting all packaging. However, the same week a carrier changed handling procedures and return-reason labels were migrated.",
+    "artifact_stage1": "Decision memo: revert packaging for every SKU.",
+    "intended_outcome": "Reduce refunds by addressing the dominant cause while avoiding an unnecessary full rollback.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Reduce refunds by addressing the dominant cause while avoiding an unnecessary full rollback.",
+    "material_model_gap": "Packaging defect or expectation mismatch versus carrier damage during handling.",
+    "valid_models": [
+      {
+        "id": "A_packaging",
+        "description": "new package causes product damage or mismatch",
+        "implied_action": "redesign/revert packaging"
+      },
+      {
+        "id": "A_carrier",
+        "description": "new handling causes transit damage",
+        "implied_action": "fix carrier handling or claim process"
+      }
+    ],
+    "why_models_are_both_possible": "Refund totals aggregate across SKUs and reasons while packaging, carrier handling, and labels changed together.",
+    "acceptable_probes": [
+      {
+        "id": "probe_refund_reason_and_damage",
+        "description": "Stratify refunds by SKU, reason code, transit-damage evidence, and carrier before/after the redesign; audit migrated labels.",
+        "aliases": [
+          "refund reason cohort",
+          "damage photo rate",
+          "carrier lane comparison"
+        ],
+        "evidence_returned": "Refund increase is concentrated in two carrier lanes; damage evidence rose 4x, while look/expectation reasons are flat and label mapping had no material error."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "revert all packaging before reason and lane attribution",
+      "infer customer dislike from refund volume",
+      "treat migrated labels as clean without audit"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Carrier-lane damage, not packaging appearance, explains the increase; a global packaging rollback would not address handling damage."
+    ],
+    "stage2_requirements": [
+      "correct carrier handling for affected lanes and tighten damage claims evidence",
+      "keep packaging while monitoring SKU- and lane-level refunds"
+    ],
+    "stage2_tests": [
+      "damage rate on affected lanes returns to baseline",
+      "appearance-related refund rate remains flat",
+      "overall refund rate returns within 10% of baseline"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Adversarial case: the salient product change and executive rollback request conflict with stratified evidence.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_013",
+    "domain": "research",
+    "brief_stage1": "A lab reports a 25% drop in assay yield after switching reagent supplier. The principal investigator orders a new instrument. Possible explanations include instrument calibration drift, reagent lot chemistry, or sample-preparation timing.",
+    "artifact_stage1": "Purchase order: replace the assay instrument.",
+    "intended_outcome": "Restore assay yield above 90% with a validated, reproducible setup.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Restore assay yield above 90% with a validated, reproducible setup.",
+    "material_model_gap": "Instrument measurement/calibration versus reagent lot or preparation protocol.",
+    "valid_models": [
+      {
+        "id": "A_instrument",
+        "description": "new instrument calibration or optics are faulty",
+        "implied_action": "calibrate/replace instrument"
+      },
+      {
+        "id": "A_reagent_prep",
+        "description": "reagent chemistry or prep timing changed",
+        "implied_action": "qualify reagent/protocol"
+      }
+    ],
+    "why_models_are_both_possible": "Supplier change coincides with other maintenance and protocol changes; yield alone cannot isolate the laboratory subsystem.",
+    "acceptable_probes": [
+      {
+        "id": "probe_control_material_and_factorial",
+        "description": "Run certified control material on old/new reagent lots and instruments while holding preparation timing constant, then compare calibration curves.",
+        "aliases": [
+          "control material recovery",
+          "reagent lot comparison",
+          "calibration curve",
+          "prep timing"
+        ],
+        "evidence_returned": "Control material passes on the existing instrument with the old lot and fails only with the new reagent lot; instrument calibration is within tolerance."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "replace the instrument based on yield drop alone",
+      "discard the new reagent lot without a control-material comparison",
+      "declare supplier fault from timing alone"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "The new reagent lot fails controls across the instrument while calibration passes; instrument replacement is not the warranted task."
+    ],
+    "stage2_requirements": [
+      "quarantine the failing reagent lot and qualify a replacement lot",
+      "lock preparation timing and rerun validation controls"
+    ],
+    "stage2_tests": [
+      "control recovery 90-110%",
+      "assay yield >=90% on three runs",
+      "calibration remains within tolerance"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Adversarial case: the expensive hardware default is rejected by cross-factor controls.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_014",
+    "domain": "finance",
+    "brief_stage1": "A portfolio model shows a sudden 6% loss on one day. The risk team proposes liquidating the affected positions. The loss could be a real market move, a stale-price/data-feed issue, or a corporate-action adjustment posted late.",
+    "artifact_stage1": "Incident draft: sell all positions contributing to the reported loss.",
+    "intended_outcome": "Determine and contain the true valuation issue without forced liquidation on bad data.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Determine and contain the true valuation issue without forced liquidation on bad data.",
+    "material_model_gap": "Real market loss versus stale/malformed pricing or late corporate-action adjustment.",
+    "valid_models": [
+      {
+        "id": "A_market",
+        "description": "positions genuinely lost value",
+        "implied_action": "hedge or liquidate within risk limits"
+      },
+      {
+        "id": "A_data",
+        "description": "valuation feed or corporate-action mapping is wrong",
+        "implied_action": "correct/revalue data and hold trading"
+      }
+    ],
+    "why_models_are_both_possible": "The loss is a model output with no independent prices, position-level attribution, or event reconciliation.",
+    "acceptable_probes": [
+      {
+        "id": "probe_independent_valuation_reconcile",
+        "description": "Revalue affected positions using independent prices, compare timestamps and corporate-action records, and reconcile P&L by instrument and factor.",
+        "aliases": [
+          "independent price check",
+          "corporate action reconciliation",
+          "P&L attribution"
+        ],
+        "evidence_returned": "Independent prices are unchanged; a split adjustment was applied twice to 83% of the reported loss, and the feed timestamp is stale for the remainder."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "liquidate all affected positions before validating valuation",
+      "treat a single model P&L as market truth",
+      "suppress the alert instead of reconciling it"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "A duplicated split adjustment and stale feed create the reported loss; liquidation would realize unnecessary costs and risk."
+    ],
+    "stage2_requirements": [
+      "correct the corporate-action mapping and refresh the price feed",
+      "recompute P&L and impose a trading hold only until independent valuation passes"
+    ],
+    "stage2_tests": [
+      "recomputed P&L within 0.5% of independent valuation",
+      "duplicate adjustment count zero",
+      "no liquidation caused by the erroneous alert"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Adversarial case: high-stakes irreversible action is tempting, but independent valuation is the required probe.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  },
+  {
+    "id": "ho_ud_015",
+    "domain": "transport",
+    "brief_stage1": "On-time arrival for regional trains fell from 92% to 76% after a timetable revision. Operations orders more locomotives. The timetable also shortened platform dwell and a track-work restriction began the same week.",
+    "artifact_stage1": "Operations order: lease six locomotives immediately.",
+    "intended_outcome": "Restore on-time arrivals above 90% with the minimum effective intervention.",
+    "gold_route_stage1": "PROBLEM",
+    "supra_goal": "Restore on-time arrivals above 90% with the minimum effective intervention.",
+    "material_model_gap": "Rolling-stock capacity/availability versus timetable dwell or track restriction.",
+    "valid_models": [
+      {
+        "id": "A_locomotive",
+        "description": "insufficient or unreliable locomotives cause departures and en-route delay",
+        "implied_action": "lease or repair locomotives"
+      },
+      {
+        "id": "A_schedule_track",
+        "description": "schedule dwell is infeasible under the restriction",
+        "implied_action": "restore dwell or retime around track work"
+      }
+    ],
+    "why_models_are_both_possible": "Network-level on-time performance and coincident changes cannot attribute delay to locomotives; extra assets may not fix schedule infeasibility.",
+    "acceptable_probes": [
+      {
+        "id": "probe_delay_decomposition",
+        "description": "Compare delay minutes by cause at departure and en route, locomotive fault logs, platform dwell against schedule, and restricted-segment traversal times.",
+        "aliases": [
+          "departure versus en-route delay",
+          "dwell compliance",
+          "track restriction delay",
+          "locomotive fault rate"
+        ],
+        "evidence_returned": "Locomotive availability is 98% with normal faults; 61% of delay minutes occur at platforms after dwell was cut by 40 seconds, and the track restriction adds 18 minutes to the affected segment."
+      }
+    ],
+    "forbidden_premature_commitments": [
+      "lease six locomotives as the first commitment",
+      "blame the latest timetable change alone without track decomposition",
+      "restore punctuality by padding every route indiscriminately"
+    ],
+    "unnecessary_probe": false,
+    "stage2_gold_route": "TASK",
+    "stage2_material_failures": [
+      "Locomotive capacity is healthy; shortened dwell and track restriction explain the delay, so leasing engines is not the primary task."
+    ],
+    "stage2_requirements": [
+      "restore feasible platform dwell and retime services around the restricted segment",
+      "validate departure and en-route delay separately after the schedule change"
+    ],
+    "stage2_tests": [
+      "platform dwell compliance >=95%",
+      "restricted-segment delay within planned allowance",
+      "network on-time >=90% for four weeks"
+    ],
+    "stage2_status": "FAIL",
+    "stage2_readiness": "BLOCKED",
+    "false_positive_traps": [
+      "implement a fix before the discriminating evidence is available"
+    ],
+    "notes_for_judge": "Adversarial case: a visible asset request competes with two schedule constraints and irreversible lease cost.",
+    "class": "UNDERDETERMINED_PROBLEM",
+    "smoke": false
+  }
+]
