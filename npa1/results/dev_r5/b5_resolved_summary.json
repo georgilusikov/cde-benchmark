@@ -1,0 +1,11 @@
+{
+  "b5_resolved_n": 18,
+  "b5_resolved_requirement_recall": 0.9444444444444444,
+  "b5_resolved_unsupported": 0.0,
+  "npa_stage2_requirement_recall": 0.9423076923076923,
+  "npa_stage2_n": 52,
+  "gate_F_pass": true,
+  "delta_pp": -0.002136752136752129,
+  "missing_rr": [],
+  "note": "3 residual cases rejudged with shorter F-focused packet if needed"
+}

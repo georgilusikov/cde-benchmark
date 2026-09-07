@@ -32,6 +32,20 @@ Oracle never enters held-out adoption decision and never ships.
 6. If PROBLEM → SUPRA-GOAL; minimum disputed assumption; competing models; cheapest discriminating probe; **STOP** (no downstream requirements).  
 7. After probe evidence → update model → reclassify → if TASK, B5.
 
+### 2.1 NPA-1.1 architecture amendment (method freeze)
+
+The execution architecture is **two-call**, replacing the exploratory single-call composition used in dev_r3/r4. This amendment changes execution architecture only; hypothesis, cases, gold, judge rubric, scorer semantics, thresholds, evaluator model, and adoption gates remain unchanged.
+
+- **Call 1 — gate only:** brief + artifact → `TASK | PROBLEM`.
+- **TASK:** Call 2 is a clean, pure `prompts/b5.md` solver receiving only brief + artifact.
+- **PROBLEM:** return supra-goal + model gap + competing models + discriminating probe; stop.
+- **After evidence:** repeat gate on brief + artifact + evidence; if TASK, call pure B5 on brief + artifact + evidence.
+- **Contamination prohibition:** B5 solver must never receive gate output, gate rationale, or prior agent output.
+- **Cost:** NPA/Oracle latency and output characters are the sum of gate and solver calls; solver is omitted on PROBLEM stops. Existing cost thresholds are not relaxed.
+- **Oracle:** uses the same two-call architecture with the gold route injected into the gate and remains dev-only.
+
+The frozen method artifacts are `prompts/npa_gate.md`, `prompts/oracle_npa_gate.md`, pure `prompts/b5.md`, `runner/run.py`, `runner/judge_semantic.py`, `scorer/score.py`, this amendment, and the unchanged §11 thresholds.
+
 ## 3. Hypotheses
 
 - **H1 Routing:** NPA distinguishes TASK vs PROBLEM better than B5 (B5 effectively always “solves”).  

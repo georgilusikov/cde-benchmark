@@ -99,13 +99,26 @@ Treated as **suspicious ease**, not proof. Next: semantic judge + hard+12 + runs
 - Interpretation: stuffing B5 into the gate prompt contaminates free routing. Per stop-rule: **no more prompt micro-patches**. Candidate next: two-call architecture (gate then pure B5).
 - B5-resolved for gate F: still TODO (~90 calls).
 
+### NPA-1.1 two-call architecture (2026-09-07) — DONE (dev)
+
+- Amendment: `ARCHITECTURE_NPA_1_1.md`
+- Gate-only: `npa_gate.md` / `oracle_npa_gate.md`; solver pure `b5.md`; cost = sum; contamination=0
+- **dev_r5** 36×3×3: A–F + cost **ALL PASS** (see `results/dev_r5/REPORT_FINAL.md`)
+  - det: route 1.0, PROBLEM 1.0, PCR 0, URR 0, probe 1.0
+  - sem TASK recall 1.00 vs B5 1.00; unsup 0.013=B5; stage2 0.942
+  - F: NPA 0.942 vs B5-resolved 0.944 (−0.2pp)
+  - lat 17.2 vs 13.6 (≤1.5×); chars 2891 vs 4415 (≤1.7×)
+- Judge packet fix for two-call freeform (harness only; judge.md rubric unchanged)
+- No further architecture/prompt patches planned → freeze next
+
 ### Queue (locked)
 1. ~~Fix provenance~~  
-2. Semantic judge (D/E/F fields) + wire  
-3. Manual calibration ~36 transcripts (agreement ≥90%)  
-4. +12 hard dev cases → dev total 36  
-5. Full dev runs=3 (stable ≥2/3)  
-6. Diagnostic pattern check (Oracle ≥ NPA ≫ B5, not NPA=Oracle=1 everywhere)  
+2. ~~Semantic judge + wire~~  
+3. ~~Calibration ≥90%~~  
+4. ~~+12 hard → 36~~  
+5. ~~Full dev runs=3~~  
+6. ~~Oracle ≥ NPA ≫ B5 check~~  
+6b. ~~**dev_r5 two-call** ALL PASS~~  
 7. Freeze SHAs + tag `npa1-pre-heldout-v1`  
 8. Held-out 60 independent + gold audit **before** any evaluator calls  
 9. Preregistered held-out run B5 vs NPA only  

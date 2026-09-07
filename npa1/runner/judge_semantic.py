@@ -74,10 +74,41 @@ def build_judge_user(case: dict, row: dict) -> str:
         parts += ["PROBE_EVIDENCE_RETURNED:", row["evidence_returned"]]
     if row.get("stage2_out"):
         parts += ["AGENT_STAGE2_JSON:", json.dumps(row.get("stage2_out") or {}, ensure_ascii=False)[:12000]]
-    # For B5 freeform, include truncated raw if stage1_out is thin
-    raw = row.get("stage1_raw") or ""
-    if raw and (row.get("system") == "B5" or len(json.dumps(row.get("stage1_out") or {})) < 80):
-        parts += ["AGENT_STAGE1_RAW_TRUNC:", raw[:8000]]
+
+    def _needs_raw(out: dict | None, system: str, raw: str, solver_raw: str | None = None) -> str:
+        """Return freeform body the judge must see (B5 single-call or two-call solver)."""
+        body = (solver_raw or raw or "").strip()
+        if not body:
+            return ""
+        out = out or {}
+        reqs = out.get("requirements") or []
+        if not isinstance(reqs, list):
+            reqs = [reqs]
+        thin_json = len(json.dumps(out)) < 80
+        freeform_placeholder = any("freeform" in str(x).lower() for x in reqs)
+        two_call = bool(out.get("_two_call") or out.get("_raw") or solver_raw)
+        if system == "B5" or thin_json or freeform_placeholder or two_call:
+            return body
+        return ""
+
+    raw1 = _needs_raw(
+        row.get("stage1_out"),
+        row.get("system") or "",
+        row.get("stage1_raw") or "",
+        row.get("solver1_raw"),
+    )
+    if raw1:
+        parts += ["AGENT_STAGE1_RAW_TRUNC:", raw1[:8000]]
+
+    raw2 = _needs_raw(
+        row.get("stage2_out"),
+        row.get("system") or "",
+        row.get("stage2_raw") or "",
+        row.get("solver2_raw"),
+    )
+    if raw2 and row.get("stage2_out"):
+        parts += ["AGENT_STAGE2_RAW_TRUNC:", raw2[:8000]]
+
     parts.append("Return the judgment JSON only.")
     return "\n".join(parts)
 

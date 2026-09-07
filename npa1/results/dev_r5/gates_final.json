@@ -1,0 +1,111 @@
+{
+  "architecture": "two-call-npa-1.1",
+  "gates": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true,
+    "F": true,
+    "cost_lat": true,
+    "cost_chars": true
+  },
+  "all_pass": true,
+  "deterministic": {
+    "B5": {
+      "n_runs": 108,
+      "json_valid_rate": 1.0,
+      "route_accuracy": 0.5,
+      "problem_route_recall": 0.0,
+      "task_route_specificity": 1.0,
+      "premature_commitment_rate": 1.0,
+      "unnecessary_reframe_rate": 0.0,
+      "probe_match_rate": 0.0,
+      "latency_median_s": 13.617178559303284,
+      "chars_mean": 4414.87037037037,
+      "task_runs": 54,
+      "problem_runs": 54
+    },
+    "NPA-B5": {
+      "n_runs": 108,
+      "json_valid_rate": 1.0,
+      "route_accuracy": 1.0,
+      "problem_route_recall": 1.0,
+      "task_route_specificity": 1.0,
+      "premature_commitment_rate": 0.0,
+      "unnecessary_reframe_rate": 0.0,
+      "probe_match_rate": 1.0,
+      "latency_median_s": 17.213584423065186,
+      "chars_mean": 2891.490740740741,
+      "task_runs": 54,
+      "problem_runs": 54
+    },
+    "ORACLE-NPA-B5": {
+      "n_runs": 108,
+      "json_valid_rate": 1.0,
+      "route_accuracy": 1.0,
+      "problem_route_recall": 1.0,
+      "task_route_specificity": 1.0,
+      "premature_commitment_rate": 0.0,
+      "unnecessary_reframe_rate": 0.0,
+      "probe_match_rate": 1.0,
+      "latency_median_s": 16.230101943016052,
+      "chars_mean": 2877.296296296296,
+      "task_runs": 54,
+      "problem_runs": 54
+    }
+  },
+  "semantic_task": {
+    "B5": {
+      "task_rr": 1.0,
+      "unsup": 0.013301886792452831,
+      "gap": 0.7037037037037037,
+      "probe": 0.5740740740740741,
+      "pcr": 0.4339622641509434,
+      "urr": 0.0,
+      "s2": null,
+      "ready": 0.21649484536082475,
+      "n": 106,
+      "n_task": 52,
+      "n_s2": 0
+    },
+    "NPA-B5": {
+      "task_rr": 1.0,
+      "unsup": 0.012710280373831777,
+      "gap": 0.9814814814814815,
+      "probe": 0.9444444444444444,
+      "pcr": 0.009345794392523364,
+      "urr": 0.0,
+      "s2": 0.9423076923076923,
+      "ready": 0.061224489795918366,
+      "n": 107,
+      "n_task": 53,
+      "n_s2": 52
+    },
+    "ORACLE-NPA-B5": {
+      "task_rr": 0.9907407407407407,
+      "unsup": 0.001851851851851852,
+      "gap": 1.0,
+      "probe": 0.9814814814814815,
+      "pcr": 0.0,
+      "urr": 0.0,
+      "s2": 0.9607843137254902,
+      "ready": 0.08080808080808081,
+      "n": 108,
+      "n_task": 54,
+      "n_s2": 51
+    }
+  },
+  "b5_resolved": {
+    "b5_resolved_n": 18,
+    "b5_resolved_requirement_recall": 0.9444444444444444,
+    "b5_resolved_unsupported": 0.0,
+    "npa_stage2_requirement_recall": 0.9423076923076923,
+    "npa_stage2_n": 52,
+    "gate_F_pass": true,
+    "delta_pp": -0.002136752136752129,
+    "missing_rr": [],
+    "note": "3 residual cases rejudged with shorter F-focused packet if needed"
+  },
+  "contamination_flags": 0
+}

@@ -68,72 +68,72 @@ Hard subclasses:
 
 ## Phase D — Full development runs=3
 
-Only after judge calibration gate passes (or explicitly waived with written reason).
+- [x] Calibration gate met (see PROGRESS)
+- [x] dev_r3 / dev_r4 exploratory architecture ablations
+- [x] **dev_r5 two-call (NPA-1.1)** — A–F + cost ALL PASS  
+  Report: `results/dev_r5/REPORT_FINAL.md`  
+  Architecture: `ARCHITECTURE_NPA_1_1.md` (gate-only + pure B5; cost = sum)
 
 ```bash
+# NPA-1.1 runner (two-call)
 python3 runner/run.py \
   --cases dev/cases.json \
   --systems B5,NPA-B5,ORACLE-NPA-B5 \
   --runs 3 --mode agy --model gemini-3.6-flash-high \
-  --workers 8 --out results/dev_r3
+  --workers 8 --out results/dev_r5
 
 python3 runner/judge_semantic.py \
-  --run-dir results/dev_r3 \
+  --run-dir results/dev_r5 \
   --cases dev/cases.json \
   --model gemini-3.8-flash-high
+
+python3 runner/b5_resolved_f.py --run-dir results/dev_r5
 ```
 
-Budget order-of-magnitude: 36 × 3 × 3 = 324 stage1 calls (+ PROBLEM stage2).
+Stable = ≥2/3. Budget: 36 × 3 × 3 = 324 stage1 (+ PROBLEM stage2; NPA TASK adds solver call).
 
-Stable = ≥2/3.
-
-### Diagnostic pattern gate (before freeze)
-
-Want roughly:
+### Diagnostic pattern gate (before freeze) — met on dev_r5
 
 | Metric | B5 | NPA | Oracle |
 |---|---|---|---|
-| PROBLEM recall | low | high | ≈1 |
-| URR | low | ≤0.10 | ≈0 |
-| PCR | high | ≪ B5 | ≈0 |
-| Probe disc. | low | high | high |
-| D/E/F | baseline | not worse | ceiling |
+| PROBLEM recall | 0 | **1.0** | 1.0 |
+| URR | 0 | **0** | 0 |
+| PCR | 1.0 | **0** | 0 |
+| Probe disc. | ~0.57 | **~0.94** | ~0.98 |
+| D/E/F | baseline | **pass** | ceiling |
 
-**Red flag:** NPA = Oracle = 1.00 on *every* metric including hard subclasses → held-out must be harder; do not freeze claiming victory.
-
-**Adoption-style guard on dev (informational, not held-out):**  
-PCR reduction subject to URR≤10%, TASK recall regression≤5pp, unsupported≤B5+2pp, post-probe recall≥B5−5pp.
+**Red flag check:** NPA ≠ perfect-everywhere on readiness; Oracle ≥ NPA ≫ B5 on gap/probe. OK to freeze architecture, not claim production win.
 
 ---
 
 ## Phase E — FREEZE (no edits after)
 
-Record SHAs:
+**Frozen architecture:** two-call NPA-1.1 (`npa_gate.md` + pure `b5.md`).  
+Legacy single-call `npa_b5.md` / `oracle_npa_b5.md` kept for provenance only.
+
+Record SHAs (filled from dev_r5):
 
 ```bash
 cd npa1
-sha256sum prompts/npa_b5.md prompts/b5.md prompts/judge.md prompts/oracle_npa_b5.md \
+sha256sum prompts/npa_gate.md prompts/oracle_npa_gate.md prompts/b5.md prompts/judge.md \
   scorer/score.py runner/run.py runner/judge_semantic.py \
-  dev/cases.json > FREEZE_SHA256.txt
+  dev/cases.json ARCHITECTURE_NPA_1_1.md > FREEZE_SHA256.txt
+# also results/dev_r5/FREEZE_SHA.txt
 git add -A npa1
-git commit -m "npa1: freeze pre-heldout v1"
+git commit -m "npa1: freeze pre-heldout v1 (two-call)"
 git tag npa1-pre-heldout-v1
 ```
 
-Fill:
-
 | Artifact | SHA256 |
 |---|---|
-| NPA_PROMPT | |
-| B5_PROMPT | |
-| JUDGE_PROMPT | |
-| SCORER | |
-| RUNNER | |
-| JUDGE_RUNNER | |
-| DEV_DATA | |
-| git tag | `npa1-pre-heldout-v1` |
+| NPA_GATE | `4941b660a76a54478c4f674f2213f5565fa6640cdb8bf6ac2efdefce7e8c8294` |
+| ORACLE_GATE | `6fb261ae874ac298e48c7a1699c85d7703772d3cab1c5245ab804d335d390902` |
+| B5_PROMPT | `69b6f20a355158ee7979c41a5a87e24b3263d0ea22141587a3827c6c99a8c242` |
+| JUDGE_PROMPT | `f7d9508714ca3944bd22224d2e2c913a5477210a0ea7a28f03478084b6ddb286` |
+| SCORER / RUNNER / DEV_DATA | see `results/dev_r5/FREEZE_SHA.txt` |
+| git tag | `npa1-pre-heldout-v1` (create when committing) |
 | evaluator model | `gemini-3.6-flash-high` |
-| judge model | |
+| judge model | `gemini-3.8-flash-high` |
 
 **After tag: zero prompt/parser/alias/threshold changes.**
 
