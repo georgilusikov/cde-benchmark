@@ -1,0 +1,9 @@
+{
+  "b5_resolved_n": 15,
+  "b5_resolved_requirement_recall": 0.7333333333333333,
+  "npa_stage2_requirement_recall": 0.9102564102564102,
+  "npa_stage2_n": 39,
+  "gate_F_pass": true,
+  "delta_pp": 0.17692307692307696,
+  "missing_rr": []
+}

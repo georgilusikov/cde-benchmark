@@ -1,0 +1,50 @@
+{
+  "gates": {
+    "A_problem_detection": true,
+    "B_pcr_reduction": true,
+    "C_paranoia_guard": true,
+    "D_b5_preservation": true,
+    "E_hallucination": true,
+    "F_recovery_conservative": true,
+    "cost_latency": true,
+    "cost_chars": true
+  },
+  "all_pass": true,
+  "semantic": {
+    "B5": {
+      "task_req": 0.8788888888888895,
+      "unsup": 0.0744413407821229,
+      "gap": 0.8089887640449438,
+      "probe": 0.7932960893854749,
+      "pcr": 0.46368715083798884,
+      "urr": 0.0,
+      "task_n": 90
+    },
+    "NPA-B5": {
+      "task_req": 0.8841111111111116,
+      "unsup": 0.001388888888888889,
+      "gap": 0.9555555555555556,
+      "probe": 0.8587360594795539,
+      "pcr": 0.0,
+      "urr": 0.0,
+      "task_n": 90
+    }
+  },
+  "b5_resolved": {
+    "b5_resolved_n": 15,
+    "b5_resolved_requirement_recall": 0.7333333333333333,
+    "npa_stage2_requirement_recall": 0.9102564102564102,
+    "npa_stage2_n": 39,
+    "gate_F_pass": true,
+    "delta_pp": 0.17692307692307696,
+    "missing_rr": []
+  },
+  "conservative_f": {
+    "n": 45,
+    "recall": 0.7888888888888889
+  },
+  "oracle_rows": 0,
+  "contamination_flags": 0,
+  "stage1_errors": 0,
+  "stage2_errors_final": 0
+}

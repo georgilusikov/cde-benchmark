@@ -1,0 +1,24 @@
+{
+  "B5": {
+    "n": 179,
+    "model_gap_correct": 0.8089887640449438,
+    "probe_discriminating": 0.5955056179775281,
+    "premature_commitment": 0.46368715083798884,
+    "unnecessary_reframe": 0.0,
+    "requirement_recall": 0.7283582089552243,
+    "unsupported_confirmed_rate": 0.0744413407821229,
+    "readiness_correct": 0.1,
+    "stage2_requirement_recall": null
+  },
+  "NPA-B5": {
+    "n": 180,
+    "model_gap_correct": 0.9555555555555556,
+    "probe_discriminating": 0.9888888888888889,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.0,
+    "requirement_recall": 0.8841111111111116,
+    "unsupported_confirmed_rate": 0.001388888888888889,
+    "readiness_correct": 0.011111111111111112,
+    "stage2_requirement_recall": 0.9102564102564102
+  }
+}
