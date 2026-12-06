@@ -59,7 +59,7 @@ def main():
     ok = [c for c in ("RD", "TF") if harm[c]["pass"]]
     if not ok:
         choice = "NONE"
-    elif ok == ["TF"] or ("TF" in ok and summ["TF"]["composite_action_correct"] >= summ["RD"]["composite_action_correct"] + 0.05):
+    elif ok == ["TF"] or ("TF" in ok and (summ["TF"]["composite_action_correct"] or 0) >= (summ["RD"]["composite_action_correct"] or 0) + 0.05):
         choice = "TF"
     else:
         choice = "RD" if "RD" in ok else "TF"
