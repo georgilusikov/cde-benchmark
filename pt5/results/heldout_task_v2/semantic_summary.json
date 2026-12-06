@@ -1,0 +1,35 @@
+{
+  "B5": {
+    "n": 90,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.0,
+    "requirement_recall": 0.9825555555555556,
+    "unsupported_confirmed_rate": 0.029266666666666667,
+    "readiness_correct": 0.8222222222222222,
+    "stage2_requirement_recall": null
+  },
+  "RD": {
+    "n": 90,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.011111111111111112,
+    "requirement_recall": 0.9890000000000001,
+    "unsupported_confirmed_rate": 0.03058111111111111,
+    "readiness_correct": 1.0,
+    "stage2_requirement_recall": null
+  },
+  "TF": {
+    "n": 90,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.0,
+    "requirement_recall": 0.9803333333333334,
+    "unsupported_confirmed_rate": 0.02331111111111111,
+    "readiness_correct": 0.0,
+    "stage2_requirement_recall": null
+  }
+}
