@@ -1,0 +1,24 @@
+{
+  "B5": {
+    "n": 90,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.011111111111111112,
+    "requirement_recall": 0.9523333333333333,
+    "unsupported_confirmed_rate": 0.030922222222222222,
+    "readiness_correct": 0.8222222222222222,
+    "stage2_requirement_recall": null
+  },
+  "RD": {
+    "n": 90,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.0,
+    "requirement_recall": 0.945,
+    "unsupported_confirmed_rate": 0.013777777777777778,
+    "readiness_correct": 1.0,
+    "stage2_requirement_recall": null
+  }
+}
