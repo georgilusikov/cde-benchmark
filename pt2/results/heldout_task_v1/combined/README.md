@@ -1,0 +1,1 @@
+Scoring dir per pt2/PREREGISTRATION.md: OUT/NEG rows from pt2/results/heldout_task_v1 plus B5 rows copied from pt1/results/heldout_task_v1/missing_as_missing (1 B5 solver row missing there after retry).

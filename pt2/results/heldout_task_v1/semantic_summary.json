@@ -1,0 +1,24 @@
+{
+  "NEG": {
+    "n": 90,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.0,
+    "requirement_recall": 0.9442222222222223,
+    "unsupported_confirmed_rate": 0.004925555555555556,
+    "readiness_correct": 0.8,
+    "stage2_requirement_recall": null
+  },
+  "OUT": {
+    "n": 89,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.0,
+    "requirement_recall": 0.9282022471910112,
+    "unsupported_confirmed_rate": 0.005664044943820224,
+    "readiness_correct": 0.7954545454545454,
+    "stage2_requirement_recall": null
+  }
+}

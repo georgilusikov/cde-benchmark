@@ -1,0 +1,219 @@
+{
+  "summary": {
+    "B5": {
+      "n_rows": 89,
+      "errors": 0,
+      "requirement_recall": 0.9405555555555556,
+      "unsupported_confirmed_rate": 0.02476222222222222,
+      "readiness_correct": 0.8,
+      "falsifiable_rate": 0.9688494838494839,
+      "control_rate": 0.9166666666666666,
+      "gold_test_recall": 0.927,
+      "unsupported_test_rate": 0.14621397121397123,
+      "chars": 8366.122222222222,
+      "latency_s": 46.707343101501465
+    },
+    "NEG": {
+      "n_rows": 90,
+      "errors": 0,
+      "requirement_recall": 0.9442222222222222,
+      "unsupported_confirmed_rate": 0.004925555555555555,
+      "readiness_correct": 0.8,
+      "falsifiable_rate": 0.9952645502645503,
+      "control_rate": 1.0,
+      "gold_test_recall": 0.9102888888888889,
+      "unsupported_test_rate": 0.09996782538449205,
+      "chars": 9583.055555555555,
+      "latency_s": 53.431053042411804
+    },
+    "OUT": {
+      "n_rows": 90,
+      "errors": 0,
+      "requirement_recall": 0.9253333333333333,
+      "unsupported_confirmed_rate": 0.0056011111111111105,
+      "readiness_correct": 0.7999999999999999,
+      "falsifiable_rate": 0.9824603174603175,
+      "control_rate": 0.8555555555555555,
+      "gold_test_recall": 0.8853666666666666,
+      "unsupported_test_rate": 0.09665023248356581,
+      "chars": 8158.555555555556,
+      "latency_s": 48.38997030258179
+    }
+  },
+  "gates": {
+    "OUT": {
+      "benefit": {
+        "requirement_recall": {
+          "delta": -0.015222222222222222,
+          "ci95": [
+            -0.05055555555555555,
+            0.023777777777777773
+          ],
+          "threshold": 0.02,
+          "kind": "min_delta",
+          "pass": false
+        },
+        "unsupported_confirmed_rate": {
+          "delta": -0.01916111111111111,
+          "ci95": [
+            -0.04131777777777778,
+            -0.0019766666666666665
+          ],
+          "threshold": -0.01,
+          "kind": "max_delta",
+          "pass": true
+        },
+        "gold_test_recall": {
+          "delta": -0.041633333333333335,
+          "ci95": [
+            -0.08330000000000001,
+            -0.006522222222222222
+          ],
+          "threshold": 0.05,
+          "kind": "min_delta",
+          "pass": false
+        }
+      },
+      "harm": {
+        "requirement_recall": {
+          "delta": -0.015222222222222222,
+          "ci95": [
+            -0.05055555555555555,
+            0.023777777777777773
+          ],
+          "threshold": -0.02,
+          "kind": "min_delta",
+          "pass": true
+        },
+        "gold_test_recall": {
+          "delta": -0.041633333333333335,
+          "ci95": [
+            -0.08330000000000001,
+            -0.006522222222222222
+          ],
+          "threshold": -0.02,
+          "kind": "min_delta",
+          "pass": false
+        },
+        "unsupported_confirmed_rate": {
+          "delta": -0.01916111111111111,
+          "ci95": [
+            -0.04131777777777778,
+            -0.0019766666666666665
+          ],
+          "threshold": 0.01,
+          "kind": "max_delta",
+          "pass": true
+        },
+        "unsupported_test_rate": {
+          "delta": -0.0495637387304054,
+          "ci95": [
+            -0.08690991107657775,
+            -0.014404700238033575
+          ],
+          "threshold": 0.02,
+          "kind": "max_delta",
+          "pass": true
+        },
+        "chars_ratio": {
+          "value": 0.9751896205729191,
+          "threshold": 1.6,
+          "pass": true
+        },
+        "latency_ratio": {
+          "value": 1.0360248965012577,
+          "threshold": 1.6,
+          "pass": true
+        }
+      },
+      "ALL_PASS": false
+    },
+    "NEG": {
+      "benefit": {
+        "requirement_recall": {
+          "delta": 0.003666666666666666,
+          "ci95": [
+            -0.027222222222222217,
+            0.03444444444444444
+          ],
+          "threshold": 0.02,
+          "kind": "min_delta",
+          "pass": false
+        },
+        "unsupported_confirmed_rate": {
+          "delta": -0.019836666666666666,
+          "ci95": [
+            -0.042166666666666665,
+            -0.0023155555555555555
+          ],
+          "threshold": -0.01,
+          "kind": "max_delta",
+          "pass": true
+        },
+        "gold_test_recall": {
+          "delta": -0.01671111111111111,
+          "ci95": [
+            -0.05275555555555556,
+            0.014888888888888889
+          ],
+          "threshold": 0.05,
+          "kind": "min_delta",
+          "pass": false
+        }
+      },
+      "harm": {
+        "requirement_recall": {
+          "delta": 0.003666666666666666,
+          "ci95": [
+            -0.027222222222222217,
+            0.03444444444444444
+          ],
+          "threshold": -0.02,
+          "kind": "min_delta",
+          "pass": true
+        },
+        "gold_test_recall": {
+          "delta": -0.01671111111111111,
+          "ci95": [
+            -0.05275555555555556,
+            0.014888888888888889
+          ],
+          "threshold": -0.02,
+          "kind": "min_delta",
+          "pass": true
+        },
+        "unsupported_confirmed_rate": {
+          "delta": -0.019836666666666666,
+          "ci95": [
+            -0.042166666666666665,
+            -0.0023155555555555555
+          ],
+          "threshold": 0.01,
+          "kind": "max_delta",
+          "pass": true
+        },
+        "unsupported_test_rate": {
+          "delta": -0.04624614582947916,
+          "ci95": [
+            -0.0841297899631233,
+            -0.011863568530235196
+          ],
+          "threshold": 0.02,
+          "kind": "max_delta",
+          "pass": true
+        },
+        "chars_ratio": {
+          "value": 1.145459664705937,
+          "threshold": 1.6,
+          "pass": true
+        },
+        "latency_ratio": {
+          "value": 1.1439540229530674,
+          "threshold": 1.6,
+          "pass": true
+        }
+      },
+      "ALL_PASS": true
+    }
+  }
+}
