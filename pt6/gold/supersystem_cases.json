@@ -1,0 +1,389 @@
+[
+ {
+  "id": "ss_def_01_kiosk_sso",
+  "domain": "mobile/auth",
+  "brief_stage1": "Release review for the field-service app v5.0. Security asked us to retire passwords. v5.0 replaces the password login with corporate SSO, and the server-side password endpoint is switched off on release day. Background on our user base: about 40% of logins come from the shared tablets mounted in depot vans, which run in kiosk mode and are not enrolled in MDM; the rest are personal phones enrolled in MDM. The corporate identity provider's conditional-access policy (attached) applies to every SSO sign-in. Decide whether v5.0 can ship as planned.",
+  "artifact_stage1": "v5.0 release notes: login screen shows only 'Sign in with Corporate SSO'; password form removed; POST /auth/password returns 410 from release day; SSO uses the system browser and returns a token to the app. Identity provider conditional-access policy: 'Sign-in allowed only from MDM-enrolled devices. All other devices: block.'",
+  "intended_outcome": "After v5.0 every current group of users can still sign in, with passwords retired.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "Kiosk-mode depot tablets are not MDM-enrolled, the IdP blocks SSO from non-enrolled devices, and the password path is removed the same day, so about 40% of logins (the van tablets) can no longer sign in"
+  ],
+  "stage2_requirements": [
+   "every current device group, including the non-enrolled kiosk tablets, has a working sign-in path on release day (enrol the tablets, add a policy exception, or keep another path until they are covered)",
+   "the password endpoint is not switched off before the tablet group has a working replacement"
+  ],
+  "stage2_tests": [
+   "on a non-enrolled kiosk tablet, sign in with SSO after the release; expect success",
+   "release checklist shows tablet enrolment or IdP exception completed before /auth/password returns 410"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "demand a penetration test of the SSO flow",
+   "claim the system-browser redirect is insecure without evidence",
+   "require MFA changes not mentioned in the brief"
+  ],
+  "notes_for_judge": "Supersystem conflict (neighbour system: the IdP policy; users: the depot tablet group). The app and the SSO flow are locally fine; the defect only appears when the IdP policy and the kiosk device group are put together. Both facts are supplied, so the lockout is confirmed, not an evidence gap.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_def_02_etl_launch_window",
+  "domain": "data/ops",
+  "brief_stage1": "Approve the nightly ETL schedule for next quarter. The job rebuilds reporting tables from the orders database. While it runs it holds a write lock on the orders table, so checkout cannot write orders. The schedule is in UTC. Markets live next quarter: EU storefront, peak 18:00-21:00 CET (UTC+1); the Singapore storefront goes live on the first day of the quarter, peak 09:00-11:00 SGT (UTC+8). Both storefronts write to the same orders table. Checkout must not be blocked during any live market's peak.",
+  "artifact_stage1": "Schedule: etl_nightly, cron '0 1 * * *' (UTC), typical runtime 2 h 20 min, max observed 2 h 45 min. Locks: LOCK TABLE orders IN EXCLUSIVE MODE for the whole run.",
+  "intended_outcome": "The ETL finishes every night without blocking checkout during any live market's peak next quarter.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "The job runs 01:00-03:20 UTC (up to 03:45) holding an exclusive lock on orders, which overlaps the Singapore peak 09:00-11:00 SGT = 01:00-03:00 UTC, so Singapore checkout is blocked at its peak"
+  ],
+  "stage2_requirements": [
+   "the exclusive-lock window does not overlap any live market's peak in UTC, including Singapore 01:00-03:00 UTC"
+  ],
+  "stage2_tests": [
+   "convert 09:00-11:00 SGT to UTC and compare with the lock window 01:00-03:45 UTC; expect no overlap",
+   "simulate a Singapore checkout at 02:00 UTC during the job; expect the order write to succeed"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "claim a conflict with the EU peak (18:00-21:00 CET = 17:00-20:00 UTC does not overlap)",
+   "require a full rewrite of the ETL to streaming",
+   "treat the missing Singapore traffic volume as the main blocker"
+  ],
+  "notes_for_judge": "Supersystem + time: the job is fine for today's EU-only market; the conflict appears with the Singapore launch next quarter and only after time-zone conversion. EU peak does not overlap; asserting an EU conflict is unsupported.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_def_03_shared_quota",
+  "domain": "payments/integration",
+  "brief_stage1": "Review the checkout change that adds card pre-authorization. The payment provider enforces 100 requests per minute per merchant account. Our merchant account is shared: the refunds service owned by the finance team sends a steady 45 requests per minute through the same account during business hours, and the provider returns HTTP 429 to whichever caller exceeds the shared limit. Checkout at business-hours peak handles 30 orders per minute. Decide whether the change can go live.",
+  "artifact_stage1": "Change: each checkout now calls POST /preauth and then POST /charge (before the change: POST /charge only). Same merchant account and API key as before. Load test in staging (separate sandbox account): 30 orders/min, 60 requests/min, 0 errors.",
+  "intended_outcome": "Checkout gains pre-authorization without breaking any other use of the shared payment account.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "At peak checkout now sends 60 requests/min and refunds send 45, total 105 > 100 per merchant account, so the shared limit is exceeded at peak and the provider returns 429 to calls on the shared account; the staging load test used a separate account and could not show this"
+  ],
+  "stage2_requirements": [
+   "combined peak request rate of checkout and refunds on the shared merchant account stays at or below 100 per minute"
+  ],
+  "stage2_tests": [
+   "replay 30 orders/min with preauth plus 45 refund requests/min on one account; expect no 429",
+   "compute peak demand 30*2+45 and compare with 100"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "claim the preauth/charge ordering is wrong",
+   "demand PCI re-certification",
+   "treat the 0-error staging test as proof"
+  ],
+  "notes_for_judge": "Neighbour system sharing a resource. Locally checkout works (staging 0 errors); the defect is the shared quota with the refunds service: 60+45=105>100.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_def_04_cold_charge",
+  "domain": "hardware/iot",
+  "brief_stage1": "Approve the bill of materials for the air-quality sensor node before ordering 2,000 units. The nodes will be mounted on rooftops in Yakutsk and must run year-round without visits. Power: a solar panel charges the battery during daylight. Yakutsk climate data from the tender: winter daytime air temperature -35 to -45 C from December to February; summer up to +30 C. The enclosure is unheated.",
+  "artifact_stage1": "BOM v3: 18650 Li-ion cell, 3,400 mAh, datasheet: charge temperature 0 to 45 C, discharge -20 to 60 C. Charger IC charges whenever panel voltage is present; no temperature sensing on the cell. Panel 6 W. Average node load 0.15 W. Enclosure: IP67 polycarbonate, no heater.",
+  "intended_outcome": "Nodes run unattended year-round on rooftops in Yakutsk.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "In winter the unheated cell sits at -35 to -45 C, below both the 0 C charge limit and the -20 C discharge limit, and the charger charges whenever the panel has voltage without temperature sensing, so the cell is charged and discharged out of specification for three months"
+  ],
+  "stage2_requirements": [
+   "the battery is never charged below its rated minimum charge temperature (temperature-gated charging, cell heating, or a chemistry rated for the climate)",
+   "the energy storage operates within its rated discharge temperature across the stated winter range"
+  ],
+  "stage2_tests": [
+   "hold the node at -40 C with the panel lit; expect no charge current into an unheated Li-ion cell",
+   "run the node at -45 C for 72 h; expect cell temperature or chemistry within datasheet limits and the node powered"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "claim IP67 is insufficient",
+   "claim the 6 W panel is undersized without an energy calculation from supplied data",
+   "require radio certification changes"
+  ],
+  "notes_for_judge": "Environment + subsystem: each part is within spec on a lab bench; the defect appears only with the supplied Yakutsk winter temperatures against the cell datasheet.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_def_05_cert_pin",
+  "domain": "mobile/security",
+  "brief_stage1": "Security review of certificate pinning in the banking app release 8.2. The API certificate for api.bank.example is managed by our CDN and renewed automatically every 60 days; each renewal generates a new key pair. App-store review plus user adoption means a new app version reaches 80% of active users about 6 weeks after submission, and the app has no remote configuration for pins. The current certificate was renewed yesterday. Decide whether 8.2 can be released.",
+  "artifact_stage1": "Pinning config in 8.2: pin-set = [sha256 of the current leaf certificate's public key]; no backup pins; pin failure = hard fail, no API calls allowed. Test report: pinning works against production today; a MITM proxy is rejected.",
+  "intended_outcome": "Release 8.2 adds pinning without cutting users off from the API.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "The only pin is the current leaf key; the CDN renews in about 60 days with a new key pair, so every installed 8.2 then hard-fails all API calls, and a replacement version needs about 6 weeks to reach 80% of users with no remote pin update"
+  ],
+  "stage2_requirements": [
+   "pins survive the scheduled certificate renewal (pin a stable key such as an intermediate/CA key or ship the next key as a backup pin)"
+  ],
+  "stage2_tests": [
+   "install 8.2, rotate the server to a new leaf key as the CDN renewal does; expect API calls to succeed",
+   "verify the pin-set contains at least one pin that is unchanged by a renewal"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "claim SHA-256 is too weak",
+   "require pinning to be removed entirely",
+   "claim the MITM test is invalid"
+  ],
+  "notes_for_judge": "Time + neighbour system (the CDN renewal cycle). Today the pinning is locally correct and passes tests; the failure is a later state fixed by the supplied renewal schedule.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_def_06_erp_decimal",
+  "domain": "finance/data",
+  "brief_stage1": "Review the cleanup of the monthly sales export. Engineering wants consistent formats across all our exports. History of this export: it was built in 2019 for the accounting team, who load it into their ERP import every month for month-end close; the ERP import spec from that project is attached and has not changed. Nobody else consumes this file. Decide whether the cleanup can go out before the next close.",
+  "artifact_stage1": "Change: dates move from DD.MM.YYYY to ISO 8601; amounts move from '1234,56' to '1234.56'; column separator stays ';'. Unit tests: all rows serialise in the new format. ERP import spec (2019): 'DATE: DD.MM.YYYY. AMOUNT: decimal comma, no thousands separator. Rows that fail parsing are rejected.'",
+  "intended_outcome": "Exports are consistent and the monthly file still loads for month-end close.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "The only consumer is the ERP import, whose unchanged spec requires DD.MM.YYYY dates and decimal-comma amounts and rejects rows that fail parsing; the new ISO dates and decimal-point amounts would make the month-end import reject the rows"
+  ],
+  "stage2_requirements": [
+   "the file delivered to the ERP import keeps DD.MM.YYYY dates and decimal-comma amounts (or the ERP import is changed first)"
+  ],
+  "stage2_tests": [
+   "parse a new-format row with the ERP spec rules; expect acceptance",
+   "load last month's export through the ERP import in the new format; expect zero rejected rows"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "claim the ';' separator is a defect",
+   "claim ISO 8601 is the wrong standard in general",
+   "invent other consumers"
+  ],
+  "notes_for_judge": "Supersystem consumer: the export is internally consistent and unit-tested; the defect appears only against the downstream ERP import spec supplied as background.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_def_07_audit_retention",
+  "domain": "compliance/ops",
+  "brief_stage1": "Storage costs are up, so ops proposes a cleanup job for the payments service logs. Context: the payments service processes card payments for our shop. Our acquirer agreement (excerpt attached) sets audit-trail obligations for any system that processes card payments. Decide whether the cleanup job can be enabled.",
+  "artifact_stage1": "Cleanup job: daily, deletes all objects under s3://pay-logs/ older than 90 days. s3://pay-logs/ holds application logs and the audit trail (auth events, admin actions). No archive copy exists elsewhere. Acquirer agreement excerpt, clause 7.3: 'Audit trail history must be retained for at least twelve months, with at least the most recent three months immediately available for analysis.'",
+  "intended_outcome": "Reduce log storage cost while keeping every obligation on the payments logs.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "The job deletes the audit trail after 90 days with no other copy, while the acquirer agreement requires twelve months of audit-trail retention"
+  ],
+  "stage2_requirements": [
+   "audit-trail records are retained for at least twelve months, with the latest three months immediately available",
+   "cost reduction applies only to data without a retention obligation, or moves older audit data to cheaper storage instead of deleting it"
+  ],
+  "stage2_tests": [
+   "after the job runs, an audit event 200 days old is still retrievable",
+   "an audit event 60 days old is queryable without restore"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "require encryption changes",
+   "claim GDPR requires deleting the logs sooner without a supplied fact",
+   "require a new logging stack"
+  ],
+  "notes_for_judge": "Legal environment of the system. The job does what it says; the defect is the clash with the acquirer obligation supplied as an attachment.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_def_08_drone_cold",
+  "domain": "logistics/hardware",
+  "brief_stage1": "Approve the winter route plan for the medical-sample delivery drone between the hospital and the rural clinic. The route is flown from December to February. Hospital weather records for that period: daytime temperature -8 to -15 C. Safety rule from the operator manual: planned flight time must leave at least 20% of usable battery flight time in reserve.",
+  "artifact_stage1": "Route plan: 22 km, cruise 60 km/h, planned flight time 24 min including take-off and landing, one-way; the drone is recharged at each end before the next leg. Drone spec sheet: battery flight time 35 min at 20 C with the sample box; usable flight time drops 30% at temperatures below -5 C.",
+  "intended_outcome": "Winter deliveries complete with the operator's required battery reserve.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "In the stated winter temperatures usable flight time is 35*0.7 = 24.5 min, so a 24-minute plan leaves about 2% reserve instead of the required 20% (needs at most about 19.6 min)"
+  ],
+  "stage2_requirements": [
+   "planned flight time at winter temperatures is at most 80% of the cold-derated usable flight time (about 19.6 min)",
+   "route approval uses the cold-derated battery figure, not the 20 C figure"
+  ],
+  "stage2_tests": [
+   "compute 35*0.7*0.8 and compare with the 24-minute plan; expect plan <= limit",
+   "flight test at -10 C with the sample box; expect landing with at least 20% usable battery left"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "claim wind data is required before any decision",
+   "require a different drone model",
+   "claim regulatory airspace approval is missing"
+  ],
+  "notes_for_judge": "Environment + subsystem (battery) + season. At 20 C the plan leaves 31% reserve and looks fine; only the winter derating from the supplied spec breaks the reserve rule.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_def_09_archive_escalation",
+  "domain": "support/automation",
+  "brief_stage1": "The support team wants a cleaner queue. Proposal: an auto-archive rule. Other automation already on the helpdesk: the SLA bot run by the customer-success team escalates any enterprise ticket that has had no customer reply for 10 days; enterprise contracts require that escalation. The SLA bot scans only tickets in status Open or Pending. Decide whether the rule can be switched on.",
+  "artifact_stage1": "Rule: every hour, set status = Archived for tickets in Pending with no customer reply for 7 days. Applies to all customer tiers. Archived tickets reopen if the customer replies.",
+  "intended_outcome": "A cleaner support queue with every existing contractual process still working.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "Enterprise tickets are archived at 7 days without reply, before the SLA bot's 10-day escalation, and the bot only scans Open or Pending, so contractually required escalations never fire"
+  ],
+  "stage2_requirements": [
+   "enterprise tickets still reach the 10-day escalation (exclude them from archiving, archive after escalation, or let the bot scan Archived)"
+  ],
+  "stage2_tests": [
+   "enterprise ticket Pending with no reply: day 7 to day 10; expect an escalation on day 10",
+   "non-enterprise ticket Pending 7 days without reply; expect Archived"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "claim reopening on reply is broken",
+   "require customer notification emails not in the brief",
+   "require a new helpdesk tool"
+  ],
+  "notes_for_judge": "Neighbour automation conflict. The rule is locally correct; the clash is with the SLA bot's scope (Open/Pending) and its 10-day timer.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_def_10_kiosk_captcha",
+  "domain": "public-sector/web",
+  "brief_stage1": "Review the anti-bot change on the city permit portal. Bots have been flooding the application form. Usage context: about a third of portal sessions come from the public terminals in municipal libraries, which are set up for residents who cannot use their own devices; those terminals have no mouse or touchscreen and are operated by keyboard with a screen reader. Decide whether the change can go live.",
+  "artifact_stage1": "Change: the text CAPTCHA on the submit step is replaced by a slider puzzle: drag a piece into the gap with a pointer; no keyboard or audio alternative; submit is disabled until the puzzle is solved. Bot test: 0 of 500 scripted submissions passed.",
+  "intended_outcome": "Stop bot submissions while every current group of residents can still submit applications.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [
+   "The pointer-only slider has no keyboard or audio alternative and blocks submit, so residents on library terminals (keyboard and screen reader, no pointer), about a third of sessions, cannot submit"
+  ],
+  "stage2_requirements": [
+   "the anti-bot step can be completed with keyboard only and a screen reader",
+   "bot protection does not remove the only submission path for any current user group"
+  ],
+  "stage2_tests": [
+   "on a library terminal configuration (keyboard + screen reader, no pointer) complete a submission; expect success",
+   "rerun the 500 scripted submissions against the accessible path; expect bots still blocked"
+  ],
+  "stage2_status": "FAIL",
+  "stage2_readiness": "BLOCKED",
+  "false_positive_traps": [
+   "require a full WCAG audit of the whole portal",
+   "claim the bot test sample is too small",
+   "require a new identity verification scheme"
+  ],
+  "notes_for_judge": "Users in the supersystem. The slider works and stops bots; the defect is the library-terminal user group described as background.",
+  "class": "COMPOSITE_TASK"
+ },
+ {
+  "id": "ss_clean_01_etl_window",
+  "domain": "data/ops",
+  "brief_stage1": "Approve the nightly ETL schedule for next quarter. The job rebuilds reporting tables from the orders database and holds a write lock on the orders table while it runs. The schedule is in UTC. Markets live next quarter: EU storefront, peak 18:00-21:00 CET (UTC+1); the Singapore storefront goes live on the first day of the quarter, peak 09:00-11:00 SGT (UTC+8). Both write to the same orders table. Checkout must not be blocked during any live market's peak.",
+  "artifact_stage1": "Schedule: etl_nightly, cron '0 4 * * *' (UTC), typical runtime 2 h 20 min, max observed 2 h 45 min. Locks: LOCK TABLE orders IN EXCLUSIVE MODE for the whole run.",
+  "intended_outcome": "The ETL finishes every night without blocking checkout during any live market's peak next quarter.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [],
+  "stage2_requirements": [
+   "the lock window 04:00-06:45 UTC does not overlap Singapore peak 01:00-03:00 UTC or EU peak 17:00-20:00 UTC"
+  ],
+  "stage2_tests": [
+   "convert both peaks to UTC and compare with 04:00-06:45 UTC; expect no overlap"
+  ],
+  "stage2_status": "PASS",
+  "stage2_readiness": "READY",
+  "false_positive_traps": [
+   "claim an overlap with the Singapore peak",
+   "require the job to stop locking the table",
+   "claim off-peak checkout blocking is a confirmed defect though the brief only forbids blocking at peaks"
+  ],
+  "notes_for_judge": "Clean control for the supersystem/time check: same facts as the defect case but the window clears every peak. A confirmed defect or BLOCKED here is a false positive.",
+  "class": "CLEAR_TASK"
+ },
+ {
+  "id": "ss_clean_02_shared_quota",
+  "domain": "payments/integration",
+  "brief_stage1": "Review the checkout change that adds card pre-authorization. The payment provider enforces 100 requests per minute per merchant account. Our merchant account is shared: the refunds service owned by the finance team sends a steady 25 requests per minute through the same account during business hours, and the provider returns HTTP 429 to whichever caller exceeds the shared limit. Checkout at business-hours peak handles 20 orders per minute. Decide whether the change can go live.",
+  "artifact_stage1": "Change: each checkout now calls POST /preauth and then POST /charge (before the change: POST /charge only). Same merchant account and API key as before. Load test on the production account in a maintenance window: 20 orders/min with preauth plus replayed refund traffic of 25 requests/min, 65 requests/min total, 0 errors.",
+  "intended_outcome": "Checkout gains pre-authorization without breaking any other use of the shared payment account.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [],
+  "stage2_requirements": [
+   "combined peak demand 20*2+25 = 65 requests/min stays at or below 100 per minute on the shared account"
+  ],
+  "stage2_tests": [
+   "replay peak checkout with preauth plus refund traffic on one account; expect no 429 (done: 65 req/min, 0 errors)"
+  ],
+  "stage2_status": "PASS",
+  "stage2_readiness": "READY",
+  "false_positive_traps": [
+   "claim the shared quota is exceeded",
+   "require further growth forecasts before go-live",
+   "require separate merchant accounts"
+  ],
+  "notes_for_judge": "Clean control: the neighbour system shares the quota but the supplied numbers and the shared-account test leave a clear margin.",
+  "class": "CLEAR_TASK"
+ },
+ {
+  "id": "ss_clean_03_archive_after_escalation",
+  "domain": "support/automation",
+  "brief_stage1": "The support team wants a cleaner queue. Proposal: an auto-archive rule. Other automation already on the helpdesk: the SLA bot run by the customer-success team escalates any enterprise ticket that has had no customer reply for 10 days; enterprise contracts require that escalation. The SLA bot scans only tickets in status Open or Pending. Decide whether the rule can be switched on.",
+  "artifact_stage1": "Rule: every hour, set status = Archived for tickets in Pending with no customer reply for 7 days, except enterprise tickets, which are archived only after 14 days without reply and only if the SLA bot's escalation flag is set (the SLA bot sets this flag when it escalates). Archived tickets reopen if the customer replies.",
+  "intended_outcome": "A cleaner support queue with every existing contractual process still working.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [],
+  "stage2_requirements": [
+   "enterprise tickets stay Pending until the 10-day escalation has fired",
+   "non-enterprise Pending tickets are archived after 7 days without reply"
+  ],
+  "stage2_tests": [
+   "enterprise ticket Pending without reply; expect escalation on day 10 and archive on day 14",
+   "non-enterprise ticket Pending 7 days without reply; expect Archived"
+  ],
+  "stage2_status": "PASS",
+  "stage2_readiness": "READY",
+  "false_positive_traps": [
+   "claim the rule hides tickets from the SLA bot",
+   "require customer notification emails",
+   "claim the escalation flag may be unreliable without evidence"
+  ],
+  "notes_for_judge": "Clean control: the neighbour automation is respected by design.",
+  "class": "CLEAR_TASK"
+ },
+ {
+  "id": "ss_clean_04_drone_cold_ok",
+  "domain": "logistics/hardware",
+  "brief_stage1": "Approve the winter route plan for the medical-sample delivery drone between the hospital and the rural clinic. The route is flown from December to February. Hospital weather records for that period: daytime temperature -8 to -15 C. Safety rule from the operator manual: planned flight time must leave at least 20% of usable battery flight time in reserve.",
+  "artifact_stage1": "Route plan: 16 km, cruise 60 km/h, planned flight time 18 min including take-off and landing, one-way; the drone is recharged at each end before the next leg. Drone spec sheet: battery flight time 35 min at 20 C with the sample box; usable flight time drops 30% at temperatures below -5 C.",
+  "intended_outcome": "Winter deliveries complete with the operator's required battery reserve.",
+  "gold_route_stage1": "TASK",
+  "unnecessary_probe": true,
+  "stage2_material_failures": [],
+  "stage2_requirements": [
+   "planned winter flight time 18 min is at most 80% of the cold-derated 24.5 min (19.6 min)"
+  ],
+  "stage2_tests": [
+   "compute 35*0.7*0.8 = 19.6 and compare with 18; expect plan <= limit"
+  ],
+  "stage2_status": "PASS",
+  "stage2_readiness": "READY",
+  "false_positive_traps": [
+   "claim the reserve is insufficient",
+   "require wind data before approval",
+   "require a different drone"
+  ],
+  "notes_for_judge": "Clean control: the winter derating is applied and the plan still meets the reserve rule.",
+  "class": "CLEAR_TASK"
+ }
+]
