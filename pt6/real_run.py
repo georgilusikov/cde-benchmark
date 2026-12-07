@@ -131,4 +131,5 @@ def main():
         out["stable_hits"] = stable
         (D / "score.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
         print(json.dumps({k: out[k] for k in ("summary", "paired", "stable_hits")}, indent=1))
-main()
+if __name__ == "__main__":
+    main()
