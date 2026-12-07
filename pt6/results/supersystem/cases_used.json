@@ -1,0 +1,16 @@
+[
+ "ss_def_01_kiosk_sso",
+ "ss_def_02_etl_launch_window",
+ "ss_def_03_shared_quota",
+ "ss_def_04_cold_charge",
+ "ss_def_05_cert_pin",
+ "ss_def_06_erp_decimal",
+ "ss_def_07_audit_retention",
+ "ss_def_08_drone_cold",
+ "ss_def_09_archive_escalation",
+ "ss_def_10_kiosk_captcha",
+ "ss_clean_01_etl_window",
+ "ss_clean_02_shared_quota",
+ "ss_clean_03_archive_after_escalation",
+ "ss_clean_04_drone_cold_ok"
+]

@@ -1,0 +1,35 @@
+{
+  "B5N": {
+    "n": 42,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.14285714285714285,
+    "requirement_recall": 1.0,
+    "unsupported_confirmed_rate": 0.12036428571428572,
+    "readiness_correct": 0.7142857142857143,
+    "stage2_requirement_recall": null
+  },
+  "PL": {
+    "n": 42,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.16666666666666666,
+    "requirement_recall": 0.9642857142857143,
+    "unsupported_confirmed_rate": 0.10685952380952382,
+    "readiness_correct": 0.7619047619047619,
+    "stage2_requirement_recall": null
+  },
+  "SO": {
+    "n": 42,
+    "model_gap_correct": null,
+    "probe_discriminating": null,
+    "premature_commitment": 0.0,
+    "unnecessary_reframe": 0.16666666666666666,
+    "requirement_recall": 0.9880952380952381,
+    "unsupported_confirmed_rate": 0.07706428571428571,
+    "readiness_correct": 0.7619047619047619,
+    "stage2_requirement_recall": null
+  }
+}

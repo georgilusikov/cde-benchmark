@@ -12,5 +12,6 @@ Ideas from DeadInternetStudios/100x-engineer-skill and two gaps found in the NPA
 | PT-3 | gold audit | 17/45 composite gold requirements not entailed by the brief | hand-checked; cleaned into `pt5/gold/heldout_task_v2.json` (106 → 96 scored) |
 | PT-4 | NEG vs same-length neutral paragraph | solver done; judges/score were still running on the owner's Mac when the session hit its usage limit — results not committed | NEG not adopted until `pt4/score.py` says ADOPT_NEG |
 | PT-5 | RD vs TF (two fields) on gold v2 | CHOICE = RD | action accuracy 1.00 both (B5 0.82); recall 0.989 / 0.980 (B5 0.983); one field is simpler |
+| PT-6 | SO: TRIZ system operator (supersystem/subsystem/time) vs same-length placebo, on 14 new supersystem cases + gold v2 + 8 real past tasks | FAIL (not adopted) | B5N already catches all 10 supersystem defects (recall 1.00); no regression; real replay: no gain on supersystem issues vs B5N |
 
 Conclusions: B5 holds; adopt only the readiness definition (done in agent-system `skills/requirements/SKILL.md`). Use gold v2 for future work. On a stronger evaluator B5's recall on gold v2 is ~0.98, so this held-out set no longer discriminates; new hard cases are needed before any further prompt work. Any future "add a paragraph" experiment needs a same-length placebo arm.

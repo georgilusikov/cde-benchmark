@@ -1,0 +1,230 @@
+{
+ "summary": {
+  "B5N": {
+   "later_hit_rate": 0.15530372405372406,
+   "ss_later_hit_rate": 0.2125,
+   "ss_findings": 7.208333333333333,
+   "ss_findings_unsupported": 1.375,
+   "ss_findings_useful": 1.1666666666666665,
+   "unsupported_rate": 0.19765574325750943
+  },
+  "SO": {
+   "later_hit_rate": 0.1821555759055759,
+   "ss_later_hit_rate": 0.19166666666666668,
+   "ss_findings": 7.583333333333333,
+   "ss_findings_unsupported": 1.0,
+   "ss_findings_useful": 1.0833333333333333,
+   "unsupported_rate": 0.14185729847494552
+  },
+  "PL": {
+   "later_hit_rate": 0.11454008954008954,
+   "ss_later_hit_rate": 0.16666666666666666,
+   "ss_findings": 7.208333333333334,
+   "ss_findings_unsupported": 0.9583333333333334,
+   "ss_findings_useful": 0.8333333333333334,
+   "unsupported_rate": 0.14094895896262483
+  }
+ },
+ "paired": {
+  "SO_vs_PL": {
+   "later_hit_rate": {
+    "delta": 0.06761548636548637,
+    "lo": 0.008498677248677247,
+    "hi": 0.1507173382173382
+   },
+   "ss_later_hit_rate": {
+    "delta": 0.025000000000000005,
+    "lo": 0,
+    "hi": 0.05833333333333335
+   },
+   "ss_findings_useful": {
+    "delta": 0.25,
+    "lo": -0.125,
+    "hi": 0.625
+   },
+   "ss_findings_unsupported": {
+    "delta": 0.04166666666666667,
+    "lo": 0.0,
+    "hi": 0.125
+   },
+   "unsupported_rate": {
+    "delta": 0.0009083395123206978,
+    "lo": -0.016769977111429354,
+    "hi": 0.023586357134151248
+   }
+  },
+  "SO_vs_B5N": {
+   "later_hit_rate": {
+    "delta": 0.026851851851851846,
+    "lo": -0.07037037037037037,
+    "hi": 0.13796296296296295
+   },
+   "ss_later_hit_rate": {
+    "delta": -0.020833333333333325,
+    "lo": -0.0625,
+    "hi": 2.0816681711721685e-17
+   },
+   "ss_findings_useful": {
+    "delta": -0.0833333333333333,
+    "lo": -0.5833333333333333,
+    "hi": 0.29166666666666674
+   },
+   "ss_findings_unsupported": {
+    "delta": -0.37499999999999994,
+    "lo": -1.1666666666666665,
+    "hi": 0.25000000000000006
+   },
+   "unsupported_rate": {
+    "delta": -0.05579844478256389,
+    "lo": -0.12790053943304716,
+    "hi": -0.004483305086024727
+   }
+  },
+  "PL_vs_B5N": {
+   "later_hit_rate": {
+    "delta": -0.04076363451363452,
+    "lo": -0.10557844932844934,
+    "hi": 0.011574074074074073
+   },
+   "ss_later_hit_rate": {
+    "delta": -0.04583333333333333,
+    "lo": -0.09583333333333333,
+    "hi": 0
+   },
+   "ss_findings_useful": {
+    "delta": -0.3333333333333333,
+    "lo": -0.75,
+    "hi": 5.551115123125783e-17
+   },
+   "ss_findings_unsupported": {
+    "delta": -0.41666666666666663,
+    "lo": -1.2916666666666667,
+    "hi": 0.25000000000000006
+   },
+   "unsupported_rate": {
+    "delta": -0.05670678429488459,
+    "lo": -0.1475547698445296,
+    "hi": 0.008336097830393838
+   }
+  }
+ },
+ "cases": {
+  "R1 cost-estimate plan": {
+   "later_issues": 13,
+   "supersystem_or_time": 5,
+   "stable_hits": {
+    "B5N": [
+     1,
+     2
+    ],
+    "SO": [
+     2,
+     7,
+     13
+    ],
+    "PL": [
+     2
+    ]
+   }
+  },
+  "R2 content-generator spec": {
+   "later_issues": 7,
+   "supersystem_or_time": 1,
+   "stable_hits": {
+    "B5N": [
+     1
+    ],
+    "SO": [
+     1
+    ],
+    "PL": [
+     1
+    ]
+   }
+  },
+  "R3 funnel launch review": {
+   "later_issues": 2,
+   "supersystem_or_time": 1,
+   "stable_hits": {
+    "B5N": [],
+    "SO": [
+     1
+    ],
+    "PL": []
+   }
+  },
+  "R4 monitoring checks": {
+   "later_issues": 4,
+   "supersystem_or_time": 1,
+   "stable_hits": {
+    "B5N": [],
+    "SO": [],
+    "PL": []
+   }
+  },
+  "R5 sales dashboard": {
+   "later_issues": 5,
+   "supersystem_or_time": 1,
+   "stable_hits": {
+    "B5N": [
+     1
+    ],
+    "SO": [
+     1
+    ],
+    "PL": [
+     1
+    ]
+   }
+  },
+  "R6 release spec": {
+   "later_issues": 12,
+   "supersystem_or_time": 5,
+   "stable_hits": {
+    "B5N": [
+     4
+    ],
+    "SO": [
+     4
+    ],
+    "PL": [
+     4
+    ]
+   }
+  },
+  "R7 market-research method": {
+   "later_issues": 6,
+   "supersystem_or_time": 2,
+   "stable_hits": {
+    "B5N": [
+     1
+    ],
+    "SO": [
+     1
+    ],
+    "PL": [
+     1
+    ]
+   }
+  },
+  "R8 bot plan review": {
+   "later_issues": 9,
+   "supersystem_or_time": 2,
+   "stable_hits": {
+    "B5N": [
+     1,
+     2
+    ],
+    "SO": [
+     1,
+     2
+    ],
+    "PL": [
+     1,
+     2,
+     5
+    ]
+   }
+  }
+ }
+}

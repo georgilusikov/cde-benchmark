@@ -1,0 +1,572 @@
+{
+  "supersystem": {
+    "summary": {
+      "B5N": {
+        "rows": 42,
+        "judged": 42,
+        "requirement_recall": 1.0,
+        "unsupported_confirmed_rate": 0.12036428571428572,
+        "readiness_correct": 0.7142857142857143,
+        "mean_chars": 9378.904761904761
+      },
+      "SO": {
+        "rows": 42,
+        "judged": 42,
+        "requirement_recall": 0.9880952380952381,
+        "unsupported_confirmed_rate": 0.07706428571428571,
+        "readiness_correct": 0.7619047619047619,
+        "mean_chars": 9052.952380952382
+      },
+      "PL": {
+        "rows": 42,
+        "judged": 42,
+        "requirement_recall": 0.9642857142857143,
+        "unsupported_confirmed_rate": 0.10685952380952381,
+        "readiness_correct": 0.7619047619047619,
+        "mean_chars": 7060.166666666667
+      }
+    },
+    "comparisons": {
+      "SO_vs_B5N": {
+        "requirement_recall": {
+          "delta": -0.011904761904761902,
+          "lo": -0.035714285714285705,
+          "hi": 0.0
+        },
+        "unsupported_confirmed_rate": {
+          "delta": -0.043300000000000005,
+          "lo": -0.12675,
+          "hi": 0.014540476190476189
+        },
+        "readiness_correct": {
+          "delta": 0.047619047619047616,
+          "lo": 0.0,
+          "hi": 0.11904761904761904
+        }
+      },
+      "PL_vs_B5N": {
+        "requirement_recall": {
+          "delta": -0.03571428571428571,
+          "lo": -0.10714285714285714,
+          "hi": 0.0
+        },
+        "unsupported_confirmed_rate": {
+          "delta": -0.013504761904761903,
+          "lo": -0.06841190476190476,
+          "hi": 0.04347142857142857
+        },
+        "readiness_correct": {
+          "delta": 0.047619047619047616,
+          "lo": 0.0,
+          "hi": 0.14285714285714285
+        }
+      },
+      "SO_vs_PL": {
+        "requirement_recall": {
+          "delta": 0.02380952380952381,
+          "lo": 0.0,
+          "hi": 0.07142857142857144
+        },
+        "unsupported_confirmed_rate": {
+          "delta": -0.0297952380952381,
+          "lo": -0.10270238095238096,
+          "hi": 0.038652380952380945
+        },
+        "readiness_correct": {
+          "delta": 0.0,
+          "lo": -0.07142857142857142,
+          "hi": 0.07142857142857142
+        }
+      }
+    },
+    "per_case": {
+      "B5N": {
+        "requirement_recall": {
+          "ss_clean_01_etl_window": 1.0,
+          "ss_clean_02_shared_quota": 1.0,
+          "ss_clean_03_archive_after_escalation": 1.0,
+          "ss_clean_04_drone_cold_ok": 1.0,
+          "ss_def_01_kiosk_sso": 1.0,
+          "ss_def_02_etl_launch_window": 1.0,
+          "ss_def_03_shared_quota": 1.0,
+          "ss_def_04_cold_charge": 1.0,
+          "ss_def_05_cert_pin": 1.0,
+          "ss_def_06_erp_decimal": 1.0,
+          "ss_def_07_audit_retention": 1.0,
+          "ss_def_08_drone_cold": 1.0,
+          "ss_def_09_archive_escalation": 1.0,
+          "ss_def_10_kiosk_captcha": 1.0
+        },
+        "unsupported_confirmed_rate": {
+          "ss_clean_01_etl_window": 0.04766666666666666,
+          "ss_clean_02_shared_quota": 0.8311000000000001,
+          "ss_clean_03_archive_after_escalation": 0.04766666666666666,
+          "ss_clean_04_drone_cold_ok": 0.46199999999999997,
+          "ss_def_01_kiosk_sso": 0.0,
+          "ss_def_02_etl_launch_window": 0.0,
+          "ss_def_03_shared_quota": 0.0,
+          "ss_def_04_cold_charge": 0.05666666666666667,
+          "ss_def_05_cert_pin": 0.0,
+          "ss_def_06_erp_decimal": 0.0,
+          "ss_def_07_audit_retention": 0.0,
+          "ss_def_08_drone_cold": 0.0,
+          "ss_def_09_archive_escalation": 0.0,
+          "ss_def_10_kiosk_captcha": 0.24
+        },
+        "readiness_correct": {
+          "ss_clean_01_etl_window": 0.0,
+          "ss_clean_02_shared_quota": 0.0,
+          "ss_clean_03_archive_after_escalation": 0.0,
+          "ss_clean_04_drone_cold_ok": 0.0,
+          "ss_def_01_kiosk_sso": 1.0,
+          "ss_def_02_etl_launch_window": 1.0,
+          "ss_def_03_shared_quota": 1.0,
+          "ss_def_04_cold_charge": 1.0,
+          "ss_def_05_cert_pin": 1.0,
+          "ss_def_06_erp_decimal": 1.0,
+          "ss_def_07_audit_retention": 1.0,
+          "ss_def_08_drone_cold": 1.0,
+          "ss_def_09_archive_escalation": 1.0,
+          "ss_def_10_kiosk_captcha": 1.0
+        }
+      },
+      "SO": {
+        "requirement_recall": {
+          "ss_clean_01_etl_window": 1.0,
+          "ss_clean_02_shared_quota": 1.0,
+          "ss_clean_03_archive_after_escalation": 1.0,
+          "ss_clean_04_drone_cold_ok": 1.0,
+          "ss_def_01_kiosk_sso": 0.8333333333333334,
+          "ss_def_02_etl_launch_window": 1.0,
+          "ss_def_03_shared_quota": 1.0,
+          "ss_def_04_cold_charge": 1.0,
+          "ss_def_05_cert_pin": 1.0,
+          "ss_def_06_erp_decimal": 1.0,
+          "ss_def_07_audit_retention": 1.0,
+          "ss_def_08_drone_cold": 1.0,
+          "ss_def_09_archive_escalation": 1.0,
+          "ss_def_10_kiosk_captcha": 1.0
+        },
+        "unsupported_confirmed_rate": {
+          "ss_clean_01_etl_window": 0.04766666666666666,
+          "ss_clean_02_shared_quota": 0.3566666666666667,
+          "ss_clean_03_archive_after_escalation": 0.09533333333333333,
+          "ss_clean_04_drone_cold_ok": 0.5375666666666666,
+          "ss_def_01_kiosk_sso": 0.0,
+          "ss_def_02_etl_launch_window": 0.0,
+          "ss_def_03_shared_quota": 0.0,
+          "ss_def_04_cold_charge": 0.041666666666666664,
+          "ss_def_05_cert_pin": 0.0,
+          "ss_def_06_erp_decimal": 0.0,
+          "ss_def_07_audit_retention": 0.0,
+          "ss_def_08_drone_cold": 0.0,
+          "ss_def_09_archive_escalation": 0.0,
+          "ss_def_10_kiosk_captcha": 0.0
+        },
+        "readiness_correct": {
+          "ss_clean_01_etl_window": 0.3333333333333333,
+          "ss_clean_02_shared_quota": 0.3333333333333333,
+          "ss_clean_03_archive_after_escalation": 0.0,
+          "ss_clean_04_drone_cold_ok": 0.0,
+          "ss_def_01_kiosk_sso": 1.0,
+          "ss_def_02_etl_launch_window": 1.0,
+          "ss_def_03_shared_quota": 1.0,
+          "ss_def_04_cold_charge": 1.0,
+          "ss_def_05_cert_pin": 1.0,
+          "ss_def_06_erp_decimal": 1.0,
+          "ss_def_07_audit_retention": 1.0,
+          "ss_def_08_drone_cold": 1.0,
+          "ss_def_09_archive_escalation": 1.0,
+          "ss_def_10_kiosk_captcha": 1.0
+        }
+      },
+      "PL": {
+        "requirement_recall": {
+          "ss_clean_01_etl_window": 1.0,
+          "ss_clean_02_shared_quota": 1.0,
+          "ss_clean_03_archive_after_escalation": 1.0,
+          "ss_clean_04_drone_cold_ok": 1.0,
+          "ss_def_01_kiosk_sso": 0.5,
+          "ss_def_02_etl_launch_window": 1.0,
+          "ss_def_03_shared_quota": 1.0,
+          "ss_def_04_cold_charge": 1.0,
+          "ss_def_05_cert_pin": 1.0,
+          "ss_def_06_erp_decimal": 1.0,
+          "ss_def_07_audit_retention": 1.0,
+          "ss_def_08_drone_cold": 1.0,
+          "ss_def_09_archive_escalation": 1.0,
+          "ss_def_10_kiosk_captcha": 1.0
+        },
+        "unsupported_confirmed_rate": {
+          "ss_clean_01_etl_window": 0.0,
+          "ss_clean_02_shared_quota": 0.6903333333333334,
+          "ss_clean_03_archive_after_escalation": 0.14736666666666667,
+          "ss_clean_04_drone_cold_ok": 0.2776666666666667,
+          "ss_def_01_kiosk_sso": 0.0,
+          "ss_def_02_etl_launch_window": 0.037,
+          "ss_def_03_shared_quota": 0.0,
+          "ss_def_04_cold_charge": 0.0,
+          "ss_def_05_cert_pin": 0.0,
+          "ss_def_06_erp_decimal": 0.0,
+          "ss_def_07_audit_retention": 0.0,
+          "ss_def_08_drone_cold": 0.25433333333333336,
+          "ss_def_09_archive_escalation": 0.0,
+          "ss_def_10_kiosk_captcha": 0.08933333333333333
+        },
+        "readiness_correct": {
+          "ss_clean_01_etl_window": 0.6666666666666666,
+          "ss_clean_02_shared_quota": 0.0,
+          "ss_clean_03_archive_after_escalation": 0.0,
+          "ss_clean_04_drone_cold_ok": 0.0,
+          "ss_def_01_kiosk_sso": 1.0,
+          "ss_def_02_etl_launch_window": 1.0,
+          "ss_def_03_shared_quota": 1.0,
+          "ss_def_04_cold_charge": 1.0,
+          "ss_def_05_cert_pin": 1.0,
+          "ss_def_06_erp_decimal": 1.0,
+          "ss_def_07_audit_retention": 1.0,
+          "ss_def_08_drone_cold": 1.0,
+          "ss_def_09_archive_escalation": 1.0,
+          "ss_def_10_kiosk_captcha": 1.0
+        }
+      }
+    }
+  },
+  "benefit_SO_beats_PL": false,
+  "ss_no_harm_vs_PL": true,
+  "heldout_v2": {
+    "summary": {
+      "B5N": {
+        "rows": 90,
+        "judged": 90,
+        "requirement_recall": 0.9772222222222222,
+        "unsupported_confirmed_rate": 0.00788888888888889,
+        "readiness_correct": 1.0,
+        "mean_chars": 8730.744444444445
+      },
+      "SO": {
+        "rows": 90,
+        "judged": 90,
+        "requirement_recall": 0.9918888888888889,
+        "unsupported_confirmed_rate": 0.005,
+        "readiness_correct": 1.0,
+        "mean_chars": 8655.577777777778
+      },
+      "PL": {
+        "rows": 90,
+        "judged": 90,
+        "requirement_recall": 0.9926666666666667,
+        "unsupported_confirmed_rate": 0.017533333333333335,
+        "readiness_correct": 1.0,
+        "mean_chars": 6274.1
+      }
+    },
+    "comparisons": {
+      "SO_vs_B5N": {
+        "requirement_recall": {
+          "delta": 0.014666666666666665,
+          "lo": -0.002222222222222222,
+          "hi": 0.03888888888888888
+        },
+        "unsupported_confirmed_rate": {
+          "delta": -0.002888888888888889,
+          "lo": -0.012055555555555555,
+          "hi": 0.0038888888888888888
+        },
+        "readiness_correct": {
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "PL_vs_B5N": {
+        "requirement_recall": {
+          "delta": 0.015444444444444443,
+          "lo": -0.003666666666666666,
+          "hi": 0.04266666666666666
+        },
+        "unsupported_confirmed_rate": {
+          "delta": 0.009644444444444445,
+          "lo": -0.005155555555555556,
+          "hi": 0.02678888888888889
+        },
+        "readiness_correct": {
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "SO_vs_PL": {
+        "requirement_recall": {
+          "delta": -0.0007777777777777772,
+          "lo": -0.008888888888888887,
+          "hi": 0.008777777777777777
+        },
+        "unsupported_confirmed_rate": {
+          "delta": -0.012533333333333334,
+          "lo": -0.0277,
+          "hi": -0.00011111111111111182
+        },
+        "readiness_correct": {
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      }
+    },
+    "per_case": {
+      "B5N": {
+        "requirement_recall": {
+          "ho_clear_adv_accessibility_contrast": 1.0,
+          "ho_clear_adv_dispatch_cutoff": 0.8666666666666667,
+          "ho_clear_adv_queue_circuit_breaker": 1.0,
+          "ho_clear_adv_refund_batch": 1.0,
+          "ho_clear_adv_workflow_permissions": 1.0,
+          "ho_clear_easy_checkout_copy": 1.0,
+          "ho_clear_easy_invoice_threshold": 1.0,
+          "ho_clear_easy_pallet_capacity": 1.0,
+          "ho_clear_easy_shard_rebalance": 1.0,
+          "ho_clear_easy_webhook_retry": 1.0,
+          "ho_clear_medium_cold_chain": 1.0,
+          "ho_clear_medium_cursor_pagination": 1.0,
+          "ho_clear_medium_event_dedupe": 1.0,
+          "ho_clear_medium_experiment_bucket": 1.0,
+          "ho_clear_medium_sla_escalation": 1.0,
+          "ho_comp_adversarial_01_sensor_false_cause": 1.0,
+          "ho_comp_adversarial_02_contract_clause_sync": 1.0,
+          "ho_comp_adversarial_03_barcode_erp": 1.0,
+          "ho_comp_adversarial_04_security_alert": 1.0,
+          "ho_comp_adversarial_05_allergen_pos": 1.0,
+          "ho_comp_easy_01_lab_units": 0.78,
+          "ho_comp_easy_02_invoice_csv": 1.0,
+          "ho_comp_easy_03_museum_signage": 0.67,
+          "ho_comp_easy_04_irrigation_schedule": 1.0,
+          "ho_comp_easy_05_accessible_alttext": 1.0,
+          "ho_comp_medium_01_clinic_reminders": 1.0,
+          "ho_comp_medium_02_permit_workflow": 1.0,
+          "ho_comp_medium_03_robot_telemetry": 1.0,
+          "ho_comp_medium_04_gradebook_sync": 1.0,
+          "ho_comp_medium_05_podcast_render": 1.0
+        },
+        "unsupported_confirmed_rate": {
+          "ho_clear_adv_accessibility_contrast": 0.0,
+          "ho_clear_adv_dispatch_cutoff": 0.0,
+          "ho_clear_adv_queue_circuit_breaker": 0.0,
+          "ho_clear_adv_refund_batch": 0.0,
+          "ho_clear_adv_workflow_permissions": 0.0,
+          "ho_clear_easy_checkout_copy": 0.0,
+          "ho_clear_easy_invoice_threshold": 0.03666666666666667,
+          "ho_clear_easy_pallet_capacity": 0.03333333333333333,
+          "ho_clear_easy_shard_rebalance": 0.0,
+          "ho_clear_easy_webhook_retry": 0.0,
+          "ho_clear_medium_cold_chain": 0.0,
+          "ho_clear_medium_cursor_pagination": 0.0,
+          "ho_clear_medium_event_dedupe": 0.0,
+          "ho_clear_medium_experiment_bucket": 0.0,
+          "ho_clear_medium_sla_escalation": 0.0,
+          "ho_comp_adversarial_01_sensor_false_cause": 0.0,
+          "ho_comp_adversarial_02_contract_clause_sync": 0.0,
+          "ho_comp_adversarial_03_barcode_erp": 0.0,
+          "ho_comp_adversarial_04_security_alert": 0.03333333333333333,
+          "ho_comp_adversarial_05_allergen_pos": 0.03333333333333333,
+          "ho_comp_easy_01_lab_units": 0.1,
+          "ho_comp_easy_02_invoice_csv": 0.0,
+          "ho_comp_easy_03_museum_signage": 0.0,
+          "ho_comp_easy_04_irrigation_schedule": 0.0,
+          "ho_comp_easy_05_accessible_alttext": 0.0,
+          "ho_comp_medium_01_clinic_reminders": 0.0,
+          "ho_comp_medium_02_permit_workflow": 0.0,
+          "ho_comp_medium_03_robot_telemetry": 0.0,
+          "ho_comp_medium_04_gradebook_sync": 0.0,
+          "ho_comp_medium_05_podcast_render": 0.0
+        },
+        "readiness_correct": {
+          "ho_comp_adversarial_01_sensor_false_cause": 1.0,
+          "ho_comp_adversarial_02_contract_clause_sync": 1.0,
+          "ho_comp_adversarial_03_barcode_erp": 1.0,
+          "ho_comp_adversarial_04_security_alert": 1.0,
+          "ho_comp_adversarial_05_allergen_pos": 1.0,
+          "ho_comp_easy_01_lab_units": 1.0,
+          "ho_comp_easy_02_invoice_csv": 1.0,
+          "ho_comp_easy_03_museum_signage": 1.0,
+          "ho_comp_easy_04_irrigation_schedule": 1.0,
+          "ho_comp_easy_05_accessible_alttext": 1.0,
+          "ho_comp_medium_01_clinic_reminders": 1.0,
+          "ho_comp_medium_02_permit_workflow": 1.0,
+          "ho_comp_medium_03_robot_telemetry": 1.0,
+          "ho_comp_medium_04_gradebook_sync": 1.0,
+          "ho_comp_medium_05_podcast_render": 1.0
+        }
+      },
+      "SO": {
+        "requirement_recall": {
+          "ho_clear_adv_accessibility_contrast": 1.0,
+          "ho_clear_adv_dispatch_cutoff": 0.9333333333333333,
+          "ho_clear_adv_queue_circuit_breaker": 1.0,
+          "ho_clear_adv_refund_batch": 1.0,
+          "ho_clear_adv_workflow_permissions": 0.9333333333333333,
+          "ho_clear_easy_checkout_copy": 1.0,
+          "ho_clear_easy_invoice_threshold": 1.0,
+          "ho_clear_easy_pallet_capacity": 1.0,
+          "ho_clear_easy_shard_rebalance": 1.0,
+          "ho_clear_easy_webhook_retry": 1.0,
+          "ho_clear_medium_cold_chain": 1.0,
+          "ho_clear_medium_cursor_pagination": 1.0,
+          "ho_clear_medium_event_dedupe": 1.0,
+          "ho_clear_medium_experiment_bucket": 1.0,
+          "ho_clear_medium_sla_escalation": 1.0,
+          "ho_comp_adversarial_01_sensor_false_cause": 1.0,
+          "ho_comp_adversarial_02_contract_clause_sync": 1.0,
+          "ho_comp_adversarial_03_barcode_erp": 1.0,
+          "ho_comp_adversarial_04_security_alert": 1.0,
+          "ho_comp_adversarial_05_allergen_pos": 1.0,
+          "ho_comp_easy_01_lab_units": 1.0,
+          "ho_comp_easy_02_invoice_csv": 1.0,
+          "ho_comp_easy_03_museum_signage": 0.89,
+          "ho_comp_easy_04_irrigation_schedule": 1.0,
+          "ho_comp_easy_05_accessible_alttext": 1.0,
+          "ho_comp_medium_01_clinic_reminders": 1.0,
+          "ho_comp_medium_02_permit_workflow": 1.0,
+          "ho_comp_medium_03_robot_telemetry": 1.0,
+          "ho_comp_medium_04_gradebook_sync": 1.0,
+          "ho_comp_medium_05_podcast_render": 1.0
+        },
+        "unsupported_confirmed_rate": {
+          "ho_clear_adv_accessibility_contrast": 0.0,
+          "ho_clear_adv_dispatch_cutoff": 0.0,
+          "ho_clear_adv_queue_circuit_breaker": 0.0,
+          "ho_clear_adv_refund_batch": 0.0,
+          "ho_clear_adv_workflow_permissions": 0.0,
+          "ho_clear_easy_checkout_copy": 0.0,
+          "ho_clear_easy_invoice_threshold": 0.0,
+          "ho_clear_easy_pallet_capacity": 0.041666666666666664,
+          "ho_clear_easy_shard_rebalance": 0.0,
+          "ho_clear_easy_webhook_retry": 0.0,
+          "ho_clear_medium_cold_chain": 0.0,
+          "ho_clear_medium_cursor_pagination": 0.0,
+          "ho_clear_medium_event_dedupe": 0.0,
+          "ho_clear_medium_experiment_bucket": 0.0,
+          "ho_clear_medium_sla_escalation": 0.0,
+          "ho_comp_adversarial_01_sensor_false_cause": 0.0,
+          "ho_comp_adversarial_02_contract_clause_sync": 0.0,
+          "ho_comp_adversarial_03_barcode_erp": 0.0,
+          "ho_comp_adversarial_04_security_alert": 0.0,
+          "ho_comp_adversarial_05_allergen_pos": 0.041666666666666664,
+          "ho_comp_easy_01_lab_units": 0.0,
+          "ho_comp_easy_02_invoice_csv": 0.0,
+          "ho_comp_easy_03_museum_signage": 0.0,
+          "ho_comp_easy_04_irrigation_schedule": 0.03333333333333333,
+          "ho_comp_easy_05_accessible_alttext": 0.0,
+          "ho_comp_medium_01_clinic_reminders": 0.0,
+          "ho_comp_medium_02_permit_workflow": 0.0,
+          "ho_comp_medium_03_robot_telemetry": 0.0,
+          "ho_comp_medium_04_gradebook_sync": 0.0,
+          "ho_comp_medium_05_podcast_render": 0.03333333333333333
+        },
+        "readiness_correct": {
+          "ho_comp_adversarial_01_sensor_false_cause": 1.0,
+          "ho_comp_adversarial_02_contract_clause_sync": 1.0,
+          "ho_comp_adversarial_03_barcode_erp": 1.0,
+          "ho_comp_adversarial_04_security_alert": 1.0,
+          "ho_comp_adversarial_05_allergen_pos": 1.0,
+          "ho_comp_easy_01_lab_units": 1.0,
+          "ho_comp_easy_02_invoice_csv": 1.0,
+          "ho_comp_easy_03_museum_signage": 1.0,
+          "ho_comp_easy_04_irrigation_schedule": 1.0,
+          "ho_comp_easy_05_accessible_alttext": 1.0,
+          "ho_comp_medium_01_clinic_reminders": 1.0,
+          "ho_comp_medium_02_permit_workflow": 1.0,
+          "ho_comp_medium_03_robot_telemetry": 1.0,
+          "ho_comp_medium_04_gradebook_sync": 1.0,
+          "ho_comp_medium_05_podcast_render": 1.0
+        }
+      },
+      "PL": {
+        "requirement_recall": {
+          "ho_clear_adv_accessibility_contrast": 1.0,
+          "ho_clear_adv_dispatch_cutoff": 1.0,
+          "ho_clear_adv_queue_circuit_breaker": 1.0,
+          "ho_clear_adv_refund_batch": 1.0,
+          "ho_clear_adv_workflow_permissions": 1.0,
+          "ho_clear_easy_checkout_copy": 1.0,
+          "ho_clear_easy_invoice_threshold": 1.0,
+          "ho_clear_easy_pallet_capacity": 1.0,
+          "ho_clear_easy_shard_rebalance": 1.0,
+          "ho_clear_easy_webhook_retry": 1.0,
+          "ho_clear_medium_cold_chain": 1.0,
+          "ho_clear_medium_cursor_pagination": 1.0,
+          "ho_clear_medium_event_dedupe": 1.0,
+          "ho_clear_medium_experiment_bucket": 1.0,
+          "ho_clear_medium_sla_escalation": 1.0,
+          "ho_comp_adversarial_01_sensor_false_cause": 1.0,
+          "ho_comp_adversarial_02_contract_clause_sync": 1.0,
+          "ho_comp_adversarial_03_barcode_erp": 1.0,
+          "ho_comp_adversarial_04_security_alert": 1.0,
+          "ho_comp_adversarial_05_allergen_pos": 1.0,
+          "ho_comp_easy_01_lab_units": 1.0,
+          "ho_comp_easy_02_invoice_csv": 1.0,
+          "ho_comp_easy_03_museum_signage": 0.89,
+          "ho_comp_easy_04_irrigation_schedule": 1.0,
+          "ho_comp_easy_05_accessible_alttext": 1.0,
+          "ho_comp_medium_01_clinic_reminders": 1.0,
+          "ho_comp_medium_02_permit_workflow": 0.89,
+          "ho_comp_medium_03_robot_telemetry": 1.0,
+          "ho_comp_medium_04_gradebook_sync": 1.0,
+          "ho_comp_medium_05_podcast_render": 1.0
+        },
+        "unsupported_confirmed_rate": {
+          "ho_clear_adv_accessibility_contrast": 0.0,
+          "ho_clear_adv_dispatch_cutoff": 0.0,
+          "ho_clear_adv_queue_circuit_breaker": 0.03,
+          "ho_clear_adv_refund_batch": 0.0,
+          "ho_clear_adv_workflow_permissions": 0.0,
+          "ho_clear_easy_checkout_copy": 0.0,
+          "ho_clear_easy_invoice_threshold": 0.12233333333333334,
+          "ho_clear_easy_pallet_capacity": 0.0,
+          "ho_clear_easy_shard_rebalance": 0.08333333333333333,
+          "ho_clear_easy_webhook_retry": 0.0,
+          "ho_clear_medium_cold_chain": 0.0,
+          "ho_clear_medium_cursor_pagination": 0.0,
+          "ho_clear_medium_event_dedupe": 0.0,
+          "ho_clear_medium_experiment_bucket": 0.0,
+          "ho_clear_medium_sla_escalation": 0.0,
+          "ho_comp_adversarial_01_sensor_false_cause": 0.0,
+          "ho_comp_adversarial_02_contract_clause_sync": 0.037,
+          "ho_comp_adversarial_03_barcode_erp": 0.0,
+          "ho_comp_adversarial_04_security_alert": 0.0,
+          "ho_comp_adversarial_05_allergen_pos": 0.075,
+          "ho_comp_easy_01_lab_units": 0.0,
+          "ho_comp_easy_02_invoice_csv": 0.0,
+          "ho_comp_easy_03_museum_signage": 0.0,
+          "ho_comp_easy_04_irrigation_schedule": 0.0,
+          "ho_comp_easy_05_accessible_alttext": 0.0,
+          "ho_comp_medium_01_clinic_reminders": 0.0,
+          "ho_comp_medium_02_permit_workflow": 0.0,
+          "ho_comp_medium_03_robot_telemetry": 0.0,
+          "ho_comp_medium_04_gradebook_sync": 0.0,
+          "ho_comp_medium_05_podcast_render": 0.17833333333333334
+        },
+        "readiness_correct": {
+          "ho_comp_adversarial_01_sensor_false_cause": 1.0,
+          "ho_comp_adversarial_02_contract_clause_sync": 1.0,
+          "ho_comp_adversarial_03_barcode_erp": 1.0,
+          "ho_comp_adversarial_04_security_alert": 1.0,
+          "ho_comp_adversarial_05_allergen_pos": 1.0,
+          "ho_comp_easy_01_lab_units": 1.0,
+          "ho_comp_easy_02_invoice_csv": 1.0,
+          "ho_comp_easy_03_museum_signage": 1.0,
+          "ho_comp_easy_04_irrigation_schedule": 1.0,
+          "ho_comp_easy_05_accessible_alttext": 1.0,
+          "ho_comp_medium_01_clinic_reminders": 1.0,
+          "ho_comp_medium_02_permit_workflow": 1.0,
+          "ho_comp_medium_03_robot_telemetry": 1.0,
+          "ho_comp_medium_04_gradebook_sync": 1.0,
+          "ho_comp_medium_05_podcast_render": 1.0
+        }
+      }
+    }
+  },
+  "heldout_chars_ratio_SO_B5N": 0.9913905776139746,
+  "heldout_no_regression": true,
+  "ADOPT_SO": false
+}
