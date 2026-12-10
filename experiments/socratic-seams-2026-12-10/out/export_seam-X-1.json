@@ -1,0 +1,66 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Export a JSON object mapping each changed SKU to [old, new] counts, always omitting unchanged items (old == new) regardless of preview sort or hide state. Never leak unchanged items when hide is false, and preserve exact nonnegative integer counts per distinct SKU.",
+    "tests": [
+      {
+        "expected": "{\"A\":[10,12],\"C\":[0,3]}",
+        "input": {
+          "hide": true,
+          "rows": [
+            [
+              "A",
+              10,
+              12
+            ],
+            [
+              "B",
+              5,
+              5
+            ],
+            [
+              "C",
+              0,
+              3
+            ]
+          ],
+          "sort": "input"
+        }
+      },
+      {
+        "expected": "{\"A\":[10,12],\"C\":[0,3]}",
+        "input": {
+          "hide": false,
+          "rows": [
+            [
+              "A",
+              10,
+              12
+            ],
+            [
+              "B",
+              5,
+              5
+            ],
+            [
+              "C",
+              0,
+              3
+            ]
+          ],
+          "sort": "input"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21662,
+    "output_tokens": 1598,
+    "thinking_tokens": 1403,
+    "cache_read_tokens": 0,
+    "total_tokens": 23260
+  },
+  "duration_seconds": 18.98256,
+  "num_turns": 1,
+  "attempt": 1
+}

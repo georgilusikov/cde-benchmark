@@ -1,0 +1,35 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Normal rehearsal confirmation path only (no cancellation or async races). After start, internal state is pending and participant view is absent (pending requests must not appear to participants). After start then finish, internal state transitions to active and hands off to participant view as active. Both checkpoints return exact INTERNAL/PARTICIPANT strings.",
+    "tests": [
+      {
+        "expected": "pending/absent",
+        "input": {
+          "ops": [
+            "start"
+          ]
+        }
+      },
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21607,
+    "output_tokens": 922,
+    "thinking_tokens": 802,
+    "cache_read_tokens": 0,
+    "total_tokens": 22529
+  },
+  "duration_seconds": 10.093863,
+  "num_turns": 1,
+  "attempt": 1
+}

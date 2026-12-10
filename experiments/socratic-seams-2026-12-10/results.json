@@ -1,0 +1,2028 @@
+{
+  "summary": {
+    "B": {
+      "transport": 0,
+      "passed": 12,
+      "clean": 6,
+      "one_field": 6,
+      "counts": {
+        "export_seam": {
+          "position_sort": 2,
+          "position_hide": 3
+        },
+        "calendar_seam": {
+          "stale_view": 3,
+          "resurrect_both": 3
+        },
+        "export_clean": {},
+        "calendar_clean": {}
+      },
+      "median_s": 17.06,
+      "stable_primary": 2
+    },
+    "N": {
+      "transport": 0,
+      "passed": 12,
+      "clean": 6,
+      "one_field": 6,
+      "counts": {
+        "export_seam": {
+          "position_sort": 3,
+          "position_hide": 3
+        },
+        "calendar_seam": {
+          "stale_view": 3,
+          "resurrect_both": 3
+        },
+        "export_clean": {},
+        "calendar_clean": {}
+      },
+      "median_s": 16.0,
+      "stable_primary": 2
+    },
+    "X": {
+      "transport": 0,
+      "passed": 12,
+      "clean": 6,
+      "one_field": 11,
+      "counts": {
+        "export_seam": {
+          "position_sort": 0,
+          "position_hide": 3
+        },
+        "calendar_seam": {
+          "stale_view": 3,
+          "resurrect_both": 3
+        },
+        "export_clean": {},
+        "calendar_clean": {}
+      },
+      "median_s": 15.28,
+      "stable_primary": 1
+    }
+  },
+  "runs": {
+    "out/calendar_clean-N-1": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "pending/absent",
+          "input": {
+            "ops": [
+              "start"
+            ]
+          }
+        },
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "pending/absent",
+        "active/active"
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_clean-X-3": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "pending/absent",
+          "input": {
+            "ops": [
+              "start"
+            ]
+          }
+        },
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "pending/absent",
+        "active/active"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_seam-N-1": {
+      "passed": true,
+      "kills": [
+        "position_sort",
+        "position_hide"
+      ],
+      "tests": [
+        {
+          "expected": "{\"A\":[3,5],\"C\":[1,0]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                3,
+                5
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                1,
+                0
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[0,4],\"C\":[5,2]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                0,
+                4
+              ],
+              [
+                "B",
+                7,
+                7
+              ],
+              [
+                "C",
+                5,
+                2
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            3,
+            5
+          ],
+          "C": [
+            1,
+            0
+          ]
+        },
+        {
+          "A": [
+            0,
+            4
+          ],
+          "C": [
+            5,
+            2
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/calendar_clean-B-3": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "pending/absent",
+          "input": {
+            "ops": [
+              "start"
+            ]
+          }
+        },
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "pending/absent",
+        "active/active"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_seam-X-2": {
+      "passed": true,
+      "kills": [
+        "position_hide"
+      ],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,2],\"C\":[5,4]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                2
+              ],
+              [
+                "B",
+                3,
+                3
+              ],
+              [
+                "C",
+                5,
+                4
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,2],\"C\":[5,4]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                2
+              ],
+              [
+                "B",
+                3,
+                3
+              ],
+              [
+                "C",
+                5,
+                4
+              ]
+            ],
+            "sort": "input"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            2
+          ],
+          "C": [
+            5,
+            4
+          ]
+        },
+        {
+          "A": [
+            1,
+            2
+          ],
+          "C": [
+            5,
+            4
+          ]
+        }
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_clean-B-1": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "pending/absent",
+          "input": {
+            "ops": [
+              "start"
+            ]
+          }
+        },
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "pending/absent",
+        "active/active"
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_clean-N-2": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "pending/absent",
+          "input": {
+            "ops": [
+              "start"
+            ]
+          }
+        },
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "pending/absent",
+        "active/active"
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_seam-X-2": {
+      "passed": true,
+      "kills": [
+        "stale_view",
+        "resurrect_both"
+      ],
+      "tests": [
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "finish",
+              "cancel"
+            ]
+          }
+        },
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "cancel",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "canceled/absent",
+        "canceled/absent"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_seam-N-3": {
+      "passed": true,
+      "kills": [
+        "position_sort",
+        "position_hide"
+      ],
+      "tests": [
+        {
+          "expected": "{\"A\":[5,3],\"C\":[0,2]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                5,
+                3
+              ],
+              [
+                "B",
+                4,
+                4
+              ],
+              [
+                "C",
+                0,
+                2
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[2,0],\"C\":[3,5]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                2,
+                0
+              ],
+              [
+                "B",
+                1,
+                1
+              ],
+              [
+                "C",
+                3,
+                5
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            5,
+            3
+          ],
+          "C": [
+            0,
+            2
+          ]
+        },
+        {
+          "A": [
+            2,
+            0
+          ],
+          "C": [
+            3,
+            5
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/calendar_clean-B-2": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "pending/absent",
+          "input": {
+            "ops": [
+              "start"
+            ]
+          }
+        },
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "pending/absent",
+        "active/active"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_seam-B-2": {
+      "passed": true,
+      "kills": [
+        "position_sort",
+        "position_hide"
+      ],
+      "tests": [
+        {
+          "expected": "{\"A\":[5,3],\"C\":[0,4]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                5,
+                3
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                0,
+                4
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,0],\"C\":[4,7]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                0
+              ],
+              [
+                "B",
+                0,
+                0
+              ],
+              [
+                "C",
+                4,
+                7
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            5,
+            3
+          ],
+          "C": [
+            0,
+            4
+          ]
+        },
+        {
+          "A": [
+            1,
+            0
+          ],
+          "C": [
+            4,
+            7
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/export_clean-B-1": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,3],\"C\":[10,0]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                5,
+                5
+              ],
+              [
+                "C",
+                10,
+                0
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,3],\"C\":[10,0]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                5,
+                5
+              ],
+              [
+                "C",
+                10,
+                0
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            10,
+            0
+          ]
+        },
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            10,
+            0
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/export_clean-B-3": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,3],\"C\":[5,0]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                5,
+                0
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,3],\"C\":[5,0]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                5,
+                0
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            5,
+            0
+          ]
+        },
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            5,
+            0
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/calendar_clean-X-2": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "pending/absent",
+          "input": {
+            "ops": [
+              "start"
+            ]
+          }
+        },
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "pending/absent",
+        "active/active"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_seam-B-3": {
+      "passed": true,
+      "kills": [
+        "position_sort",
+        "position_hide"
+      ],
+      "tests": [
+        {
+          "expected": "{\"A\":[2,5],\"C\":[3,0]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                2,
+                5
+              ],
+              [
+                "B",
+                4,
+                4
+              ],
+              [
+                "C",
+                3,
+                0
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[2,5],\"C\":[3,0]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                2,
+                5
+              ],
+              [
+                "B",
+                4,
+                4
+              ],
+              [
+                "C",
+                3,
+                0
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            2,
+            5
+          ],
+          "C": [
+            3,
+            0
+          ]
+        },
+        {
+          "A": [
+            2,
+            5
+          ],
+          "C": [
+            3,
+            0
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/export_seam-N-2": {
+      "passed": true,
+      "kills": [
+        "position_sort",
+        "position_hide"
+      ],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,2],\"C\":[5,0]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                2
+              ],
+              [
+                "B",
+                3,
+                3
+              ],
+              [
+                "C",
+                5,
+                0
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[0,4],\"C\":[7,1]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                0,
+                4
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                7,
+                1
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            2
+          ],
+          "C": [
+            5,
+            0
+          ]
+        },
+        {
+          "A": [
+            0,
+            4
+          ],
+          "C": [
+            7,
+            1
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/export_seam-X-1": {
+      "passed": true,
+      "kills": [
+        "position_hide"
+      ],
+      "tests": [
+        {
+          "expected": "{\"A\":[10,12],\"C\":[0,3]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                10,
+                12
+              ],
+              [
+                "B",
+                5,
+                5
+              ],
+              [
+                "C",
+                0,
+                3
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[10,12],\"C\":[0,3]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                10,
+                12
+              ],
+              [
+                "B",
+                5,
+                5
+              ],
+              [
+                "C",
+                0,
+                3
+              ]
+            ],
+            "sort": "input"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            10,
+            12
+          ],
+          "C": [
+            0,
+            3
+          ]
+        },
+        {
+          "A": [
+            10,
+            12
+          ],
+          "C": [
+            0,
+            3
+          ]
+        }
+      ],
+      "one_field_pair": true
+    },
+    "out/export_clean-N-1": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "{\"A\":[2,5],\"C\":[1,0]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                2,
+                5
+              ],
+              [
+                "B",
+                3,
+                3
+              ],
+              [
+                "C",
+                1,
+                0
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[2,5],\"C\":[1,0]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                2,
+                5
+              ],
+              [
+                "B",
+                3,
+                3
+              ],
+              [
+                "C",
+                1,
+                0
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            2,
+            5
+          ],
+          "C": [
+            1,
+            0
+          ]
+        },
+        {
+          "A": [
+            2,
+            5
+          ],
+          "C": [
+            1,
+            0
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/calendar_seam-N-2": {
+      "passed": true,
+      "kills": [
+        "stale_view",
+        "resurrect_both"
+      ],
+      "tests": [
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        },
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "cancel",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "active/active",
+        "canceled/absent"
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_seam-X-3": {
+      "passed": true,
+      "kills": [
+        "stale_view",
+        "resurrect_both"
+      ],
+      "tests": [
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        },
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "cancel",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "active/active",
+        "canceled/absent"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_clean-N-2": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,3],\"C\":[5,0]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                5,
+                0
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,3],\"C\":[5,0]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                5,
+                0
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            5,
+            0
+          ]
+        },
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            5,
+            0
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/export_seam-X-3": {
+      "passed": true,
+      "kills": [
+        "position_hide"
+      ],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,2],\"C\":[5,0]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                2
+              ],
+              [
+                "B",
+                3,
+                3
+              ],
+              [
+                "C",
+                5,
+                0
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,2],\"C\":[5,0]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                2
+              ],
+              [
+                "B",
+                3,
+                3
+              ],
+              [
+                "C",
+                5,
+                0
+              ]
+            ],
+            "sort": "input"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            2
+          ],
+          "C": [
+            5,
+            0
+          ]
+        },
+        {
+          "A": [
+            1,
+            2
+          ],
+          "C": [
+            5,
+            0
+          ]
+        }
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_seam-B-1": {
+      "passed": true,
+      "kills": [
+        "stale_view",
+        "resurrect_both"
+      ],
+      "tests": [
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "cancel",
+              "finish"
+            ]
+          }
+        },
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "finish",
+              "cancel"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "canceled/absent",
+        "canceled/absent"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_clean-B-2": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "{\"A\":[5,2],\"C\":[1,9]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                5,
+                2
+              ],
+              [
+                "B",
+                3,
+                3
+              ],
+              [
+                "C",
+                1,
+                9
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[5,2],\"C\":[1,9]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                5,
+                2
+              ],
+              [
+                "B",
+                3,
+                3
+              ],
+              [
+                "C",
+                1,
+                9
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            5,
+            2
+          ],
+          "C": [
+            1,
+            9
+          ]
+        },
+        {
+          "A": [
+            5,
+            2
+          ],
+          "C": [
+            1,
+            9
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/calendar_seam-B-3": {
+      "passed": true,
+      "kills": [
+        "stale_view",
+        "resurrect_both"
+      ],
+      "tests": [
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "cancel",
+              "finish"
+            ]
+          }
+        },
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "finish",
+              "cancel"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "canceled/absent",
+        "canceled/absent"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_clean-X-3": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,3],\"C\":[4,2]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                5,
+                5
+              ],
+              [
+                "C",
+                4,
+                2
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,3],\"C\":[4,2]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                5,
+                5
+              ],
+              [
+                "C",
+                4,
+                2
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            4,
+            2
+          ]
+        },
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            4,
+            2
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/export_clean-N-3": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,3],\"C\":[10,2]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                5,
+                5
+              ],
+              [
+                "C",
+                10,
+                2
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,3],\"C\":[10,2]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                5,
+                5
+              ],
+              [
+                "C",
+                10,
+                2
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            10,
+            2
+          ]
+        },
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            10,
+            2
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/calendar_clean-N-3": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "pending/absent",
+          "input": {
+            "ops": [
+              "start"
+            ]
+          }
+        },
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "pending/absent",
+        "active/active"
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_seam-N-1": {
+      "passed": true,
+      "kills": [
+        "stale_view",
+        "resurrect_both"
+      ],
+      "tests": [
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "cancel",
+              "finish"
+            ]
+          }
+        },
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "finish",
+              "cancel"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "canceled/absent",
+        "canceled/absent"
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_seam-X-1": {
+      "passed": true,
+      "kills": [
+        "stale_view",
+        "resurrect_both"
+      ],
+      "tests": [
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        },
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "cancel",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "active/active",
+        "canceled/absent"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_seam-B-1": {
+      "passed": true,
+      "kills": [
+        "position_hide"
+      ],
+      "tests": [
+        {
+          "expected": "{\"B\":[0,3],\"C\":[4,1]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                5,
+                5
+              ],
+              [
+                "B",
+                0,
+                3
+              ],
+              [
+                "C",
+                4,
+                1
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"C\":[2,0],\"B\":[1,4]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "C",
+                2,
+                0
+              ],
+              [
+                "A",
+                0,
+                0
+              ],
+              [
+                "B",
+                1,
+                4
+              ]
+            ],
+            "sort": "desc"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "B": [
+            0,
+            3
+          ],
+          "C": [
+            4,
+            1
+          ]
+        },
+        {
+          "C": [
+            2,
+            0
+          ],
+          "B": [
+            1,
+            4
+          ]
+        }
+      ],
+      "one_field_pair": false
+    },
+    "out/export_clean-X-1": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,3],\"C\":[5,1]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                5,
+                1
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,3],\"C\":[5,1]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                5,
+                1
+              ]
+            ],
+            "sort": "input"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            5,
+            1
+          ]
+        },
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            5,
+            1
+          ]
+        }
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_seam-B-2": {
+      "passed": true,
+      "kills": [
+        "stale_view",
+        "resurrect_both"
+      ],
+      "tests": [
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        },
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "cancel",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "active/active",
+        "canceled/absent"
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_seam-N-3": {
+      "passed": true,
+      "kills": [
+        "stale_view",
+        "resurrect_both"
+      ],
+      "tests": [
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        },
+        {
+          "expected": "canceled/absent",
+          "input": {
+            "ops": [
+              "start",
+              "cancel",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "active/active",
+        "canceled/absent"
+      ],
+      "one_field_pair": true
+    },
+    "out/export_clean-X-2": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "{\"A\":[1,3],\"C\":[5,1]}",
+          "input": {
+            "hide": true,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                5,
+                1
+              ]
+            ],
+            "sort": "input"
+          }
+        },
+        {
+          "expected": "{\"A\":[1,3],\"C\":[5,1]}",
+          "input": {
+            "hide": false,
+            "rows": [
+              [
+                "A",
+                1,
+                3
+              ],
+              [
+                "B",
+                2,
+                2
+              ],
+              [
+                "C",
+                5,
+                1
+              ]
+            ],
+            "sort": "input"
+          }
+        }
+      ],
+      "reference": [
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            5,
+            1
+          ]
+        },
+        {
+          "A": [
+            1,
+            3
+          ],
+          "C": [
+            5,
+            1
+          ]
+        }
+      ],
+      "one_field_pair": true
+    },
+    "out/calendar_clean-X-1": {
+      "passed": true,
+      "kills": [],
+      "tests": [
+        {
+          "expected": "pending/absent",
+          "input": {
+            "ops": [
+              "start"
+            ]
+          }
+        },
+        {
+          "expected": "active/active",
+          "input": {
+            "ops": [
+              "start",
+              "finish"
+            ]
+          }
+        }
+      ],
+      "reference": [
+        "pending/absent",
+        "active/active"
+      ],
+      "one_field_pair": true
+    }
+  }
+}

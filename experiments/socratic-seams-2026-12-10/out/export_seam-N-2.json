@@ -1,0 +1,66 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Export must map each SKU where old != new to [old, new] and omit every unchanged item (old == new), independent of preview sort and hide states. Preserve exact nonnegative integer [old, new] pairs across the preview-to-export interface without dropping changed SKUs or leaking unchanged rows when hide is false.",
+    "tests": [
+      {
+        "expected": "{\"A\":[1,2],\"C\":[5,0]}",
+        "input": {
+          "hide": false,
+          "rows": [
+            [
+              "A",
+              1,
+              2
+            ],
+            [
+              "B",
+              3,
+              3
+            ],
+            [
+              "C",
+              5,
+              0
+            ]
+          ],
+          "sort": "input"
+        }
+      },
+      {
+        "expected": "{\"A\":[0,4],\"C\":[7,1]}",
+        "input": {
+          "hide": true,
+          "rows": [
+            [
+              "A",
+              0,
+              4
+            ],
+            [
+              "B",
+              2,
+              2
+            ],
+            [
+              "C",
+              7,
+              1
+            ]
+          ],
+          "sort": "desc"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21653,
+    "output_tokens": 984,
+    "thinking_tokens": 784,
+    "cache_read_tokens": 0,
+    "total_tokens": 22637
+  },
+  "duration_seconds": 16.254837,
+  "num_turns": 1,
+  "attempt": 1
+}

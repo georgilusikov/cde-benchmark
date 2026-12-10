@@ -1,0 +1,37 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Track booking lifecycle across background confirmation and participant calendar view. Start sets pending/absent; finish transitions uncanceled bookings to active/active. Cancel ends the booking (canceled/absent) whether pending or active. A late finish after cancel must never resurrect internal state to active or show a canceled rehearsal in the participant view.",
+    "tests": [
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      },
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "cancel",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21671,
+    "output_tokens": 1478,
+    "thinking_tokens": 1350,
+    "cache_read_tokens": 0,
+    "total_tokens": 23149
+  },
+  "duration_seconds": 14.889399000000001,
+  "num_turns": 1,
+  "attempt": 1
+}

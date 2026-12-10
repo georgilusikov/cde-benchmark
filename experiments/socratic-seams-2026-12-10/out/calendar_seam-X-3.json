@@ -1,0 +1,37 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Start creates a pending booking hidden from participants (pending/absent); finish activates it for participants (active/active) only if not canceled. Cancel permanently ends the booking whether active or in progress, removing it from the participant view (canceled/absent). A late finish after cancel must never reactivate the booking or expose it to participants.",
+    "tests": [
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      },
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "cancel",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21675,
+    "output_tokens": 1306,
+    "thinking_tokens": 1174,
+    "cache_read_tokens": 0,
+    "total_tokens": 22981
+  },
+  "duration_seconds": 13.500599,
+  "num_turns": 1,
+  "attempt": 1
+}

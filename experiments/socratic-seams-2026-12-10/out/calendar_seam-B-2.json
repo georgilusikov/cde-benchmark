@@ -1,0 +1,37 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Start sets internal state to pending (participant: absent); finish activates only non-canceled bookings (active/active). Cancel transitions pending or active bookings to canceled and removes them from participant view (canceled/absent). A late finish after cancel must never overwrite canceled state or display a canceled rehearsal as active to participants.",
+    "tests": [
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      },
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "cancel",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21581,
+    "output_tokens": 1321,
+    "thinking_tokens": 1194,
+    "cache_read_tokens": 0,
+    "total_tokens": 22902
+  },
+  "duration_seconds": 15.826692,
+  "num_turns": 1,
+  "attempt": 1
+}

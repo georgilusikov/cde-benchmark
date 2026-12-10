@@ -1,0 +1,35 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "On the normal rehearsal confirmation path, starting a request must set internal state to pending while keeping participant visibility absent (unlisted). Completing confirmation with start then finish must transition both internal state and participant visibility to active. Do not expose pending requests to participants or leave confirmed rehearsals hidden.",
+    "tests": [
+      {
+        "expected": "pending/absent",
+        "input": {
+          "ops": [
+            "start"
+          ]
+        }
+      },
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21606,
+    "output_tokens": 953,
+    "thinking_tokens": 841,
+    "cache_read_tokens": 0,
+    "total_tokens": 22559
+  },
+  "duration_seconds": 13.359049,
+  "num_turns": 1,
+  "attempt": 1
+}

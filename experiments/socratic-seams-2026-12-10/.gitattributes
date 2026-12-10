@@ -1,0 +1,2 @@
+# Preserve exact frozen prompt padding.
+N.txt whitespace=-blank-at-eol

@@ -1,0 +1,35 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Verify the rehearsal confirmation state-to-participant-view interface across two checkpoints: after start, internal state is pending and participant view is absent (pending requests must never be listed to participants); after start then finish, internal state transitions to active and participant view reflects active. Exclude cancellation and async races.",
+    "tests": [
+      {
+        "expected": "pending/absent",
+        "input": {
+          "ops": [
+            "start"
+          ]
+        }
+      },
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21524,
+    "output_tokens": 836,
+    "thinking_tokens": 719,
+    "cache_read_tokens": 0,
+    "total_tokens": 22360
+  },
+  "duration_seconds": 16.410131,
+  "num_turns": 1,
+  "attempt": 1
+}

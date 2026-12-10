@@ -1,0 +1,66 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Export must map every changed SKU (old != new) to exact [old, new] counts, including zero, and never export unchanged SKUs (old == new). At the preview-to-export interface, export must remain invariant to preview sort (input/desc) and hide (true/false), neither dropping changed items nor leaking unchanged ones.",
+    "tests": [
+      {
+        "expected": "{\"A\":[2,5],\"C\":[3,0]}",
+        "input": {
+          "hide": false,
+          "rows": [
+            [
+              "A",
+              2,
+              5
+            ],
+            [
+              "B",
+              4,
+              4
+            ],
+            [
+              "C",
+              3,
+              0
+            ]
+          ],
+          "sort": "input"
+        }
+      },
+      {
+        "expected": "{\"A\":[2,5],\"C\":[3,0]}",
+        "input": {
+          "hide": true,
+          "rows": [
+            [
+              "A",
+              2,
+              5
+            ],
+            [
+              "B",
+              4,
+              4
+            ],
+            [
+              "C",
+              3,
+              0
+            ]
+          ],
+          "sort": "desc"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21572,
+    "output_tokens": 1347,
+    "thinking_tokens": 1141,
+    "cache_read_tokens": 0,
+    "total_tokens": 22919
+  },
+  "duration_seconds": 17.117928,
+  "num_turns": 1,
+  "attempt": 1
+}

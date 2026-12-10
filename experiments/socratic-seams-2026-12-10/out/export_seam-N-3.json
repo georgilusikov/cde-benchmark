@@ -1,0 +1,66 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Export changes as a JSON object mapping each changed SKU (old != new) to its exact [old, new] nonnegative integer counts. Never export unchanged items (old == new), even when hide is false. Preview sort (input or desc) and hide settings must not drop changed items, alter [old, new] values, or break zero-count changes.",
+    "tests": [
+      {
+        "expected": "{\"A\":[5,3],\"C\":[0,2]}",
+        "input": {
+          "hide": false,
+          "rows": [
+            [
+              "A",
+              5,
+              3
+            ],
+            [
+              "B",
+              4,
+              4
+            ],
+            [
+              "C",
+              0,
+              2
+            ]
+          ],
+          "sort": "input"
+        }
+      },
+      {
+        "expected": "{\"A\":[2,0],\"C\":[3,5]}",
+        "input": {
+          "hide": true,
+          "rows": [
+            [
+              "A",
+              2,
+              0
+            ],
+            [
+              "B",
+              1,
+              1
+            ],
+            [
+              "C",
+              3,
+              5
+            ]
+          ],
+          "sort": "desc"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21651,
+    "output_tokens": 1718,
+    "thinking_tokens": 1510,
+    "cache_read_tokens": 0,
+    "total_tokens": 23369
+  },
+  "duration_seconds": 20.454989,
+  "num_turns": 1,
+  "attempt": 1
+}

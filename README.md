@@ -19,3 +19,7 @@ For real runs, set `CDE_API_BASE`, `CDE_API_KEY`, and `CDE_MODEL`, then use `--m
 ## Decision rule
 
 See `preregistration.md`. No threshold is changed after observing results. The mock smoke run is excluded from the decision.
+
+## Follow-up executable experiments
+
+- [Requirements B5 counterexamples: export and calendar seams](experiments/socratic-seams-2026-12-10/README.md): 36 frozen model outputs, reference and mutant programs, and a deterministic replay scorer. Separate from the original CDE benchmark.

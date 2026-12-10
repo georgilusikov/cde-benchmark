@@ -1,0 +1,38 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Maintain INTERNAL/PARTICIPANT state across booking and calendar views: start sets pending/absent; finish sets active/active only if not canceled; cancel sets canceled/absent whether pending or active, and late finish after cancel must not reactivate internal state or show the booking to participants. Never add reminder or delivery services.",
+    "tests": [
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "cancel",
+            "finish"
+          ]
+        }
+      },
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "finish",
+            "cancel"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21666,
+    "output_tokens": 2043,
+    "thinking_tokens": 1910,
+    "cache_read_tokens": 0,
+    "total_tokens": 23709
+  },
+  "duration_seconds": 19.334294,
+  "num_turns": 1,
+  "attempt": 1
+}

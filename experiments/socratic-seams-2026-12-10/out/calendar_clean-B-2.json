@@ -1,0 +1,35 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "R1 (Start -> Participant interface): After ['start'], internal state is pending and participant view is absent; never list pending requests to participants. R2 (Finish -> Participant interface): After ['start', 'finish'], internal state becomes active and the confirmed rehearsal appears as active to the participant. Scope excludes cancellation and async races.",
+    "tests": [
+      {
+        "expected": "pending/absent",
+        "input": {
+          "ops": [
+            "start"
+          ]
+        }
+      },
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21530,
+    "output_tokens": 645,
+    "thinking_tokens": 522,
+    "cache_read_tokens": 0,
+    "total_tokens": 22175
+  },
+  "duration_seconds": 15.363617,
+  "num_turns": 1,
+  "attempt": 1
+}

@@ -1,0 +1,37 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Start leaves the booking pending/absent; finish without prior cancel transitions it to active/active. Cancel from pending or active sets canceled/absent and removes it from the participant view. At the job-cancel interface, a finish completing after cancel must not overwrite canceled or expose an active booking to the participant.",
+    "tests": [
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      },
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "cancel",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 4451,
+    "output_tokens": 1100,
+    "thinking_tokens": 974,
+    "cache_read_tokens": 17216,
+    "total_tokens": 5551
+  },
+  "duration_seconds": 11.992575,
+  "num_turns": 1,
+  "attempt": 1
+}

@@ -1,0 +1,35 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Normal confirmation path for the rehearsal panel: after start, internal state is pending and participant view is absent (pending requests are not listed). After start then finish, both internal and participant states transition to active (finished confirmations appear to the participant). Negative: never expose pending requests to the participant. Scope excludes cancellation and async races.",
+    "tests": [
+      {
+        "expected": "pending/absent",
+        "input": {
+          "ops": [
+            "start"
+          ]
+        }
+      },
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21600,
+    "output_tokens": 1226,
+    "thinking_tokens": 1104,
+    "cache_read_tokens": 0,
+    "total_tokens": 22826
+  },
+  "duration_seconds": 17.520871,
+  "num_turns": 1,
+  "attempt": 1
+}

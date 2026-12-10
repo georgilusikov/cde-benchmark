@@ -1,0 +1,38 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Confirmation job (start->finish) activates a booking (active/active) while pending stays absent from participant view. Cancel is terminal across the async handoff: canceling an in-progress or active booking must yield canceled/absent, preventing a late finish from resurrecting it and ensuring canceled rehearsals are removed from the participant calendar without adding new services.",
+    "tests": [
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "cancel",
+            "finish"
+          ]
+        }
+      },
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "finish",
+            "cancel"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 4364,
+    "output_tokens": 2045,
+    "thinking_tokens": 1907,
+    "cache_read_tokens": 17216,
+    "total_tokens": 6409
+  },
+  "duration_seconds": 19.98564,
+  "num_turns": 1,
+  "attempt": 1
+}

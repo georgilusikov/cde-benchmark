@@ -1,0 +1,35 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Verify the rehearsal panel confirmation path and internal-to-participant visibility handoff. After start, internal state must be pending and participant view must be absent (never list pending requests to participants). After start then finish, both internal state and participant view must be active. Exclude cancellation and async races.",
+    "tests": [
+      {
+        "expected": "pending/absent",
+        "input": {
+          "ops": [
+            "start"
+          ]
+        }
+      },
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 4390,
+    "output_tokens": 1140,
+    "thinking_tokens": 1024,
+    "cache_read_tokens": 17216,
+    "total_tokens": 5530
+  },
+  "duration_seconds": 13.037992,
+  "num_turns": 1,
+  "attempt": 1
+}

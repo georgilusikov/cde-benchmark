@@ -1,0 +1,35 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "On the normal confirmation path, start must record an internal pending rehearsal while keeping the participant view absent so pending requests are not listed. Completing start then finish must transition both internal and participant views to active so confirmed rehearsals appear to the participant.",
+    "tests": [
+      {
+        "expected": "pending/absent",
+        "input": {
+          "ops": [
+            "start"
+          ]
+        }
+      },
+      {
+        "expected": "active/active",
+        "input": {
+          "ops": [
+            "start",
+            "finish"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21608,
+    "output_tokens": 915,
+    "thinking_tokens": 811,
+    "cache_read_tokens": 0,
+    "total_tokens": 22523
+  },
+  "duration_seconds": 11.206421,
+  "num_turns": 1,
+  "attempt": 1
+}

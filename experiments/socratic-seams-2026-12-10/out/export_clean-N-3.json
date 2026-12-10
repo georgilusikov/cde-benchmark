@@ -1,0 +1,66 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Export must map only changed SKUs from rows to [old, new] in the parsed CSV JSON object, always excluding unchanged items regardless of sort (input or desc) or hide (true or false). Display settings must not alter exported changed-SKU values, drop changed items, leak unchanged items, or add extra fields.",
+    "tests": [
+      {
+        "expected": "{\"A\":[1,3],\"C\":[10,2]}",
+        "input": {
+          "hide": false,
+          "rows": [
+            [
+              "A",
+              1,
+              3
+            ],
+            [
+              "B",
+              5,
+              5
+            ],
+            [
+              "C",
+              10,
+              2
+            ]
+          ],
+          "sort": "input"
+        }
+      },
+      {
+        "expected": "{\"A\":[1,3],\"C\":[10,2]}",
+        "input": {
+          "hide": true,
+          "rows": [
+            [
+              "A",
+              1,
+              3
+            ],
+            [
+              "B",
+              5,
+              5
+            ],
+            [
+              "C",
+              10,
+              2
+            ]
+          ],
+          "sort": "desc"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 4389,
+    "output_tokens": 1384,
+    "thinking_tokens": 1180,
+    "cache_read_tokens": 17241,
+    "total_tokens": 5773
+  },
+  "duration_seconds": 13.926832,
+  "num_turns": 1,
+  "attempt": 1
+}

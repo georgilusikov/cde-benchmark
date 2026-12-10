@@ -1,0 +1,38 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Confirming a booking transitions internal state from pending to active only when finish completes an uncanceled start; pending bookings stay absent from the participant view. Canceling either an in-progress or active booking sets internal state to canceled and removes it from the participant view (absent), and a late finish after cancel must never reactivate or expose the booking.",
+    "tests": [
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "cancel",
+            "finish"
+          ]
+        }
+      },
+      {
+        "expected": "canceled/absent",
+        "input": {
+          "ops": [
+            "start",
+            "finish",
+            "cancel"
+          ]
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21587,
+    "output_tokens": 2122,
+    "thinking_tokens": 1984,
+    "cache_read_tokens": 0,
+    "total_tokens": 23709
+  },
+  "duration_seconds": 29.40325,
+  "num_turns": 1,
+  "attempt": 1
+}

@@ -1,0 +1,66 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Export changes as a JSON object mapping each changed SKU (old != new) to [old, new], omitting all unchanged items (old == new) regardless of preview hide or sort state. Preserve exact nonnegative integer [old, new] counts (including zero) and SKU keys across the preview-to-export interface without dropping changed rows or leaking unchanged rows.",
+    "tests": [
+      {
+        "expected": "{\"A\":[5,3],\"C\":[0,4]}",
+        "input": {
+          "hide": false,
+          "rows": [
+            [
+              "A",
+              5,
+              3
+            ],
+            [
+              "B",
+              2,
+              2
+            ],
+            [
+              "C",
+              0,
+              4
+            ]
+          ],
+          "sort": "input"
+        }
+      },
+      {
+        "expected": "{\"A\":[1,0],\"C\":[4,7]}",
+        "input": {
+          "hide": true,
+          "rows": [
+            [
+              "A",
+              1,
+              0
+            ],
+            [
+              "B",
+              0,
+              0
+            ],
+            [
+              "C",
+              4,
+              7
+            ]
+          ],
+          "sort": "desc"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 21580,
+    "output_tokens": 2081,
+    "thinking_tokens": 1874,
+    "cache_read_tokens": 0,
+    "total_tokens": 23661
+  },
+  "duration_seconds": 19.641553000000002,
+  "num_turns": 1,
+  "attempt": 1
+}

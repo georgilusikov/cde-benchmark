@@ -1,0 +1,66 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Export must map every changed SKU (old != new) to [old, new] and always exclude unchanged SKUs (old == new). At the display-to-export interface, changing allowed display settings (sort: input vs desc, hide: false vs true) must not alter exported changed SKUs or counts, drop changed items, or leak unchanged items.",
+    "tests": [
+      {
+        "expected": "{\"A\":[5,2],\"C\":[1,9]}",
+        "input": {
+          "hide": false,
+          "rows": [
+            [
+              "A",
+              5,
+              2
+            ],
+            [
+              "B",
+              3,
+              3
+            ],
+            [
+              "C",
+              1,
+              9
+            ]
+          ],
+          "sort": "input"
+        }
+      },
+      {
+        "expected": "{\"A\":[5,2],\"C\":[1,9]}",
+        "input": {
+          "hide": true,
+          "rows": [
+            [
+              "A",
+              5,
+              2
+            ],
+            [
+              "B",
+              3,
+              3
+            ],
+            [
+              "C",
+              1,
+              9
+            ]
+          ],
+          "sort": "desc"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 4318,
+    "output_tokens": 1600,
+    "thinking_tokens": 1392,
+    "cache_read_tokens": 17241,
+    "total_tokens": 5918
+  },
+  "duration_seconds": 16.999434,
+  "num_turns": 1,
+  "attempt": 1
+}

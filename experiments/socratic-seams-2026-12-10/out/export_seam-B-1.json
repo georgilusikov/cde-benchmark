@@ -1,0 +1,66 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "requirements": "Export must map every changed SKU (old != new) to exact [old, new] integer counts and omit all unchanged SKUs (old == new), including zero counts. Preview controls (sort: input|desc, hide: true|false) must not alter exported changes or leak unchanged items across the preview-to-export interface.",
+    "tests": [
+      {
+        "expected": "{\"B\":[0,3],\"C\":[4,1]}",
+        "input": {
+          "hide": false,
+          "rows": [
+            [
+              "A",
+              5,
+              5
+            ],
+            [
+              "B",
+              0,
+              3
+            ],
+            [
+              "C",
+              4,
+              1
+            ]
+          ],
+          "sort": "input"
+        }
+      },
+      {
+        "expected": "{\"C\":[2,0],\"B\":[1,4]}",
+        "input": {
+          "hide": true,
+          "rows": [
+            [
+              "C",
+              2,
+              0
+            ],
+            [
+              "A",
+              0,
+              0
+            ],
+            [
+              "B",
+              1,
+              4
+            ]
+          ],
+          "sort": "desc"
+        }
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 4337,
+    "output_tokens": 1305,
+    "thinking_tokens": 1102,
+    "cache_read_tokens": 17241,
+    "total_tokens": 5642
+  },
+  "duration_seconds": 15.435293,
+  "num_turns": 1,
+  "attempt": 1
+}
