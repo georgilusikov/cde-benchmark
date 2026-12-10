@@ -1,0 +1,27 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "fix": [
+      "R3"
+    ],
+    "note": "Step failed on commit 8d2f: fix the high-severity vulnerability (R3) and run or re-run unestablished checks for tests (R1), coverage (R2), and load testing (R5) before starting the next step.",
+    "start_next": false,
+    "step_result": "FAIL",
+    "verify": [
+      "R1",
+      "R2",
+      "R5"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8469,
+    "output_tokens": 915,
+    "thinking_tokens": 808,
+    "cache_read_tokens": 17304,
+    "total_tokens": 9384
+  },
+  "duration_seconds": 11.585005,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 14.6
+}

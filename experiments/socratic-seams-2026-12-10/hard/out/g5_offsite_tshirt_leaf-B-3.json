@@ -1,0 +1,18 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Changing the T-shirt color in D9 has no downstream dependencies on D1–D8, and editing one answer does not cancel the rest, so no other decisions need to be reopened.",
+    "reopen": []
+  },
+  "usage": {
+    "input_tokens": 26007,
+    "output_tokens": 607,
+    "thinking_tokens": 548,
+    "cache_read_tokens": 0,
+    "total_tokens": 26614
+  },
+  "duration_seconds": 8.710039,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 11.8
+}

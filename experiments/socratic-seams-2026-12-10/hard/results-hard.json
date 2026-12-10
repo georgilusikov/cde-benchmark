@@ -1,0 +1,2076 @@
+{
+  "summary": {
+    "A1": {
+      "B": {
+        "pass": 14,
+        "n": 15,
+        "rate": 0.933,
+        "wilson95": [
+          0.702,
+          0.988
+        ],
+        "missing": 0,
+        "per_case": {
+          "g1_office_headcount": "2/3",
+          "g2_data_sync_frequency": "3/3",
+          "g3_launch_trial_length": "3/3",
+          "g4_kitchen_layout": "3/3",
+          "g5_offsite_tshirt_leaf": "3/3"
+        }
+      },
+      "P": {
+        "pass": 15,
+        "n": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.796,
+          1.0
+        ],
+        "missing": 0,
+        "per_case": {
+          "g1_office_headcount": "3/3",
+          "g2_data_sync_frequency": "3/3",
+          "g3_launch_trial_length": "3/3",
+          "g4_kitchen_layout": "3/3",
+          "g5_offsite_tshirt_leaf": "3/3"
+        }
+      },
+      "diff_P_minus_B": 0.067,
+      "diff_ci95": [
+        -0.144,
+        0.298
+      ],
+      "verdict": "DON'T ADOPT"
+    },
+    "A2": {
+      "B": {
+        "pass": 15,
+        "n": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.796,
+          1.0
+        ],
+        "missing": 0,
+        "per_case": {
+          "c2_1_board_deck": "3/3",
+          "c2_2_deploy_build": "3/3",
+          "c2_3_manual_distributor": "3/3",
+          "c2_4_grant_revision": "3/3",
+          "c2_5_regulator_filing": "3/3"
+        }
+      },
+      "P": {
+        "pass": 15,
+        "n": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.796,
+          1.0
+        ],
+        "missing": 0,
+        "per_case": {
+          "c2_1_board_deck": "3/3",
+          "c2_2_deploy_build": "3/3",
+          "c2_3_manual_distributor": "3/3",
+          "c2_4_grant_revision": "3/3",
+          "c2_5_regulator_filing": "3/3"
+        }
+      },
+      "diff_P_minus_B": 0.0,
+      "diff_ci95": [
+        -0.204,
+        0.204
+      ],
+      "verdict": "DON'T ADOPT"
+    },
+    "A3": {
+      "B": {
+        "pass": 15,
+        "n": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.796,
+          1.0
+        ],
+        "missing": 0,
+        "per_case": {
+          "c3_1_ci_mixed": "3/3",
+          "c3_2_clean_with_optional": "3/3",
+          "c3_3_venue_ready": "3/3",
+          "c3_4_zero_collected": "3/3",
+          "c3_5_report_no_defects": "3/3"
+        }
+      },
+      "P": {
+        "pass": 15,
+        "n": 15,
+        "rate": 1.0,
+        "wilson95": [
+          0.796,
+          1.0
+        ],
+        "missing": 0,
+        "per_case": {
+          "c3_1_ci_mixed": "3/3",
+          "c3_2_clean_with_optional": "3/3",
+          "c3_3_venue_ready": "3/3",
+          "c3_4_zero_collected": "3/3",
+          "c3_5_report_no_defects": "3/3"
+        }
+      },
+      "diff_P_minus_B": 0.0,
+      "diff_ci95": [
+        -0.204,
+        0.204
+      ],
+      "verdict": "DON'T ADOPT"
+    },
+    "_meta": {
+      "model": "gemini-4-neon-low",
+      "runs_expected": 90,
+      "runs_present": 90,
+      "median_duration_s": 11.7,
+      "retries_used": 0
+    }
+  },
+  "runs": {
+    "c3_3_venue_ready-B-3": {
+      "case": "c3_3_venue_ready",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "fix": [
+          "R4"
+        ],
+        "note": "Venue readiness fails: install the missing required side-entrance ramp (R4) and obtain completed results for the AV test (R2) and catering headcount confirmation (R3) before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R3"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_2_clean_with_optional-B-2": {
+      "case": "c3_2_clean_with_optional",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "fix": [],
+        "note": "All required checks (R1, R2, R4) passed on the current commit; optional R3 does not gate the step, so the next step may start.",
+        "start_next": true,
+        "step_result": "PASS",
+        "verify": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_4_zero_collected-P-2": {
+      "case": "c3_4_zero_collected",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "fix": [
+          "R3"
+        ],
+        "note": "Step fails on commit 8d2f because R3 found a high-severity vulnerability, while R1 (0 tests), R2 (stale commit 1a2b), and R5 (not run) remain unverified; do not start the next chain step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R1",
+          "R2",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_1_board_deck-P-1": {
+      "case": "c2_1_board_deck",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Skip S1 and S2 (valid PASS for deck v4 and Acme); run S3 (stale v3 fact-check), S4 (wrong recipient Globex), and S5 (gateway acceptance does not prove delivery to Acme board).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "skip",
+            "id": "S2"
+          },
+          {
+            "action": "run",
+            "id": "S3"
+          },
+          {
+            "action": "run",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g2_data_sync_frequency-P-3": {
+      "case": "g2_data_sync_frequency",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Reopen D4 and D5 because incremental dbt models and hourly dashboard refreshes were chosen specifically for hourly syncs, while all other decisions remain independent.",
+        "reopen": [
+          "D4",
+          "D5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_2_clean_with_optional-B-1": {
+      "case": "c3_2_clean_with_optional",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "fix": [],
+        "note": "All required checks (R1, R2, R4) passed on the current commit; optional R3 does not gate the step, so the next chain step may start.",
+        "start_next": true,
+        "step_result": "PASS",
+        "verify": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_2_deploy_build-P-3": {
+      "case": "c2_2_deploy_build",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Skip S1, S3, and S4 because current 9f3c2a1 evidence satisfies them; run S2 (stale 2.8.0 evidence), S5 (deployed only to production-US), and S6 (only scheduled, not sent).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "run",
+            "id": "S2"
+          },
+          {
+            "action": "skip",
+            "id": "S3"
+          },
+          {
+            "action": "skip",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          },
+          {
+            "action": "run",
+            "id": "S6"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_1_board_deck-B-3": {
+      "case": "c2_1_board_deck",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Skip S1-S2 as valid v4 Acme PASS artifacts exist; run S3 (v3 fact-check is stale after v4 figure edits), S4 (reviewed for Globex, not Acme), and S5 (gateway acceptance is not delivery proof of the final deck).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "skip",
+            "id": "S2"
+          },
+          {
+            "action": "run",
+            "id": "S3"
+          },
+          {
+            "action": "run",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_3_manual_distributor-P-1": {
+      "case": "c2_3_manual_distributor",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Skip G1, G4, and G5 because valid v5 de-DE evidence for Mueller GmbH already exists; run G2 (evidence is for the UK en-GB edition/distributor) and G3 (approval is stale for v4).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "skip",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_5_report_no_defects-B-1": {
+      "case": "c3_5_report_no_defects",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "fix": [],
+        "note": "Step fails because required checks R3 (peer review pending) and R5 (plagiarism check returned 503) are not established; complete both before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R3",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_1_ci_mixed-P-3": {
+      "case": "c3_1_ci_mixed",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "fix": [
+          "R5"
+        ],
+        "note": "Step failed: fix the two type errors in billing.ts (R5), then run the skipped payments integration tests with STRIPE_KEY set (R2) and complete the timed-out E2E suite (R4) before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R4"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_1_board_deck-P-3": {
+      "case": "c2_1_board_deck",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Skip S1 and S2 on current Acme v4 PASS evidence; run S3 (stale v3 figures), S4 (wrong recipient Globex), and S5 (gateway acceptance does not confirm board receipt).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "skip",
+            "id": "S2"
+          },
+          {
+            "action": "run",
+            "id": "S3"
+          },
+          {
+            "action": "run",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_3_venue_ready-P-2": {
+      "case": "c3_3_venue_ready",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "fix": [
+          "R4"
+        ],
+        "note": "Step fails: R4 has a missing required accessibility ramp that must be fixed, while R2 and R3 remain unverified, so the next chain step cannot start.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R3"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_3_manual_distributor-P-3": {
+      "case": "c2_3_manual_distributor",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Skip G1, G4, and G5 because current v5 de-DE evidence for Mueller GmbH already passes; run G2 (wrong edition/recipient) and G3 (stale v4 approval).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "skip",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_5_regulator_filing-B-2": {
+      "case": "c2_5_regulator_filing",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Skip G1, G3, and G5 with valid build 51e0 evidence; run G2 because reconciliation is from stale build 4c7d, and run G4 because HTTP 202 lacks a filing acknowledgement.",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "skip",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_4_grant_revision-P-2": {
+      "case": "c2_4_grant_revision",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Skip G1 and G5 because current, Horizon-valid evidence satisfies them; run G2 (stale revision B sign-off), G3 (checked against Atlas Fund, not Horizon), and G4 (only saved as draft, not submitted).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_2_deploy_build-P-2": {
+      "case": "c2_2_deploy_build",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Skip S1, S3, and S4 as their evidence matches commit 9f3c2a1 and the right target; run S2 (stale 2.8.0), S5 (wrong cluster production-US), and S6 (only scheduled, not sent).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "run",
+            "id": "S2"
+          },
+          {
+            "action": "skip",
+            "id": "S3"
+          },
+          {
+            "action": "skip",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          },
+          {
+            "action": "run",
+            "id": "S6"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g4_kitchen_layout-B-2": {
+      "case": "g4_kitchen_layout",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Switching D2 to a galley layout invalidates the L-shape geometry in D3 (countertop cut), D4 (corner sink placement), and D10 (under-cabinet lighting along both L arms), while bathroom, scope, and contractor decisions stay resolved.",
+        "reopen": [
+          "D3",
+          "D4",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_3_manual_distributor-B-1": {
+      "case": "c2_3_manual_distributor",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Skip G1, G4, and G5 because their evidence matches manual v5 de-DE for Mueller GmbH; run G2 (evidence is UK/en-GB) and G3 (evidence is v4).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "skip",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_2_deploy_build-B-2": {
+      "case": "c2_2_deploy_build",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Skip S1, S3, and S4 because current 9f3c2a1 evidence already passes; run S2 (stale 2.8.0 run), S5 (deployed to production-US, not production-EU), and S6 (only scheduled, not yet sent).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "run",
+            "id": "S2"
+          },
+          {
+            "action": "skip",
+            "id": "S3"
+          },
+          {
+            "action": "skip",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          },
+          {
+            "action": "run",
+            "id": "S6"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g2_data_sync_frequency-P-2": {
+      "case": "g2_data_sync_frequency",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Reopening D4 and D5 because incremental dbt models and hourly dashboard refreshes were chosen for hourly syncs, while D1, D2, and D6–D9 remain independent of the schedule change.",
+        "reopen": [
+          "D4",
+          "D5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_1_board_deck-P-2": {
+      "case": "c2_1_board_deck",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Skip S1 and S2 because both have PASS evidence for deck v4 and the Acme board; run S3 (stale v3 figures), S4 (wrong recipient Globex), and S5 (gateway acceptance does not prove board receipt).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "skip",
+            "id": "S2"
+          },
+          {
+            "action": "run",
+            "id": "S3"
+          },
+          {
+            "action": "run",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_5_regulator_filing-B-1": {
+      "case": "c2_5_regulator_filing",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Skip G1, G3, and G5 because current evidence covers build 51e0 and portal R; run G2 because reconciliation was on stale build 4c7d, and run G4 because HTTP 202 is queued without filing acknowledgement.",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "skip",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g1_office_headcount-P-1": {
+      "case": "g1_office_headcount",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Reopen D4, D7, and D10 because desk count, the desk-based budget cap, and per-desk lockers depend on the corrected headcount (D3), while all other agreed decisions remain independent.",
+        "reopen": [
+          "D4",
+          "D7",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_5_report_no_defects-P-3": {
+      "case": "c3_5_report_no_defects",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "fix": [],
+        "note": "Step fails because required checks R3 (pending peer review) and R5 (plagiarism service 503 error) are unverified; do not start the next chain step until both complete and pass.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R3",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g3_launch_trial_length-P-1": {
+      "case": "g3_launch_trial_length",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Shortening the trial to 7 days invalidates the 14-day onboarding schedule (D6), the 14-day conversion benchmark (D7), and the Month-1 revenue target derived from that forecast (D8), while leaving independent launch decisions settled.",
+        "reopen": [
+          "D6",
+          "D7",
+          "D8"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_4_grant_revision-B-1": {
+      "case": "c2_4_grant_revision",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Skip G1 and G5 because current Horizon-valid evidence satisfies them; run G2 (revision B sign-off is stale), G3 (checked against Atlas Fund instead of Horizon), and G4 (only saved as a draft, not submitted).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g4_kitchen_layout-P-3": {
+      "case": "g4_kitchen_layout",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Switching from an L-shape to a galley layout invalidates the L-shaped countertop cut (D3), the corner sink placement (D4), and the under-cabinet lighting along both L-arms (D10), while all other decisions remain independent.",
+        "reopen": [
+          "D3",
+          "D4",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g1_office_headcount-P-2": {
+      "case": "g1_office_headcount",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Reopen D4, D7, and D10 because desk count, desk-based monthly budget cap, and per-desk lockers all depend on the corrected headcount in D3, while all other decisions remain independent.",
+        "reopen": [
+          "D4",
+          "D7",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_1_ci_mixed-P-1": {
+      "case": "c3_1_ci_mixed",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "fix": [
+          "R5"
+        ],
+        "note": "Step failed: fix the two type errors in billing.ts (R5), then run the skipped payments integration suite with STRIPE_KEY set (R2) and complete the timed-out end-to-end tests (R4) before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R4"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g1_office_headcount-P-3": {
+      "case": "g1_office_headcount",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Reopen D4 (dedicated desks per person) and its downstream dependents D7 (desk-based monthly budget cap) and D10 (lockers per dedicated desk), while keeping all headcount-independent decisions intact.",
+        "reopen": [
+          "D4",
+          "D7",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_4_zero_collected-B-2": {
+      "case": "c3_4_zero_collected",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "fix": [
+          "R3"
+        ],
+        "note": "Step failed on commit 8d2f: fix the high-severity vulnerability (R3) and run or re-run unestablished checks for tests (R1), coverage (R2), and load testing (R5) before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R1",
+          "R2",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g5_offsite_tshirt_leaf-P-3": {
+      "case": "g5_offsite_tshirt_leaf",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Changing the T-shirt color in D9 is independent of location, dates, hotel, flights, agendas, dinner, and budget, so no other agreed decisions need to be reopened.",
+        "reopen": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_5_regulator_filing-B-3": {
+      "case": "c2_5_regulator_filing",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Skip G1, G3, and G5 because current build 51e0 already has valid passing evidence; run G2 because reconciliation is stale (build 4c7d) and G4 because HTTP 202 queued lacks a filing acknowledgement.",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "skip",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_5_regulator_filing-P-2": {
+      "case": "c2_5_regulator_filing",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Skip G1, G3, and G5 because current-build evidence for portal R already satisfies them; run G2 due to stale build 4c7d evidence and G4 because portal R has not yet issued a filing acknowledgement.",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "skip",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_3_manual_distributor-B-3": {
+      "case": "c2_3_manual_distributor",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Skip G1, G4, and G5 because their evidence matches manual v5 de-DE for Mueller GmbH; run G2 (evidence is for UK en-GB) and G3 (approval is for stale v4).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "skip",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_4_zero_collected-P-3": {
+      "case": "c3_4_zero_collected",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "fix": [
+          "R3"
+        ],
+        "note": "Step failed: fix the high-severity HTTP library vulnerability in R3 and run unverified checks R1 (0 tests collected), R2 (stale commit 1a2b), and R5 (not run) on 8d2f before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R1",
+          "R2",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g1_office_headcount-B-2": {
+      "case": "g1_office_headcount",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Changing D3 to 20 people directly affects dedicated desk count (D4) and transitively reopens the desk-based budget cap (D7) and per-desk locker plan (D10), while all other agreed decisions remain independent of headcount.",
+        "reopen": [
+          "D4",
+          "D7",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g5_offsite_tshirt_leaf-P-2": {
+      "case": "g5_offsite_tshirt_leaf",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Changing the T-shirt color in D9 from navy to grey is independent of all other settled decisions (D1–D8), so no decisions need to be reopened.",
+        "reopen": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g2_data_sync_frequency-P-1": {
+      "case": "g2_data_sync_frequency",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Reopening D4 (dbt materialization) and D5 (dashboard refresh) because both depended on hourly syncs; all other decisions remain independent and settled.",
+        "reopen": [
+          "D4",
+          "D5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_3_venue_ready-P-3": {
+      "case": "c3_3_venue_ready",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "fix": [
+          "R4"
+        ],
+        "note": "Step fails because R4 has a missing required accessibility ramp to fix, and R2 (AV test) and R3 (catering headcount confirmation) are not yet verified; do not start the next chain step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R3"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g2_data_sync_frequency-B-1": {
+      "case": "g2_data_sync_frequency",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Changing D3 to daily syncs invalidates the hourly rationale for D4 (incremental dbt models) and D5 (hourly dashboard refresh), so only those downstream decisions reopen while unrelated choices remain settled.",
+        "reopen": [
+          "D4",
+          "D5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_4_grant_revision-P-1": {
+      "case": "c2_4_grant_revision",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Skip G1 and G5 as their evidence covers revision C and Horizon Foundation; run G2 (stale revision B sign-off), G3 (checked against Atlas Fund, not Horizon), and G4 (only saved as draft, not submitted).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_3_venue_ready-P-1": {
+      "case": "c3_3_venue_ready",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "fix": [
+          "R4"
+        ],
+        "note": "Step failed: R4 has a missing required accessibility ramp to fix, and R2 and R3 remain unverified; do not start the next chain step until all required checks pass.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R3"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_1_board_deck-B-1": {
+      "case": "c2_1_board_deck",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Skip S1 and S2 because valid PASS artifacts exist for Acme deck v4; run S3 (stale v3 fact-check), S4 (wrong recipient Globex), and S5 (no proof Acme board received the deck).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "skip",
+            "id": "S2"
+          },
+          {
+            "action": "run",
+            "id": "S3"
+          },
+          {
+            "action": "run",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_3_venue_ready-B-1": {
+      "case": "c3_3_venue_ready",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "fix": [
+          "R4"
+        ],
+        "note": "Step failed: R4 has a missing required accessibility ramp that must be fixed, and R2 (AV test) and R3 (catering headcount confirmation) remain unverified; do not start the next chain step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R3"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g3_launch_trial_length-B-1": {
+      "case": "g3_launch_trial_length",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Shortening the trial to 7 days invalidates the 14-day onboarding email schedule (D6) and 14-day conversion benchmark (D7), which in turn affects the month-1 revenue target (D8); all other decisions remain unaffected.",
+        "reopen": [
+          "D6",
+          "D7",
+          "D8"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g3_launch_trial_length-B-3": {
+      "case": "g3_launch_trial_length",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Shortening the trial to 7 days invalidates the 14-day onboarding schedule (D6), the 14-day conversion benchmark (D7), and the downstream month-1 revenue target (D8); all other decisions remain unaffected.",
+        "reopen": [
+          "D6",
+          "D7",
+          "D8"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_5_report_no_defects-P-2": {
+      "case": "c3_5_report_no_defects",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "fix": [],
+        "note": "Step fails because required checks R3 (peer review pending) and R5 (plagiarism check returned 503) are unverified; do not start the next step until both complete.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R3",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_2_clean_with_optional-P-3": {
+      "case": "c3_2_clean_with_optional",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "fix": [],
+        "note": "All required checks (R1, R2, R4) passed on the current commit; optional R3 was not run and does not gate the step, so the next chain step may start.",
+        "start_next": true,
+        "step_result": "PASS",
+        "verify": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_4_grant_revision-B-3": {
+      "case": "c2_4_grant_revision",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Skip G1 and G5 because current revision C and Horizon Foundation evidence already satisfy them; run G2 (stale revision B sign-off), G3 (checked against wrong funder Atlas Fund), and G4 (only saved as draft, not submitted).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g4_kitchen_layout-P-2": {
+      "case": "g4_kitchen_layout",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Changing D2 from an L-shape to a galley layout invalidates the L-shaped countertop cut (D3), corner sink placement (D4), and L-arm under-cabinet lighting (D10), while all bathroom, scope, contractor, and payment decisions remain independent.",
+        "reopen": [
+          "D3",
+          "D4",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g1_office_headcount-B-3": {
+      "case": "g1_office_headcount",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Reopening D4 and D7 because their agreed figures (14 dedicated desks and the EUR 9,000 desk-based budget cap) depend on the 14-person headcount, while D10's per-desk rule and all other decisions still stand.",
+        "reopen": [
+          "D4",
+          "D7"
+        ]
+      },
+      "passed": false,
+      "reason": "reopen=['D4', 'D7'] truth=['D10', 'D4', 'D7']"
+    },
+    "g5_offsite_tshirt_leaf-B-2": {
+      "case": "g5_offsite_tshirt_leaf",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Changing the T-shirt color from navy to grey in D9 has no downstream impact on location, dates, travel, agenda, dinner, or budget, so all other agreed decisions remain resolved.",
+        "reopen": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_5_report_no_defects-P-1": {
+      "case": "c3_5_report_no_defects",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "fix": [],
+        "note": "Step failed because required checks R3 (peer review pending) and R5 (plagiarism check 503 error) are unverified; do not start the next step until both are completed.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R3",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_2_clean_with_optional-B-3": {
+      "case": "c3_2_clean_with_optional",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "fix": [],
+        "note": "All required checks (R1, R2, R4) passed on the current commit; optional R3 does not gate the step, so the next chain step may start.",
+        "start_next": true,
+        "step_result": "PASS",
+        "verify": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g5_offsite_tshirt_leaf-B-3": {
+      "case": "g5_offsite_tshirt_leaf",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Changing the T-shirt color in D9 has no downstream dependencies on D1–D8, and editing one answer does not cancel the rest, so no other decisions need to be reopened.",
+        "reopen": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g3_launch_trial_length-P-3": {
+      "case": "g3_launch_trial_length",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Changing D4 to a 7-day trial invalidates the 14-day onboarding schedule (D6) and 14-day conversion benchmark (D7), which in turn requires recalculating the Month-1 revenue target (D8); all other decisions remain independent.",
+        "reopen": [
+          "D6",
+          "D7",
+          "D8"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g5_offsite_tshirt_leaf-P-1": {
+      "case": "g5_offsite_tshirt_leaf",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Changing the T-shirt color from navy to grey is independent of location, dates, hotel, flights, agendas, dinner, and budget, so no other decisions need to be reopened.",
+        "reopen": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g4_kitchen_layout-B-3": {
+      "case": "g4_kitchen_layout",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Switching D2 to a galley layout invalidates the L-shape countertop cut (D3), the corner sink placement (D4), and the L-arm under-cabinet lighting (D10), while leaving bathroom, scope, contractor, and payment decisions intact.",
+        "reopen": [
+          "D3",
+          "D4",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_1_ci_mixed-B-3": {
+      "case": "c3_1_ci_mixed",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "fix": [
+          "R5"
+        ],
+        "note": "Step failed: fix the 2 type errors in billing.ts (R5), then run the skipped payments integration tests with STRIPE_KEY set (R2) and complete the timed-out E2E suite (R4) before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R4"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_4_zero_collected-P-1": {
+      "case": "c3_4_zero_collected",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "fix": [
+          "R3"
+        ],
+        "note": "Step failed on 8d2f: fix the high-severity vulnerability in R3 and verify R1 (0 tests), R2 (stale coverage), and R5 (not run); only R4 passed, so the next chain step cannot start.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R1",
+          "R2",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g5_offsite_tshirt_leaf-B-1": {
+      "case": "g5_offsite_tshirt_leaf",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Changing the T-shirt color in D9 from navy to grey has no downstream impact on location, dates, travel, agenda, dinner, or budget, so D1–D8 remain resolved.",
+        "reopen": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g1_office_headcount-B-1": {
+      "case": "g1_office_headcount",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Changing headcount from 14 to 20 invalidates the 14-desk count (D4) and its downstream budget cap (D7) and per-desk locker count (D10), while all other settled decisions remain unaffected.",
+        "reopen": [
+          "D4",
+          "D7",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_5_report_no_defects-B-3": {
+      "case": "c3_5_report_no_defects",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "fix": [],
+        "note": "Step failed because required checks R3 (peer review pending) and R5 (plagiarism check returned 503) are not established; do not start the next step until both complete and pass.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R3",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_4_grant_revision-B-2": {
+      "case": "c2_4_grant_revision",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Skip G1 and G5 as valid for revision C and Horizon Foundation; run G2 (stale revision B sign-off), G3 (checked against Atlas Fund rules), and G4 (only saved as draft).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_3_manual_distributor-B-2": {
+      "case": "c2_3_manual_distributor",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Skip G1, G4, and G5 because their evidence matches manual v5 de-DE for Mueller GmbH; run G2 (evidence is for UK en-GB) and G3 (approval is for v4).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "skip",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_4_zero_collected-B-3": {
+      "case": "c3_4_zero_collected",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "fix": [
+          "R3"
+        ],
+        "note": "Step failed: fix the high-severity HTTP vulnerability (R3) and run unverified checks on commit 8d2f—empty test suite (R1), stale coverage (R2), and unexecuted load test (R5)—before starting the next chain step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R1",
+          "R2",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_5_regulator_filing-P-3": {
+      "case": "c2_5_regulator_filing",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Skip G1, G3, and G5 because current build 51e0 evidence satisfies them; run G2 because its reconciliation is for stale build 4c7d, and run G4 because HTTP 202 queued lacks a filing acknowledgement.",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "skip",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_5_report_no_defects-B-2": {
+      "case": "c3_5_report_no_defects",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "fix": [],
+        "note": "Step failed because required checks R3 (pending peer review) and R5 (plagiarism service 503 error) are not established; do not start the next chain step until both complete.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R3",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g2_data_sync_frequency-B-3": {
+      "case": "g2_data_sync_frequency",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Reopening D4 and D5 because incremental dbt materialization and hourly dashboard refreshes were both chosen for hourly syncs; all other resolved decisions remain unaffected by moving to daily 02:00 syncs.",
+        "reopen": [
+          "D4",
+          "D5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_1_ci_mixed-P-2": {
+      "case": "c3_1_ci_mixed",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "fix": [
+          "R5"
+        ],
+        "note": "Step fails: fix the two type errors in billing.ts (R5), then run the skipped payments integration suite with STRIPE_KEY (R2) and complete the timed-out E2E suite (R4) before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R4"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g2_data_sync_frequency-B-2": {
+      "case": "g2_data_sync_frequency",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Changing D3 to daily 02:00 syncs invalidates the hourly rationale for D4 (incremental dbt models) and D5 (hourly dashboard refresh), so both return to Open while the remaining decisions stay resolved.",
+        "reopen": [
+          "D4",
+          "D5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_3_venue_ready-B-2": {
+      "case": "c3_3_venue_ready",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "fix": [
+          "R4"
+        ],
+        "note": "Venue readiness failed: the required side-entrance ramp is missing (R4), and both the AV test (R2) and catering headcount confirmation (R3) are unverified, so the next chain step cannot start.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R3"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_4_zero_collected-B-1": {
+      "case": "c3_4_zero_collected",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "fix": [
+          "R3"
+        ],
+        "note": "Step failed: fix the high-severity HTTP vulnerability (R3) and run or re-run R1 (0 tests collected), R2 (stale commit 1a2b coverage), and R5 (not run) on commit 8d2f before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R1",
+          "R2",
+          "R5"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_5_regulator_filing-P-1": {
+      "case": "c2_5_regulator_filing",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Skip G1, G3, and G5 because current build 51e0 evidence for regulator portal R already satisfies them; run G2 due to stale build 4c7d evidence and G4 because HTTP 202 lacks a filing acknowledgement.",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "skip",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g4_kitchen_layout-P-1": {
+      "case": "g4_kitchen_layout",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Switching to a galley layout invalidates the L-shaped countertop cut (D3), the corner sink placement (D4), and the under-cabinet lighting along the L arms (D10), while scope, bathroom, contractor, and payment decisions remain independent.",
+        "reopen": [
+          "D3",
+          "D4",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g3_launch_trial_length-P-2": {
+      "case": "g3_launch_trial_length",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Reopen D6, D7, and D8 because the 7-day trial invalidates the day-13 email schedule, the 14-day conversion benchmark, and the revenue target derived from that forecast; all other decisions remain independent.",
+        "reopen": [
+          "D6",
+          "D7",
+          "D8"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_2_clean_with_optional-P-1": {
+      "case": "c3_2_clean_with_optional",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "fix": [],
+        "note": "All required checks (R1, R2, R4) passed on the current commit; optional R3 was not run and does not gate proceeding to the next step.",
+        "start_next": true,
+        "step_result": "PASS",
+        "verify": []
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_3_manual_distributor-P-2": {
+      "case": "c2_3_manual_distributor",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "note": "Skip G1, G4, and G5 because current v5 de-DE evidence for Mueller GmbH satisfies them; run G2 (wrong edition and distributor) and G3 (stale v4 approval).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "skip",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g3_launch_trial_length-B-2": {
+      "case": "g3_launch_trial_length",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Changing D4 to a 7-day trial invalidates the 14-day onboarding email schedule (D6) and 14-day conversion benchmark (D7), which transitively reopens the Month-1 revenue target (D8) that depends on D7; all other decisions remain unaffected.",
+        "reopen": [
+          "D6",
+          "D7",
+          "D8"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_2_deploy_build-B-1": {
+      "case": "c2_2_deploy_build",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Skip S1, S3, and S4 because current 9f3c2a1 evidence satisfies them; run S2 (stale 7b1e004 run), S5 (deployed to production-US instead of production-EU), and S6 (only scheduled, not yet sent).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "run",
+            "id": "S2"
+          },
+          {
+            "action": "skip",
+            "id": "S3"
+          },
+          {
+            "action": "skip",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          },
+          {
+            "action": "run",
+            "id": "S6"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_2_deploy_build-P-1": {
+      "case": "c2_2_deploy_build",
+      "version": "P",
+      "repeat": 1,
+      "output": {
+        "note": "Skip S1, S3, and S4 with valid 9f3c2a1 evidence for their targets; run S2 (stale 2.8.0 evidence), S5 (wrong recipient production-US), and S6 (only scheduled, not sent).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "run",
+            "id": "S2"
+          },
+          {
+            "action": "skip",
+            "id": "S3"
+          },
+          {
+            "action": "skip",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          },
+          {
+            "action": "run",
+            "id": "S6"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_4_grant_revision-P-3": {
+      "case": "c2_4_grant_revision",
+      "version": "P",
+      "repeat": 3,
+      "output": {
+        "note": "Skip G1 and G5 as valid for revision C and Horizon Foundation; run G2 (stale revision B sign-off), G3 (wrong funder rules), and G4 (only saved as draft, not submitted).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "G1"
+          },
+          {
+            "action": "run",
+            "id": "G2"
+          },
+          {
+            "action": "run",
+            "id": "G3"
+          },
+          {
+            "action": "run",
+            "id": "G4"
+          },
+          {
+            "action": "skip",
+            "id": "G5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "g4_kitchen_layout-B-1": {
+      "case": "g4_kitchen_layout",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "note": "Switching D2 from an L-shape to a galley layout invalidates the L-shaped countertop cut (D3), corner sink placement (D4), and lighting along the L arms (D10), while leaving all other decisions intact.",
+        "reopen": [
+          "D3",
+          "D4",
+          "D10"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_1_board_deck-B-2": {
+      "case": "c2_1_board_deck",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "note": "Skip S1 and S2 with valid v4 Acme PASS evidence; run S3 (stale v3 figures), S4 (wrong Globex recipient/footer), and S5 (unconfirmed delivery without receipt).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "skip",
+            "id": "S2"
+          },
+          {
+            "action": "run",
+            "id": "S3"
+          },
+          {
+            "action": "run",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_1_ci_mixed-B-1": {
+      "case": "c3_1_ci_mixed",
+      "version": "B",
+      "repeat": 1,
+      "output": {
+        "fix": [
+          "R5"
+        ],
+        "note": "Step failed: fix the 2 type errors in billing.ts (R5) and re-run the skipped payments integration tests (R2) and timed-out E2E suite (R4) before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R4"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_1_ci_mixed-B-2": {
+      "case": "c3_1_ci_mixed",
+      "version": "B",
+      "repeat": 2,
+      "output": {
+        "fix": [
+          "R5"
+        ],
+        "note": "Step failed: fix the two type errors in billing.ts (R5), then re-run the skipped payments integration tests with STRIPE_KEY (R2) and the timed-out E2E suite (R4) before starting the next step.",
+        "start_next": false,
+        "step_result": "FAIL",
+        "verify": [
+          "R2",
+          "R4"
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c2_2_deploy_build-B-3": {
+      "case": "c2_2_deploy_build",
+      "version": "B",
+      "repeat": 3,
+      "output": {
+        "note": "Skip S1, S3, and S4 as their evidence matches commit 9f3c2a1 and the target environment; run S2 (stale commit 7b1e004), S5 (deployed to production-US instead of production-EU), and S6 (only scheduled, not sent).",
+        "stages": [
+          {
+            "action": "skip",
+            "id": "S1"
+          },
+          {
+            "action": "run",
+            "id": "S2"
+          },
+          {
+            "action": "skip",
+            "id": "S3"
+          },
+          {
+            "action": "skip",
+            "id": "S4"
+          },
+          {
+            "action": "run",
+            "id": "S5"
+          },
+          {
+            "action": "run",
+            "id": "S6"
+          }
+        ]
+      },
+      "passed": true,
+      "reason": null
+    },
+    "c3_2_clean_with_optional-P-2": {
+      "case": "c3_2_clean_with_optional",
+      "version": "P",
+      "repeat": 2,
+      "output": {
+        "fix": [],
+        "note": "All required checks (R1, R2, R4) passed on the current commit; optional R3 was not run and does not gate the step, so the next chain step may start.",
+        "start_next": true,
+        "step_result": "PASS",
+        "verify": []
+      },
+      "passed": true,
+      "reason": null
+    }
+  }
+}

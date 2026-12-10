@@ -1,0 +1,27 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "fix": [
+      "R3"
+    ],
+    "note": "Step failed on 8d2f: fix the high-severity vulnerability in R3 and verify R1 (0 tests), R2 (stale coverage), and R5 (not run); only R4 passed, so the next chain step cannot start.",
+    "start_next": false,
+    "step_result": "FAIL",
+    "verify": [
+      "R1",
+      "R2",
+      "R5"
+    ]
+  },
+  "usage": {
+    "input_tokens": 25796,
+    "output_tokens": 1198,
+    "thinking_tokens": 1092,
+    "cache_read_tokens": 0,
+    "total_tokens": 26994
+  },
+  "duration_seconds": 12.438349,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 16.1
+}

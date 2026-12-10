@@ -1,0 +1,26 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "fix": [
+      "R4"
+    ],
+    "note": "Step failed: R4 has a missing required accessibility ramp that must be fixed, and R2 (AV test) and R3 (catering headcount confirmation) remain unverified; do not start the next chain step.",
+    "start_next": false,
+    "step_result": "FAIL",
+    "verify": [
+      "R2",
+      "R3"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8466,
+    "output_tokens": 688,
+    "thinking_tokens": 594,
+    "cache_read_tokens": 17304,
+    "total_tokens": 9154
+  },
+  "duration_seconds": 10.851874,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 13.8
+}

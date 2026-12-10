@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip G1 and G5 as their evidence covers revision C and Horizon Foundation; run G2 (stale revision B sign-off), G3 (checked against Atlas Fund, not Horizon), and G4 (only saved as draft, not submitted).",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "G1"
+      },
+      {
+        "action": "run",
+        "id": "G2"
+      },
+      {
+        "action": "run",
+        "id": "G3"
+      },
+      {
+        "action": "run",
+        "id": "G4"
+      },
+      {
+        "action": "skip",
+        "id": "G5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 8516,
+    "output_tokens": 781,
+    "thinking_tokens": 647,
+    "cache_read_tokens": 17256,
+    "total_tokens": 9297
+  },
+  "duration_seconds": 13.977546,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 17.6
+}

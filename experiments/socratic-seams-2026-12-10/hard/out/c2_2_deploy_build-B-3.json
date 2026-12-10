@@ -1,0 +1,43 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip S1, S3, and S4 as their evidence matches commit 9f3c2a1 and the target environment; run S2 (stale commit 7b1e004), S5 (deployed to production-US instead of production-EU), and S6 (only scheduled, not sent).",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "S1"
+      },
+      {
+        "action": "run",
+        "id": "S2"
+      },
+      {
+        "action": "skip",
+        "id": "S3"
+      },
+      {
+        "action": "skip",
+        "id": "S4"
+      },
+      {
+        "action": "run",
+        "id": "S5"
+      },
+      {
+        "action": "run",
+        "id": "S6"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 25817,
+    "output_tokens": 893,
+    "thinking_tokens": 729,
+    "cache_read_tokens": 0,
+    "total_tokens": 26710
+  },
+  "duration_seconds": 12.098727,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 15.1
+}

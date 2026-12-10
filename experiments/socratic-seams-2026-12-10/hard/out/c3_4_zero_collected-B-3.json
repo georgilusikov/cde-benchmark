@@ -1,0 +1,27 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "fix": [
+      "R3"
+    ],
+    "note": "Step failed: fix the high-severity HTTP vulnerability (R3) and run unverified checks on commit 8d2f—empty test suite (R1), stale coverage (R2), and unexecuted load test (R5)—before starting the next chain step.",
+    "start_next": false,
+    "step_result": "FAIL",
+    "verify": [
+      "R1",
+      "R2",
+      "R5"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8472,
+    "output_tokens": 761,
+    "thinking_tokens": 651,
+    "cache_read_tokens": 17301,
+    "total_tokens": 9233
+  },
+  "duration_seconds": 10.728268,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 14.2
+}

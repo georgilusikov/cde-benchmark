@@ -1,0 +1,27 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "fix": [
+      "R3"
+    ],
+    "note": "Step fails on commit 8d2f because R3 found a high-severity vulnerability, while R1 (0 tests), R2 (stale commit 1a2b), and R5 (not run) remain unverified; do not start the next chain step.",
+    "start_next": false,
+    "step_result": "FAIL",
+    "verify": [
+      "R1",
+      "R2",
+      "R5"
+    ]
+  },
+  "usage": {
+    "input_tokens": 25803,
+    "output_tokens": 944,
+    "thinking_tokens": 834,
+    "cache_read_tokens": 0,
+    "total_tokens": 26747
+  },
+  "duration_seconds": 22.06075,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 26.5
+}

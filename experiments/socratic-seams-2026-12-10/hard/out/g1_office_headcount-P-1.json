@@ -1,0 +1,22 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Reopen D4, D7, and D10 because desk count, the desk-based budget cap, and per-desk lockers depend on the corrected headcount (D3), while all other agreed decisions remain independent.",
+    "reopen": [
+      "D4",
+      "D7",
+      "D10"
+    ]
+  },
+  "usage": {
+    "input_tokens": 26116,
+    "output_tokens": 1003,
+    "thinking_tokens": 922,
+    "cache_read_tokens": 0,
+    "total_tokens": 27119
+  },
+  "duration_seconds": 19.398875,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 22.8
+}

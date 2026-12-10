@@ -1,0 +1,21 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Changing D3 to daily 02:00 syncs invalidates the hourly rationale for D4 (incremental dbt models) and D5 (hourly dashboard refresh), so both return to Open while the remaining decisions stay resolved.",
+    "reopen": [
+      "D4",
+      "D5"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8785,
+    "output_tokens": 864,
+    "thinking_tokens": 789,
+    "cache_read_tokens": 17249,
+    "total_tokens": 9649
+  },
+  "duration_seconds": 12.478134,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 16.0
+}

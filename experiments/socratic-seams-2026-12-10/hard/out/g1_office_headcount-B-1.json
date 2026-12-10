@@ -1,0 +1,22 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Changing headcount from 14 to 20 invalidates the 14-desk count (D4) and its downstream budget cap (D7) and per-desk locker count (D10), while all other settled decisions remain unaffected.",
+    "reopen": [
+      "D4",
+      "D7",
+      "D10"
+    ]
+  },
+  "usage": {
+    "input_tokens": 26092,
+    "output_tokens": 1125,
+    "thinking_tokens": 1038,
+    "cache_read_tokens": 0,
+    "total_tokens": 27217
+  },
+  "duration_seconds": 13.133949,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 17.1
+}

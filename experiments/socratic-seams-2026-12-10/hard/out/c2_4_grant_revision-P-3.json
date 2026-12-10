@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip G1 and G5 as valid for revision C and Horizon Foundation; run G2 (stale revision B sign-off), G3 (wrong funder rules), and G4 (only saved as draft, not submitted).",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "G1"
+      },
+      {
+        "action": "run",
+        "id": "G2"
+      },
+      {
+        "action": "run",
+        "id": "G3"
+      },
+      {
+        "action": "run",
+        "id": "G4"
+      },
+      {
+        "action": "skip",
+        "id": "G5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 8509,
+    "output_tokens": 535,
+    "thinking_tokens": 405,
+    "cache_read_tokens": 17263,
+    "total_tokens": 9044
+  },
+  "duration_seconds": 8.572493,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 12.0
+}

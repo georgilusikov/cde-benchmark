@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip G1, G3, and G5 because current-build evidence for portal R already satisfies them; run G2 due to stale build 4c7d evidence and G4 because portal R has not yet issued a filing acknowledgement.",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "G1"
+      },
+      {
+        "action": "run",
+        "id": "G2"
+      },
+      {
+        "action": "skip",
+        "id": "G3"
+      },
+      {
+        "action": "run",
+        "id": "G4"
+      },
+      {
+        "action": "skip",
+        "id": "G5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 25787,
+    "output_tokens": 787,
+    "thinking_tokens": 654,
+    "cache_read_tokens": 0,
+    "total_tokens": 26574
+  },
+  "duration_seconds": 10.678046,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 14.2
+}

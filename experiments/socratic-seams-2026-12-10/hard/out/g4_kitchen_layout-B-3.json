@@ -1,0 +1,22 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Switching D2 to a galley layout invalidates the L-shape countertop cut (D3), the corner sink placement (D4), and the L-arm under-cabinet lighting (D10), while leaving bathroom, scope, contractor, and payment decisions intact.",
+    "reopen": [
+      "D3",
+      "D4",
+      "D10"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8786,
+    "output_tokens": 892,
+    "thinking_tokens": 803,
+    "cache_read_tokens": 17249,
+    "total_tokens": 9678
+  },
+  "duration_seconds": 12.444451,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 16.4
+}

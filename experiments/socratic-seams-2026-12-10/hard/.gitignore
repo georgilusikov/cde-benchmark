@@ -1,3 +1,6 @@
 skills/
-out/
+out/*.stdout
+out/*.stderr
+out/*.prompt
+out/*.schema
 __pycache__/

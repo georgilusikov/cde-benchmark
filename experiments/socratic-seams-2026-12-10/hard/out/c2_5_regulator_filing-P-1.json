@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip G1, G3, and G5 because current build 51e0 evidence for regulator portal R already satisfies them; run G2 due to stale build 4c7d evidence and G4 because HTTP 202 lacks a filing acknowledgement.",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "G1"
+      },
+      {
+        "action": "run",
+        "id": "G2"
+      },
+      {
+        "action": "skip",
+        "id": "G3"
+      },
+      {
+        "action": "run",
+        "id": "G4"
+      },
+      {
+        "action": "skip",
+        "id": "G5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 8537,
+    "output_tokens": 777,
+    "thinking_tokens": 639,
+    "cache_read_tokens": 17256,
+    "total_tokens": 9314
+  },
+  "duration_seconds": 14.360889,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 18.2
+}

@@ -1,0 +1,43 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip S1, S3, and S4 because current 9f3c2a1 evidence satisfies them; run S2 (stale 7b1e004 run), S5 (deployed to production-US instead of production-EU), and S6 (only scheduled, not yet sent).",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "S1"
+      },
+      {
+        "action": "run",
+        "id": "S2"
+      },
+      {
+        "action": "skip",
+        "id": "S3"
+      },
+      {
+        "action": "skip",
+        "id": "S4"
+      },
+      {
+        "action": "run",
+        "id": "S5"
+      },
+      {
+        "action": "run",
+        "id": "S6"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 25816,
+    "output_tokens": 903,
+    "thinking_tokens": 742,
+    "cache_read_tokens": 0,
+    "total_tokens": 26719
+  },
+  "duration_seconds": 11.939284,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 15.5
+}

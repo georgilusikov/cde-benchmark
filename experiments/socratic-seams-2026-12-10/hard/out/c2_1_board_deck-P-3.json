@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip S1 and S2 on current Acme v4 PASS evidence; run S3 (stale v3 figures), S4 (wrong recipient Globex), and S5 (gateway acceptance does not confirm board receipt).",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "S1"
+      },
+      {
+        "action": "skip",
+        "id": "S2"
+      },
+      {
+        "action": "run",
+        "id": "S3"
+      },
+      {
+        "action": "run",
+        "id": "S4"
+      },
+      {
+        "action": "run",
+        "id": "S5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 25794,
+    "output_tokens": 673,
+    "thinking_tokens": 546,
+    "cache_read_tokens": 0,
+    "total_tokens": 26467
+  },
+  "duration_seconds": 10.316516,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 13.3
+}

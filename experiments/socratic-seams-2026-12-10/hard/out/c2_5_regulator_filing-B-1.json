@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip G1, G3, and G5 because current evidence covers build 51e0 and portal R; run G2 because reconciliation was on stale build 4c7d, and run G4 because HTTP 202 is queued without filing acknowledgement.",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "G1"
+      },
+      {
+        "action": "run",
+        "id": "G2"
+      },
+      {
+        "action": "skip",
+        "id": "G3"
+      },
+      {
+        "action": "run",
+        "id": "G4"
+      },
+      {
+        "action": "skip",
+        "id": "G5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 8500,
+    "output_tokens": 843,
+    "thinking_tokens": 704,
+    "cache_read_tokens": 17256,
+    "total_tokens": 9343
+  },
+  "duration_seconds": 11.087857,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 15.2
+}

@@ -1,0 +1,21 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Reopening D4 and D7 because their agreed figures (14 dedicated desks and the EUR 9,000 desk-based budget cap) depend on the 14-person headcount, while D10's per-desk rule and all other decisions still stand.",
+    "reopen": [
+      "D4",
+      "D7"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8828,
+    "output_tokens": 2165,
+    "thinking_tokens": 2077,
+    "cache_read_tokens": 17249,
+    "total_tokens": 10993
+  },
+  "duration_seconds": 21.770658,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 25.0
+}

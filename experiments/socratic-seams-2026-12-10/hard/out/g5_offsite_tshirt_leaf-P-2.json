@@ -1,0 +1,18 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Changing the T-shirt color in D9 from navy to grey is independent of all other settled decisions (D1–D8), so no decisions need to be reopened.",
+    "reopen": []
+  },
+  "usage": {
+    "input_tokens": 8795,
+    "output_tokens": 605,
+    "thinking_tokens": 550,
+    "cache_read_tokens": 17249,
+    "total_tokens": 9400
+  },
+  "duration_seconds": 9.661726999999999,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 12.9
+}

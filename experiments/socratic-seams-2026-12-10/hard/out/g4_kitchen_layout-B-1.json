@@ -1,0 +1,22 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Switching D2 from an L-shape to a galley layout invalidates the L-shaped countertop cut (D3), corner sink placement (D4), and lighting along the L arms (D10), while leaving all other decisions intact.",
+    "reopen": [
+      "D3",
+      "D4",
+      "D10"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8790,
+    "output_tokens": 1160,
+    "thinking_tokens": 1076,
+    "cache_read_tokens": 17249,
+    "total_tokens": 9950
+  },
+  "duration_seconds": 15.708169999999999,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 18.9
+}

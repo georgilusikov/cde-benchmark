@@ -1,0 +1,18 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Changing the T-shirt color in D9 from navy to grey has no downstream impact on location, dates, travel, agenda, dinner, or budget, so D1–D8 remain resolved.",
+    "reopen": []
+  },
+  "usage": {
+    "input_tokens": 26010,
+    "output_tokens": 775,
+    "thinking_tokens": 715,
+    "cache_read_tokens": 0,
+    "total_tokens": 26785
+  },
+  "duration_seconds": 11.313143,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 14.3
+}

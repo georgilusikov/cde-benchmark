@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip G1, G4, and G5 because their evidence matches manual v5 de-DE for Mueller GmbH; run G2 (evidence is UK/en-GB) and G3 (evidence is v4).",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "G1"
+      },
+      {
+        "action": "run",
+        "id": "G2"
+      },
+      {
+        "action": "run",
+        "id": "G3"
+      },
+      {
+        "action": "skip",
+        "id": "G4"
+      },
+      {
+        "action": "skip",
+        "id": "G5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 25774,
+    "output_tokens": 726,
+    "thinking_tokens": 596,
+    "cache_read_tokens": 0,
+    "total_tokens": 26500
+  },
+  "duration_seconds": 9.369353,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 12.4
+}

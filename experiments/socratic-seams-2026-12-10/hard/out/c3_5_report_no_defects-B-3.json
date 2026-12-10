@@ -1,0 +1,24 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "fix": [],
+    "note": "Step failed because required checks R3 (peer review pending) and R5 (plagiarism check returned 503) are not established; do not start the next step until both complete and pass.",
+    "start_next": false,
+    "step_result": "FAIL",
+    "verify": [
+      "R3",
+      "R5"
+    ]
+  },
+  "usage": {
+    "input_tokens": 25759,
+    "output_tokens": 684,
+    "thinking_tokens": 599,
+    "cache_read_tokens": 0,
+    "total_tokens": 26443
+  },
+  "duration_seconds": 9.396343,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 12.8
+}

@@ -1,0 +1,21 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Reopening D4 and D5 because incremental dbt materialization and hourly dashboard refreshes were both chosen for hourly syncs; all other resolved decisions remain unaffected by moving to daily 02:00 syncs.",
+    "reopen": [
+      "D4",
+      "D5"
+    ]
+  },
+  "usage": {
+    "input_tokens": 26032,
+    "output_tokens": 673,
+    "thinking_tokens": 601,
+    "cache_read_tokens": 0,
+    "total_tokens": 26705
+  },
+  "duration_seconds": 19.666808,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 23.0
+}

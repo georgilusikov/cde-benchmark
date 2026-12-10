@@ -1,0 +1,18 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Changing the T-shirt color in D9 is independent of location, dates, hotel, flights, agendas, dinner, and budget, so no other agreed decisions need to be reopened.",
+    "reopen": []
+  },
+  "usage": {
+    "input_tokens": 26044,
+    "output_tokens": 598,
+    "thinking_tokens": 541,
+    "cache_read_tokens": 0,
+    "total_tokens": 26642
+  },
+  "duration_seconds": 11.250591,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 15.0
+}

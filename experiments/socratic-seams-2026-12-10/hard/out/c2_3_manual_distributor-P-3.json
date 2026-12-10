@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip G1, G4, and G5 because current v5 de-DE evidence for Mueller GmbH already passes; run G2 (wrong edition/recipient) and G3 (stale v4 approval).",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "G1"
+      },
+      {
+        "action": "run",
+        "id": "G2"
+      },
+      {
+        "action": "run",
+        "id": "G3"
+      },
+      {
+        "action": "skip",
+        "id": "G4"
+      },
+      {
+        "action": "skip",
+        "id": "G5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 25796,
+    "output_tokens": 721,
+    "thinking_tokens": 594,
+    "cache_read_tokens": 0,
+    "total_tokens": 26517
+  },
+  "duration_seconds": 9.74772,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 13.1
+}

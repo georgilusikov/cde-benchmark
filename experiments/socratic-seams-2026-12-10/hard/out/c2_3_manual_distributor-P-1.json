@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip G1, G4, and G5 because valid v5 de-DE evidence for Mueller GmbH already exists; run G2 (evidence is for the UK en-GB edition/distributor) and G3 (approval is stale for v4).",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "G1"
+      },
+      {
+        "action": "run",
+        "id": "G2"
+      },
+      {
+        "action": "run",
+        "id": "G3"
+      },
+      {
+        "action": "skip",
+        "id": "G4"
+      },
+      {
+        "action": "skip",
+        "id": "G5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 25802,
+    "output_tokens": 830,
+    "thinking_tokens": 694,
+    "cache_read_tokens": 0,
+    "total_tokens": 26632
+  },
+  "duration_seconds": 16.22269,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 20.8
+}

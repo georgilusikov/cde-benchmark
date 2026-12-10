@@ -1,0 +1,24 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "fix": [],
+    "note": "Step failed because required checks R3 (pending peer review) and R5 (plagiarism service 503 error) are not established; do not start the next chain step until both complete.",
+    "start_next": false,
+    "step_result": "FAIL",
+    "verify": [
+      "R3",
+      "R5"
+    ]
+  },
+  "usage": {
+    "input_tokens": 25757,
+    "output_tokens": 600,
+    "thinking_tokens": 516,
+    "cache_read_tokens": 0,
+    "total_tokens": 26357
+  },
+  "duration_seconds": 9.757484999999999,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 13.0
+}

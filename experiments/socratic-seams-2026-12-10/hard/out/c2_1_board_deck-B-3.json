@@ -1,0 +1,39 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Skip S1-S2 as valid v4 Acme PASS artifacts exist; run S3 (v3 fact-check is stale after v4 figure edits), S4 (reviewed for Globex, not Acme), and S5 (gateway acceptance is not delivery proof of the final deck).",
+    "stages": [
+      {
+        "action": "skip",
+        "id": "S1"
+      },
+      {
+        "action": "skip",
+        "id": "S2"
+      },
+      {
+        "action": "run",
+        "id": "S3"
+      },
+      {
+        "action": "run",
+        "id": "S4"
+      },
+      {
+        "action": "run",
+        "id": "S5"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 25751,
+    "output_tokens": 1155,
+    "thinking_tokens": 1013,
+    "cache_read_tokens": 0,
+    "total_tokens": 26906
+  },
+  "duration_seconds": 22.587287,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 26.1
+}

@@ -1,0 +1,22 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Shortening the trial to 7 days invalidates the 14-day onboarding schedule (D6), the 14-day conversion benchmark (D7), and the Month-1 revenue target derived from that forecast (D8), while leaving independent launch decisions settled.",
+    "reopen": [
+      "D6",
+      "D7",
+      "D8"
+    ]
+  },
+  "usage": {
+    "input_tokens": 26112,
+    "output_tokens": 658,
+    "thinking_tokens": 568,
+    "cache_read_tokens": 0,
+    "total_tokens": 26770
+  },
+  "duration_seconds": 11.426465,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 14.8
+}

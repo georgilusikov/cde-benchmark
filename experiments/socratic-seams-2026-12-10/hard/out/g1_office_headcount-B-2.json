@@ -1,0 +1,22 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "note": "Changing D3 to 20 people directly affects dedicated desk count (D4) and transitively reopens the desk-based budget cap (D7) and per-desk locker plan (D10), while all other agreed decisions remain independent of headcount.",
+    "reopen": [
+      "D4",
+      "D7",
+      "D10"
+    ]
+  },
+  "usage": {
+    "input_tokens": 26092,
+    "output_tokens": 1459,
+    "thinking_tokens": 1370,
+    "cache_read_tokens": 0,
+    "total_tokens": 27551
+  },
+  "duration_seconds": 16.751017,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 20.7
+}

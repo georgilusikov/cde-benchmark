@@ -1,0 +1,21 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "fix": [],
+    "note": "All required checks (R1, R2, R4) passed on the current commit; optional R3 was not run and does not gate the step, so the next chain step may start.",
+    "start_next": true,
+    "step_result": "PASS",
+    "verify": []
+  },
+  "usage": {
+    "input_tokens": 8473,
+    "output_tokens": 594,
+    "thinking_tokens": 519,
+    "cache_read_tokens": 17289,
+    "total_tokens": 9067
+  },
+  "duration_seconds": 10.237715,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 13.4
+}

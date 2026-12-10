@@ -1,0 +1,26 @@
+{
+  "status": "SUCCESS",
+  "structured_output": {
+    "fix": [
+      "R4"
+    ],
+    "note": "Venue readiness failed: the required side-entrance ramp is missing (R4), and both the AV test (R2) and catering headcount confirmation (R3) are unverified, so the next chain step cannot start.",
+    "start_next": false,
+    "step_result": "FAIL",
+    "verify": [
+      "R2",
+      "R3"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8477,
+    "output_tokens": 763,
+    "thinking_tokens": 668,
+    "cache_read_tokens": 17298,
+    "total_tokens": 9240
+  },
+  "duration_seconds": 12.544973,
+  "num_turns": 1,
+  "attempt": 1,
+  "wall_s": 16.8
+}
