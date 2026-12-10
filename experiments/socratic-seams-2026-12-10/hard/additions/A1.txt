@@ -1,0 +1,1 @@
+Correction rule: when the owner corrects one agreed decision, reopen only the decisions that depend on it; do not re-negotiate independent ones.

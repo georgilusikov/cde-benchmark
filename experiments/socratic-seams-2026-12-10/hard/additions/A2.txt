@@ -1,0 +1,1 @@
+Skip rule: skip a chain stage only on evidence for the current version and the intended recipient, not on stale evidence or on evidence for another recipient.

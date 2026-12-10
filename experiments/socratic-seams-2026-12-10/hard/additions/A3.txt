@@ -1,0 +1,1 @@
+Status rule: distinguish pass / broken / unchecked for every check; not-yet-verified is not pass.
